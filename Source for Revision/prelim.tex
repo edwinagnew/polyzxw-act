@@ -18,10 +18,18 @@ Diagrams can be composed vertically (sequentially) and horizontally (in parallel
 
 \begin{gather}\label{eq:notation}
   \tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2} \qquad \qquad \tikzfig{xcirc}\\ 
-  \tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}
+  \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}
 \end{gather}
 
-where $u_{m,n} = d^{\frac{m+n-2}{2}} - 1$, such that the green box $\numberbox[u_{m,n}]$ equals the scalar $2^{\frac{m+n-2}{2}}$. 
+where $u_{m,n} = \mbox{\revword{$2$}}^{\frac{m+n-2}{2}} - 1$, such that the green box $\numberbox[u_{m,n}]$ equals the scalar $2^{\frac{m+n-2}{2}}$.
+
+\begin{revision}
+We write $W_r$ for the one-input, $r$-output W node in~\eqref{eq:wdef}, and $W_r^{\mathsf T}$ for its transpose. For $r=0,1$ we use the conventions
+\begin{equation}\label{eq:wboundary}
+ W_0=\bra0,\qquad W_1=I,\qquad W_0^{\mathsf T}=\ket0,\qquad W_1^{\mathsf T}=I.
+\end{equation}
+Indeed, $W_r\ket0=\ket{0^r}$ and $W_r\ket1$ is the sum of the $r$ basis states with a single $1$. For $r=0$ these give the scalar $1$ and the empty sum $0$, respectively. Similarly, for the phase-free Z spider $Z_r$ with one input and $r$ outputs, $Z_0=\bra0+\bra1$ and $Z_1=I$.
+\end{revision}
 
 Equations in ZXW apply diagrammatic rewrite rules which prove equalities of the underlying matrices. Omitted from Figure~\ref{fig:zxw_rules} are the \emph{structural rules} ubiquitous to quantum graphical calculi, such as that swapping twice yields the two-qubit identity and that an S-shaped cup and cap pair yields the one-qubit identity. These collectively are referred to as the \emph{Only Connectivity Matters} rule, which governs that in this calculus the following operations preserve semantic equality: So long as all connections are preserved between all inputs, outputs, and generators of the diagram, the spatial position and orientation of each generator can be varied, and wires are free to cross or bend.
 The Z and X generators are symmetric with respect to swapping two inputs, while the Z, X, and W generators are symmetric with respect to swapping two outputs:
@@ -34,7 +42,7 @@ However, unlike the Z and X generators, the W generator is not symmetric with re
   \scalebox{0.9}{\tikzfig{w-asym}}
   \tag{Asym}\label{rule:Asym}
 \end{equation}
-For this reason, care must be taken that exactly one wire of each W generator is unambiguously its exactly one input, drawn aligned with one point of the triangle.
+For this reason, care must be taken that \revtext{the distinguished wire of each W generator is aligned with the tip of the triangle. This is the input of} \revword{$W_r$} \revtext{and the output of} \revword{$W_r^{\mathsf T}$}.
 
 The complete rule set of the qubit ZXW-calculus from Ref.~\cite{poor2023completeness}, and our new rules for controlled states and controlled square matrices, are presented in Figure~\ref{fig:zxw_rules}. Several important lemmas are found in Appendix~\ref{sec:applem}.
 
@@ -44,16 +52,16 @@ The complete rule set of the qubit ZXW-calculus from Ref.~\cite{poor2023complete
 Following \cite{shaikh2022sum}, we cover the definitions of controlled states and controlled square matrices, and arithmetic on them.
 Note that this is a different definition of controlled states to Ref.~\cite{jeandel2024adddiffzx} in which controlling on $\ket{0}$ gives $\ket{+}^{\otimes n}$ instead of $\ket{0}^{\otimes n}$; this choice appears to make a substantial difference in the algebraic properties, which we discuss in Remark~\ref{remark:entrywise}.
 
-We define as a higher-order generator the controlled square matrix $\tilde{M}$, whose interpretation is entirely determined by the square matrix $M$ by which is it labelled. In the next section, we show how this definition relates to standard notions of quantum controlled gates, by means of a higher-order map $\textsf{Ctrl}$ that sends any square matrix $M$ to its controlled square matrix $\tilde{M}$.
+We define as a higher-order generator the controlled square matrix $\tilde{M}$, whose interpretation is entirely determined by the square matrix $M$ by which \revword{it is} labelled. In the next section, we show how this definition relates to standard notions of quantum controlled gates, by means of a higher-order map $\textsf{Ctrl}$ that sends any square matrix $M$ to \revtext{the corresponding controlled gate, retaining the control wire}.
 
 \begin{definition}\label{def:ctrlsqmat}
-  Any diagram satisfying both axioms below is called a \emph{controlled square matrix} of the labelled square matrix $M$. We denote any such controlled diagram by $\tilde{M}$.
+  Any diagram satisfying both axioms below is called a \emph{controlled square matrix} of the labelled square matrix $M$. We denote any such controlled diagram by $\tilde{M}$. \revword{For $M\colon V\to V$,} \revword{$\tilde M\colon\mathbb C^2\otimes V\to V$.}
   \begin{equation*}
     \tikzfig{c_sq0}
     \tag{\ref{rule:c_sq0}}
   \end{equation*}
   \begin{equation*}
-      \tikzfig{c_sq1}
+      \revfig{\tikzfig{c_sq1}}
       \tag{\ref{rule:c_sq1}}
   \end{equation*}
 \end{definition}
@@ -69,7 +77,7 @@ Interpreting this control wire as an input, because the interpretations of the g
 
 Similarly, we can define higher-order controlled states as generators.
 \begin{definition}\label{def:ctrlst}
-  Any diagram satisfying both axioms below is called a \emph{controlled state} of the labelled $n$-qubit state $M$. We denote any such controlled diagram by $\tilde{M}$.
+  Any diagram satisfying both axioms below is called a \emph{controlled state} of the labelled $n$-qubit state \revword{$\psi$}. We denote any such controlled diagram by \revword{$\tilde{\psi}$}.
   \begin{equation*}
     \tikzfig{c_state0}
     \tag{\ref{rule:cstate0}}
@@ -98,6 +106,8 @@ Again, the interpretation of any controlled state as a linear map is entirely de
   \end{bmatrix}
   \end{equation}
 
+\revword{For $n=0$, the controlled scalar $a$ is the effect $[\,1\;\;a\,]$.}
+
 % \begin{prop}\label{prop:linearity_corollary}
 %   Adding $\left(\ref{rule:cstate0}\right)$ and $\left(\ref{rule:cstate1}\right)$ as axioms to the qubit ZXW-calculus, necessarily implies by linearity:
 %   \begin{equation*}
@@ -112,7 +122,7 @@ Again, the interpretation of any controlled state as a linear map is entirely de
 % \end{prop}
 
 \begin{definition}
-Given controlled matrices $\tilde{M_1}, ..., \tilde{M_k}$ and $c_1, ..., c_k \in \mathbb{C}$, the controlled square matrices $\widetilde{\Pi_i M_i}$ and $\widetilde{\Sigma_i c_i M_i}$ are defined as follows:
+Given controlled matrices $\tilde{M_1}, ..., \tilde{M_k}$ and $c_1, ..., c_k \in \mathbb{C}$, the controlled square matrices \revword{$\widetilde{M_k\cdots M_1}$} and \revword{$\widetilde{\sum_{i=1}^k c_iM_i}$} are defined as follows:
 \begin{equation*}
       \tikzfig{csq_prod}\qquad\qquad\qquad\qquad\tikzfig{csq_sum}
     \end{equation*}
@@ -120,12 +130,15 @@ Given controlled matrices $\tilde{M_1}, ..., \tilde{M_k}$ and $c_1, ..., c_k \in
 
 
 \begin{prop}[Propositions 3.3 and 3.4 of \cite{shaikh2022sum}]\label{prop:cmat_ops}
-    The above diagrams are indeed the controlled diagrams for $\Pi_i M_i$ and $\Sigma_i c_i M_i$, respectively.
+    The above diagrams are indeed the controlled diagrams for \revword{$M_k\cdots M_1$} and \revword{$\sum_{i=1}^k c_i M_i$}, respectively.
 \end{prop}
+
+\revtext{Here the target meets} \revword{$M_1$} \revtext{first. For} \revword{$k=0$} \revtext{the target is unchanged and the control ends in} \revword{$Z_0$} \revtext{for the empty product and} \revword{$W_0$} \revtext{for the empty sum.}
 
 The addition and multiplication of controlled states are defined similarly to controlled matrix arithmetic, except that a layer of $\lowerbox{\coW}$s are appended at the bottom to preserve the number of outputs.
 The role of $\lowerbox{\coW}$ is to \textit{copy} controlled diagrams, as we will show in Section~\ref{sec:ring}.
 
+\Needspace{9\baselineskip}
 \begin{definition}
   Given controlled states $\tilde{\psi}$ and $\tilde{\phi}$, we define addition $\tilde{\psi} \boxplus \tilde{\phi}$ and multiplication $\tilde{\psi} \boxtimes \tilde{\phi}$ operations on them to result in the controlled states:
   \begin{equation*}

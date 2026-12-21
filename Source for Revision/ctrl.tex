@@ -1,38 +1,55 @@
-\section{Completeness for Factoring Controlled Operators}
-Our results so far show that controlled states and controlled square matrices each induce a ring structure, as they satisfy all ring axioms. Furthermore, the ring of controlled states is isomorphic to the ring of multilinear polynomials over complex numbers. What is the ring of controlled square matrices isomorphic to?
+\section{Completeness for Factoring Controlled Operators}\label{sec:formal}
+Our results so far show that controlled states and controlled square matrices each induce a ring structure, as they satisfy all ring axioms. Furthermore, the ring of controlled states is isomorphic to the ring of multilinear polynomials over complex numbers. What \revtext{happens when we plug the outputs of an arithmetic diagram into the control wires of controlled square matrices?}
 
-In this section, we will show that the ring of controlled square matrices is isomorphic to the ring of multivariate polynomials over same-size square matrices over the complex numbers, with complex number coefficients. Therefore, the former admits a completeness result over the latter.
+In this section, we will \revtext{treat the controlled square matrices as opaque generators.} \revtext{Their labels will be the indeterminates of multivariate polynomials with complex number coefficients.}
 
-In the previous section, the indeterminates of the multilinear polynomials were complex numbers represented by $\lowerbox{\numberstate}$.
-Consider them to instead be same-size matrices represented by controlled square matrix diagrams.
-Then:
+\begin{revision}
+Let $\Sigma$ be the set of labels and $\FreeAlg$ the free associative algebra on these labels. We write $\Theory$ for the equational theory given by the structural rules of Section~2, including \eqref{rule:Sym}, all the ZX, ZW and ZXW Rules of Figure~\ref{fig:zxw_rules} on the qubit wires, and the three Controlled Ring Rules
+\[
+        \eqref{rule:c_sq0}\qquad\eqref{rule:CMcpy}\qquad\eqref{rule:CMcom}.
+\]
+We can apply these rules in either direction in any well-typed context. The square matrices all have the same target wire, of a separate type $T$. On this wire we allow only the identity and successive controlled boxes $\widetilde M\colon\mathbb C^2\otimes T\to T$, $M\in\Sigma$. In particular, \eqref{rule:c_sq0} is an axiom for each label. The concrete interpretation \eqref{rule:c_sq1} and the controlled state rules are not axioms of $\Theory$. We impose no relations on the labels. In \eqref{rule:CMcpy} both copies have the same label, and in \eqref{rule:CMcom} both control outputs are retained as shown in Figure~\ref{fig:zxw_rules}.
+\end{revision}
+
+\begin{revision}
+Consider an arithmetic diagram $A\colon1\to m$ whose outputs control, in order, the boxes labelled $M_1,\ldots,M_m$. Write $a_S$ for the coefficient of $\prod_{j\in S}x_j$ in the multilinear polynomial corresponding to $A$. The resulting diagram $D$ represents the formal noncommutative polynomial in $\FreeAlg$
+\begin{equation}\label{eq:wordpoly}
+ P_D=\sum_{S\subseteq\{1,\ldots,m\}}a_S w_S,\qquad
+ w_{\{j_1<\cdots<j_k\}}=M_{j_k}\cdots M_{j_1},\qquad w_\varnothing=1.
+\end{equation}
+Two such polynomials are equal if the coefficients of each word agree. The target meets $M_1$ first. The same label can occur more than once. For example, if $M_1=M_2=M$, then $x_1x_2$ gives $M^2$, even though $x_1^2=x_2^2=0$.
+\end{revision}
+
 \begin{thm}\label{thm:ctrl_pnf}
-    Consider multivariate polynomials of the form $P = \sum_{i=1}^{m_i} c_i \Pi_{j=1}^{m_{ij}} M_{ij}$ over same-size square matrices $M_{ij} \in \mathbb{C}^{n \times n}$, where $n \in \mathbb{N}$, all $c_i \in \mathbb{C}$, and all $m_i, m_{ij} \geq 0$.
-    Such polynomials are isomorphic to arithmetic diagrams whose outputs are each the control wire of same-size controlled square matrices $\widetilde{M_{ij}}$.
-    The white background ZX, ZW, and ZXW Rules of Figure~\ref{fig:zxw_rules}, along with \eqref{rule:CMcpy} and \eqref{rule:CMcom}, form a complete set of rules for all ring operations on these polynomials.
+    \revtext{Every polynomial in} \revword{$\FreeAlg$} \revtext{is represented by such a diagram.} The \revword{rules of $\Theory$} form a complete set of rules for \revtext{equality of} these polynomials\revword{, i.e.}
+    \[
+      \mbox{\revfig{$\displaystyle\Theory\vdash D=D' \quad\Longleftrightarrow\quad P_D=P_{D'}\ \text{in }\FreeAlg.$}}
+    \]
 \end{thm}
 \begin{proof}
-    We prove this by deriving a unique normal form, fixing an (arbitrary) order on the same-size square matrix variables.
+    We prove this by deriving a unique normal form, fixing an (arbitrary) order on the \revtext{matrix labels.}
+
+\begin{revision}
+Firstly, to see soundness, take as a basis of the target the words in $\Sigma$. On control $\ket0$ a box acts as the identity, and on control $\ket1$ it places its label on the left of the word. Since the outputs of $W_2$ are supported on $00,01,10$, at most one of the two boxes acts on each summand of \eqref{rule:CMcpy} or \eqref{rule:CMcom}. Hence both equations hold, including on the retained outputs. The qubit rules and \eqref{rule:c_sq0} also hold. Applying $D$ to $\ket1$ and the empty word gives~\eqref{eq:wordpoly}, so any derivable equality preserves $P_D$.
+\end{revision}
+
     The algorithm to arrive at this normal form starts by rewriting the diagram sans the controlled square matrices to PNF, by the procedure of \Cref{thm:uni_pnf}.
+    \revtext{Remove zero coefficients by} \revword{\eqref{eq:zerobox} and \eqref{eq:wid}.} \revtext{A box whose control is now unused is fed by} \revword{$W_0^{\mathsf T}=\ket0$} \revtext{and can be removed by} \revword{\eqref{rule:c_sq0}.}
     Next, remove all $\lowerbox{\coWs}$'s by using \eqref{rule:CMcpy} to make copies of the controlled square matrices.
+    \revtext{Whenever a variable occurs in several terms, group the corresponding W branches into two nonempty sets by} \revword{\eqref{rule:Sym} and \eqref{rule:Aso}.} \revtext{Within each set apply} \revword{\eqref{rule:BZW}} \revtext{to two branches at a time as in Section~5.1. Each application combines two branches into one control for the box, retaining both branches for the other factors. This leaves one control from each set, so we can apply} \revword{\eqref{rule:CMcpy}.} \revtext{Repeating this gives one box per occurrence.}
     Finally, use \eqref{rule:CMcom} to commute controlled square matrices whose controls act on mutually exclusive sectors past each other.
-    The algorithm terminates with the controlled square matrix terms ordered by their mutually exclusive sectors in lexicographical order with respect to the order of their variables.
-    The rules used here to derive this completeness result are the same subset of ZXW rules used for completeness for arithmetic diagrams in the ZXW-calculus in \Cref{thm:uni_pnf}, plus the \eqref{rule:CMcpy} and \eqref{rule:CMcom} rules.
+    \revtext{This orders the terms without changing the order of the factors within each term. To collect two occurrences of the same word, interleave their boxes by} \revword{\eqref{rule:CMcom},} \revtext{pairing corresponding letters. Apply} \revword{\eqref{rule:CMcpy}} \revtext{backwards to each pair and add the coefficients by} \revword{\eqref{eq:cpk_add},} \revtext{or by} \revword{\eqref{rule:Add}} \revtext{for the empty word. Remove any resulting zero terms as before.}
+
+    The algorithm terminates with the controlled square matrix terms ordered \revtext{first by length and then} in lexicographical order with respect to the order of their variables.
+    \revtext{There is then one W branch per distinct word with nonzero coefficient. Conversely, putting the coefficient and the boxes for each word in reverse word order on such a branch gives a diagram for any polynomial. A constant needs no boxes, and for the zero polynomial we use} \revword{$W_0\otimes I_T$.}
 \end{proof}
 Note these procedures enable controlled operators in mutually exclusive sectors to commute past each other.
 This does not apply to controlled operators in the same sector, which would require additional information about the operators themselves beyond being controlled operators, namely whether they commute.
 
-\begin{prop}\label{prop:ctrl_pnf_min}
-    When using the minimal set of rules from~\cite{deVisme2025minzw} to prove the completeness result of Theorem~\ref{thm:ctrl_pnf} as described in Remark~\ref{remark:minZW}, adding the \ref{rule:CMcpy} and \ref{rule:CMcom} rules is also a minimal rule set, i.e. none of the rules are derivable from the others.
-\end{prop}
-\begin{proof}
-    To show minimality, we can consider that the \ref{rule:CMcpy} and \ref{rule:CMcom} rules are the only rules here that involve the controlled square matrix generator, and so they cannot be derivable from the other rules here.
-    The \ref{rule:CMcpy} rule can change the total number of controlled square matrices in the diagram, while the \ref{rule:CMcom} rule cannot.
-    On the other hand, the \ref{rule:CMcom} rule can apply to two different controlled square matrices, changing their order where the outputs of one are inputs to the other; the \ref{rule:CMcpy} rule applies to two controlled square matrices only if they are labelled by the same matrix.
-\end{proof}
+\revtext{For instance, assigning a projection to} \revword{$M$} \revtext{gives} \revword{$M^2=M$,} \revtext{although the two formal polynomials are distinct.}
 
 \subsection{Factorising Hamiltonians}
-An application of Theorem~\ref{thm:ctrl_pnf} is that we can leverage our complete rules for arithmetic ZW diagrams and controlled diagrams to perform the equivalent ring operations to those on the corresponding multivariate polynomials.
+An application of Theorem~\ref{thm:ctrl_pnf} is that we can leverage our complete rules for arithmetic ZW diagrams and controlled diagrams to perform the equivalent ring operations to those on the corresponding \revword{formal noncommutative} polynomials.
 This is important for synthesising quantum circuits for a number of quantum algorithms whose constructions involve many controlled gates.
 These techniques are particularly amenable for quantum circuits derived from Hamiltonian operators, as is ubiquitous in quantum algorithms for quantum chemistry and condensed matter physics.
 
@@ -42,14 +59,13 @@ For Hamiltonians fully instantiated in terms of the ZX- or ZXW-calculus generato
 However, while Hamiltonian operators are ultimately compiled to qubit Pauli operators if executed on qubit quantum computers, typically the physical systems of interest are not natively qubit systems. Controlled operators for non-qubit systems in quantum graphical calculi include spin-optical interactions~\cite{de2023light}, continuous-variable operators~\cite{shaikh2024fockzx}, fermion-to-qubit mappings~\cite{mcdowallrose2025f2q}, and SU(2) representations~\cite{wang2025penrosezx}.
 Ref.~\cite{mcdowallrose2025f2q} notably used one of the new rules for controlled diagrams first proposed in this work, \eqref{rule:CMcpy}, to derive a general form for any two-body fermionic Hamiltonian in second quantisation under any linear encoding.
 
-In this work, we introduce graphical rewrite rules that can involve and even copy black-box diagrams so long as they are controlled square matrices. To present a small working example, consider same-size square matrices $I, A, B$, and $a, b, c \in \mathbb{C}$.
+In this work, we introduce graphical rewrite rules that can involve and even copy black-box diagrams so long as they are controlled square matrices. To present a small working example, consider same-size square matrices \revword{$A,B$ with identity $I$}, and $a, b, c \in \mathbb{C}$.
 The equivalent ring operations for the below factorisation of an example Hamiltonian are performed directly on the controlled diagram.
 
 \begin{gather}
     \tikzfig{matspoly}
 \end{gather}
 
-The completeness results of the present work guarantee that for any Hamiltonian, the graphical rewrite rules of Figure~\ref{fig:zxw_rules} are capable of deriving any regroupings of the Hamiltonian terms.
-This may be generally of interest because factoring Hamiltonians reduces the Hamiltonian term count and therefore the circuit complexity, whereas expanding to unique polynormal form enables verifying that a given quantum computation indeed implements the desired Hamiltonian. 
-When the control structure has the form of any arithmetic diagrams, then this guarantee holds even when no specific diagrammatic instantiation is fixed for the Hamiltonian terms, with the complexity of obtaining polynormal form moreover scaling as a function of the number of terms in the Hamiltonian.
-In contrast, na\"ively applying the normal form procedure for the linear map itself scales as a function of the size of the matrix, which is exponential in the number of qubits.
+The completeness results of the present work guarantee that for any Hamiltonian, the graphical rewrite rules of Figure~\ref{fig:zxw_rules} are capable of deriving any regroupings of the Hamiltonian terms \revtext{that preserve the formal polynomial.}
+This may be generally of interest because factoring Hamiltonians \revword{can reduce} the Hamiltonian term count and therefore the circuit complexity, whereas expanding to unique \revword{normal form} enables verifying that a given \revtext{factorisation preserves the polynomial.}
+When the control structure has the form of any arithmetic diagrams, then this guarantee holds even when no specific diagrammatic instantiation is fixed for the Hamiltonian terms.

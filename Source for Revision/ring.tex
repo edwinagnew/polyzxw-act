@@ -2,15 +2,15 @@
 In this section, we reverse-engineer the underlying algebraic properties of controlled state and controlled square matrix diagrams. This builds up to diagrams for the unique normal form for states used for the first proofs of complete axiomatisation for qubit graphical calculi~\cite{hadzihasanovic2017thesis, Hadzihasanovic2018zwzxcomplete}.
 All proofs in this section can be found in Appendix~\ref{sec:ringproofs}.
 
-Adding only the seven Controlled Ring Rules of Figure~\ref{fig:zxw_rules} to a complete qubit graphical calculus, suffices to derive the new completeness results of this work.
-All other equalities of diagrams in this paper were proven using only the rules in Figure~\ref{fig:zxw_rules}. We verify the soundness of these rules for controlled diagrams in Appendix~\ref{sec:csound}.
+\revword{Of} the seven Controlled Ring Rules of Figure~\ref{fig:zxw_rules}, \revtext{we use only} \revword{\eqref{rule:c_sq0}, \eqref{rule:CMcpy} and \eqref{rule:CMcom}} \revword{in Theorem~\ref{thm:ctrl_pnf}.}
+We verify the soundness of these rules for controlled diagrams in Appendix~\ref{sec:csound}.
 %We proved these five rules through deducing action on basis states, either from our definitions of controlled states and controlled square matrices, or through Lemmas~\ref{lem:csq_copy}, \ref{lem:csqaddcomm}, and \ref{lem:cscopy}.
 
 % Note that while the ZXW calculus is complete, and Lemmas~\ref{lem:csq_copy}, \ref{lem:csqaddcomm}, \ref{lem:csq_inv}, and \ref{lem:csq_dist} hold for any concrete realisations of $\tilde{M}$, for abstract $\tilde{M}$s they can only be verified via the plugging in of basis states.
 
 \subsection{Controlled Matrices}
 
-Let $\tilde{M_n}$ be the set of controlled square matrices on $n$ qubits. The goal of this section is to prove that the addition and multiplication operations introduced above induce a ring on $\tilde{M_n}$. By Proposition \ref{prop:cmat_ops}, the addition and multiplication of controlled matrices is just the controlled addition and multiplication of the underlying matrices so the fact that the ring properties hold is not particularly surprising. What is more interesting is how easily these properties can be proven with a small subset of the ZXW rules. Likewise, we show that the set of controlled $n$-qubit states $\tilde{S_n}$ also forms a ring. The first rule enables us to copy controlled matrices.
+Let \revword{$\Mats$} be the set of controlled square matrices on $n$ qubits\revword{, with $V=(\mathbb C^2)^{\otimes n}$}. The goal of this section is to prove that the addition and multiplication operations introduced above induce a ring on \revword{$\Mats$}. By Proposition \ref{prop:cmat_ops}, the addition and multiplication of controlled matrices is just the controlled addition and multiplication of the underlying matrices so the fact that the ring properties hold is not particularly surprising. What is more interesting is how easily these properties can be proven with a small subset of the ZXW rules. Likewise, we show that the set of controlled $n$-qubit states \revword{$\csring$} also forms a ring. The \revword{rule \eqref{rule:CMcpy}} enables us to copy controlled matrices.
 
 For any square matrix $M$, 
 \begin{equation*}
@@ -22,24 +22,28 @@ Now we show that controlled matrix addition and multiplication satisfy the ring 
 
 \paragraph{Associativity} of $+$ and $\times$ follow immediately from \eqref{rule:Aso} and \eqref{rule:S1} respectively.
 
-\paragraph{Commutativity} of addition follows from \eqref{rule:CMcom}.
+\paragraph{Commutativity} of addition follows from \eqref{rule:CMcom} \revtext{by terminating both control outputs with} \revword{$Z_0$} \revtext{and applying} \revword{\eqref{rule:S1} and \eqref{rule:S2}.}
 
 \begin{remark}\label{remark:comm_mult}
-    The ring of $n$ by $n$ square matrices is non-commutative for all $n \geq 2$, and is only commutative when $n = 1$. Therefore, there is no axiom for commutativity of matrix multiplication: If for two same-size square matrices $M_1$ and $M_2$, $M_1 \circ M_2 \neq M_2 \circ M_1$, then the controlled matrices will not commute either.
+    The ring of \revword{$2^n$ by $2^n$} square matrices is non-commutative for all \revword{$n\geq 1$}, and is only commutative when \revword{$n=0$}. Therefore, there is no axiom for commutativity of matrix multiplication: If for two same-size square matrices $M_1$ and $M_2$, $M_1 \circ M_2 \neq M_2 \circ M_1$, then the controlled matrices will not commute either.
 \end{remark}
 
 The remaining ring properties are as follows:
 \begin{lemma}\label{lem:csqaddid}
-The additive identity is defined as $\redzeroup \otimes I_n$:
+The additive identity is defined as $\redzeroup \otimes \mbox{\revword{$I_V$}}$:
 \begin{equation}
     \tikzfig{csq_add_id}
 \end{equation}
 \end{lemma}
 
-The multiplicative identity is defined very similarly as $\lowerbox{\greenzeroup} \otimes I_n$. The existence of additive inverses relies on the copying lemma from before.
+The multiplicative identity is defined very similarly as $\lowerbox{\greenzeroup} \otimes \mbox{\revword{$I_V$}}$. \revword{This is $\widetilde{I_V}=[\,I_V\;\;I_V\,]$.} \revtext{In either order the target wires are unchanged and the control wire reduces to the identity by} \revword{\eqref{rule:S1} and \eqref{rule:S2},}
+\[
+ \mbox{\revfig{$(Z_0\otimes I)Z_2=I=(I\otimes Z_0)Z_2.$}}
+\]
+The existence of additive inverses relies on the copying lemma from before.
 
 \begin{lemma}\label{lem:csq_inv}
-    The additive inverse of $\tilde{M}$ is built from $\raisebox{-5pt}{\numbergate[-1]}$:
+    The additive inverse \revword{$\widetilde{-M}$} of $\tilde{M}$ is built from $\raisebox{-5pt}{\numbergate[-1]}$:
     \begin{equation*}
     	\tikzfig{csq_add_inv_stmt}
     \end{equation*}
@@ -53,7 +57,7 @@ The multiplicative identity is defined very similarly as $\lowerbox{\greenzeroup
 \end{lemma}
 
 
-Combining the lemmas of this section shows that controlled matrices form a non-commutative ring. 
+Combining the lemmas of this section shows that controlled matrices form a non-commutative ring \revword{for $n\geq1$}.
 
 
 \subsection{Controlled States}
@@ -78,7 +82,7 @@ Then the remaining ring properties can be shown using diagrammatic rewrites.
 \end{lemma}
 
 
-Next we have the additive identity.
+Next we have the additive identity \revword{$\mathbf{\tilde{0}}=[\,\ket{0^n}\;\;0\,]$}.
 
 \begin{lemma}\label{lem:csaddid}
     $\tilde{\psi} \boxplus\mathbf{\tilde{0}} = \tilde{\psi}$.
@@ -89,7 +93,7 @@ The additive inverse is defined similarly to the case of controlled matrices.
 
 
 \begin{lemma}\label{lem:csaddinv}
-    For a controlled state $\tilde{\psi}$, its additive inverse $\tilde{\psi}^{-1}$ is given by: 
+    For a controlled state $\tilde{\psi}$, its additive inverse \revword{$\widetilde{-\psi}$} is given by:
     \begin{equation*}
     \tikzfig{cs_add_inv_def}
     \end{equation*}
@@ -99,10 +103,18 @@ The additive inverse is defined similarly to the case of controlled matrices.
 %Associativity and commutativity of $\boxtimes$ follow almost identically to lemmas , using (\ref{rule:S1}) for $\lowerbox{\zspid}$. 
 
 \begin{lemma}\label{lem:cstimesassoc}
-    For a controlled states $\tilde{\psi_1}, \tilde{\psi_2}, \tilde{\psi_3}$, $(\tilde{\psi_1} \boxtimes \tilde{\psi_2}) \boxtimes \tilde{\psi_3} = \tilde{\psi_1} \boxtimes (\tilde{\psi_2} \boxtimes \tilde{\psi_3})  $.
+    For \revword{controlled states} $\tilde{\psi_1}, \tilde{\psi_2}, \tilde{\psi_3}$, $(\tilde{\psi_1} \boxtimes \tilde{\psi_2}) \boxtimes \tilde{\psi_3} = \tilde{\psi_1} \boxtimes (\tilde{\psi_2} \boxtimes \tilde{\psi_3})  $.
 \end{lemma}
 
-Unlike for controlled matrices, for controlled states, corresponding to the $n = 1$ case of Remark~\ref{remark:comm_mult}, we also have commutativity of multiplication: 
+\begin{revision}
+The multiplicative identity for controlled states is
+\[
+ \widetilde{\ket{0^n}}=\ket{0^n}Z_0=[\,\ket{0^n}\;\;\ket{0^n}\,].
+\]
+Indeed, multiplying on either side by this state, the $Z_0$ removes one output of the Z spider as before. Each of the $n$ copies of $\ket0$ is then removed by the transpose of~\eqref{eq:wid}, leaving the original controlled state. For $n=0$ the identity is $[\,1\;\;1\,]$.
+\end{revision}
+
+For controlled states we also have commutativity of multiplication\revtext{, by symmetry of the Z spider and of the inputs to each} \revword{$W_2^{\mathsf T}$}.
 \begin{lemma}\label{lem:cstimescomm}
     For controlled states $\tilde{\psi_1}, \tilde{\psi_2}$, $\tilde{\psi_1} \boxtimes \tilde{\psi_2} = \tilde{\psi_2} \boxtimes \tilde{\psi_1}  $.
 \end{lemma}

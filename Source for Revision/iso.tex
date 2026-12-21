@@ -17,6 +17,7 @@ When trying to multiply these diagrams, rather than getting $(x-1)(2x+3) = 2x^2 
     \tikzfig{eg5}
 \end{equation}
 
+\Needspace{8\baselineskip}
 The reason for the missing $2x^2$ term is due to the following:
 \begin{lemma}\label{lem:kill_quad}
     \begin{equation}\label{eq:kill_quad}
@@ -26,19 +27,19 @@ The reason for the missing $2x^2$ term is due to the following:
 This lemma, proven in Appendix~\ref{sec:applem}, implies that $x^2 = 0$ for all variables $x$. Other than this, controlled state arithmetic appears to faithfully reflect polynomial arithmetic. To formalise this correspondence, we introduce the following definition.
 
 \begin{definition}\label{def:arithmetic}
-    A ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes.
+    A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes. \revtext{We include the boundary cases of} \revword{\eqref{eq:wboundary}.}
 \end{definition}
 
 To interpret an arithmetic ZXW diagram as an arithmetic expression, read $\lowerbox{\wspid}$ as $+$, $\lowerbox{\zspid}$ as $\times$, $\lowerbox{\numberstate}$ as the number $a$, $\lowerbox{\coW}$ as fanout and output/bottom wires as variables $x_1, ..., x_n$ numbered from left to right. The following lemma establishes that all arithmetic diagrams are controlled states:
 \begin{lemma}
     For any arithmetic diagram $A$, \begin{equation}\label{eq:arith_cs}
-        \tikzfig{arith0_statement}
-    \end{equation}.
+        \tikzfig{arith0_statement}\,.
+    \end{equation}
 \end{lemma}
 \begin{proof}
     By definition, other than wires $A$ contains only $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, $\raisebox{-5pt}{\coWs}$, and $\raisebox{-3pt}{\numberstate}$.
     This lemma holds when the arithmetic diagram consists of 
-    $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, and $\raisebox{-5pt}{\coWs}$, as a result of these generators recursively copying $\raisebox{-5pt}{\redzero}$ due to (\ref{rule:Bs0}, \ref{rule:K0}, \ref{eq:wid}) respectively.
+    $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, and $\raisebox{-5pt}{\coWs}$, as a result of these generators recursively copying $\raisebox{-5pt}{\redzero}$ due to (\ref{rule:Bs0}, \ref{rule:K0}, \ref{eq:wid}) respectively. \revword{A $W_0^{\mathsf T}$ supplies $\ket0$ directly.}
     Then considering arithmetic diagrams which also contain $\raisebox{-3pt}{\numberstate}$, as the other three generators copy $\raisebox{-5pt}{\redzero}$, the lemma continues to hold through application of the axiom (\ref{rule:Ept}).
 \end{proof}
 
@@ -50,13 +51,13 @@ Just as it is typical to represent a polynomial in normal form as a sum of produ
         \tikzfig{pnf}
     \end{equation}
 
-    The $i$th coefficient $a_i$ is connected to the $k$th $\lowerbox{\coWs}$ iff the $k$th bit in the binary expansion of $i$ is 1. 
+    The $i$th coefficient $a_i$ is connected to the $k$th $\lowerbox{\coWs}$ iff the $k$th bit in the binary expansion of $i$ is 1\revtext{, counting from the most significant of the} \revword{$n$} \revtext{bits.} \revword{For $n=0$ the PNF is the number $\numberstate[a_0]$.}
 \end{definition}
 
 This normal form is familiar from completeness of all linear maps for qubits~\cite{Hadzihasanovic2018zwzxcomplete} and for qudits~\cite{poor2023completeness}. The reason we introduce the definition of a PNF is that it is an arithmetic diagram and therefore has a more immediate arithmetic interpretation. The reason for the specific connectivity condition is that it enables a diagram in PNF to directly represent its own matrix.
 
 \begin{prop}\label{prop:vec_pnf}
-The diagram in Equation~\eqref{eq:pnf} equals the matrix
+The diagram in Equation~\eqref{eq:pnf} \revtext{has interpretation}
     $\begin{bmatrix}
             1 &  a_0 \\ 0 & a_1 \\ \vdots & \vdots \\ 0 & a_{2^n-1}
         \end{bmatrix}$.
@@ -77,17 +78,17 @@ Thus, every controlled state can be represented as at least one arithmetic diagr
     We present an algorithm to rewrite any arithmetic diagram to PNF in Appendix~\ref{sec:isoproofs}. As with~\cite{poor2023completeness}, this is sufficient for completeness since equality of diagrams reduces to writing both diagrams in PNF and then reversing one of the directions.
 \end{proof}
 \begin{remark}\label{remark:minZW}
-    All of the qubit ZXW-calculus rules~\cite{poor2023completeness} applied in this proof are derivable from the minimal qubit ZW-calculus rules from~\cite{deVisme2025minzw}, derived independently from this work~\cite{Agnew2023Masters}. We can replace the \ref{rule:TA} rule with the rule of Lemma~\ref{lem:kill_quad}, and the qubit ZXW-calculus \ref{rule:WW} rule is derived in their~\cite[Lemma 23]{deVisme2025minzw}.
+    \revtext{We use the qubit ZXW-calculus rules of} \revword{Figure~\ref{fig:zxw_rules}.} \revtext{Several of the rules used for arithmetic diagrams also follow from} the minimal qubit ZW-calculus rules from~\cite{deVisme2025minzw}, derived independently from this work~\cite{Agnew2023Masters}. \revword{For instance,} the qubit ZXW-calculus \ref{rule:WW} rule is derived in their~\cite[Lemma 23]{deVisme2025minzw}.
 \end{remark}
 
-\subsection{Isomorphism}
-At last we can prove the isomorphism. Recall that $\tilde{S_n}$ is the ring of controlled states with $n$ outputs. Throughout, we shall let $\polyring$ denote the multilinear ring $\mathbb{C}[x_1, ..., x_{n}]/(x_1^2, ..., x_{n}^2)$.
+\subsection{Isomorphism}\label{sec:wireoperations}
+At last we can prove the isomorphism. Recall that \revword{$\csring$} is the ring of controlled states with $n$ outputs. Throughout, we shall let $\polyring$ denote the multilinear ring $\mathbb{C}[x_1, ..., x_{n}]/(x_1^2, ..., x_{n}^2)$.
 
 \begin{thm}\label{thm:iso}
-    There is an isomorphism $\polyring \simeq \tilde{S_n}$.
+    There is an isomorphism \revtext{of unital rings} $\polyring \simeq \mbox{\revword{$\csring$}}$.
 \end{thm}
 
-First, we define the map $\phi_n: \polyring \to \csring$ before proving it induces an isomorphism. $\phi_n$ is defined to map an arbitrary polynomial $p(x_1, ..., x_n) = a_0 + a_1x_n + ... + a_{2^n-1}x_1x_2...x_n$ to the PNF in equation (\ref{eq:pnf}).
+First, we define the map $\phi_n: \polyring \to \csring$ before proving it induces an isomorphism. $\phi_n$ is defined to map an arbitrary polynomial $p(x_1, ..., x_n) = a_0 + a_1x_n + ... + a_{2^n-1}x_1x_2...x_n$ to the PNF in equation (\ref{eq:pnf}). \revtext{In particular,} \revword{$\phi_n(1)=\widetilde{\ket{0^n}}$.}
 
 
 Some important special cases are mapping scalars $a \in \mathbb{C}$ and indeterminates $x_i$:
@@ -97,16 +98,13 @@ Some important special cases are mapping scalars $a \in \mathbb{C}$ and indeterm
    
 The proof that $\phi_n$ is a homomorphism resembles equations (\ref{eq:eg_add}) and (\ref{eq:eg_times}), but with greater generality. That $\phi_n$ is a bijection relies on Proposition \ref{prop:vec_pnf}. The full proof is found in Appendix~\ref{sec:isoproofs}.
 
-We end the section with a note that the arithmetic fragment of the ZXW-calculus defines a subcategory $\mathcal{A}$ of the base symmetric monoidal category (PROP) of the qubit ZXW-calculus.
-Adding $\lowerbox{\redzero}$ to $\mathcal{A}$, this is an instance of a Cartesian Distributive Category as defined in Ref.~\cite{wilson2023diffpolycirc}.
+We end the section with a note \revtext{on how arithmetic diagrams can be composed in} the base symmetric monoidal category (PROP) \revword{$\mathcal C$} of the qubit ZXW-calculus.
+\revtext{For each} \revword{$n$,} \revtext{the arithmetic diagrams of Definition}~\revword{\ref{def:arithmetic}} \revtext{form a subset of} \revword{$\operatorname{Hom}_{\mathcal C}(1,n)$.}
+Note that multi-wire identities $\text{id}_m: m \to m$ where $m \neq 1, m \in \mathbb{N}$ are outside this fragment, because \revtext{arithmetic diagrams have exactly one input. Hence these diagrams alone do not form a subcategory on the natural numbers.}
 
-\paragraph{Objects and Morphisms} The objects of $\mathcal{A}$ are natural numbers $n \in \mathbb{N}$. The set of morphisms consists of arithmetic diagrams $f \in \text{Hom}_{\mathcal{A}}(1, n)$ with exactly one input and $n$ outputs, syntactically generated by the ZXW-calculus generators in Definition~\ref{def:arithmetic}: $\lowerbox{\idwire}: 1 \to 1$, $\lowerbox{\swap}: 2 \to 2$, $\lowerbox[10]{\wspids}: 1 \to n$, $\lowerbox[10]{\zspids}: 1 \to n$, $\lowerbox{\coWs}: 1 \to n$, and $\lowerbox{\numberstate}: 1 \to 0$.
-
-Note that multi-wire identities $\text{id}_m: m \to m$ where $m \neq 1, m \in \mathbb{N}$ are outside this fragment, because $\mathcal{A}$ strictly admits only morphisms of type $1 \to n$ for any $n \in \mathbb{N}$.
-
-\paragraph{Composition} Two arithmetic diagrams $A: 1 \to m$ and $B: 1 \to n$, for $m, n \in \mathbb{N}$, can be composed in $\mathcal{A}$ in the following ways:
+\paragraph{Composition} Two arithmetic diagrams $A: 1 \to m$ and $B: 1 \to n$, for $m, n \in \mathbb{N}$, can be composed in \revword{$\mathcal{C}$} in the following ways:
 \begin{itemize}
-    \item Connecting any output of $A$ as the input to $B$ results in $(B \otimes id_{m-1}) \circ A: 1 \to m+n-1$. For the multilinear polynomial isomorphic to $A$, this performs variable substitution of that output of $A$, by the multilinear polynomial isomorphic to $B$. While this sequentially composes in $\mathcal{C}$ using $id_{m-1}$, the identity on $(m-1)$-qubits, $id_{m-1}$ not being in $\mathcal{A}$ when $m > 2$ does not pose an issue, as the resulting composition remains an arithmetic diagram in $\mathcal{A}$.
+    \item Connecting \revword{the $j$th} output of $A$ as the input to $B$ results in \revword{$(\mathrm{id}_{j-1}\otimes B\otimes\mathrm{id}_{m-j})\circ A$}$:1\to m+n-1$. For the \revword{unique} multilinear polynomial \revtext{corresponding to} $A$, this performs \revtext{substitution of the multilinear polynomial corresponding to} $B$ \revword{for $x_j$.} \revtext{The choice of representative matters since, for example, substituting} \revword{$1$ for $x_j$} \revtext{in the relation} \revword{$x_j^2=0$} \revtext{would give} \revword{$1=0$.}
     \item Connecting the inputs of $A$ and $B$ each to an output of $\lowerbox{\wspid}$ results in a controlled diagram of type $1 \to m+n$, corresponding to adding their corresponding multilinear polynomials, which have no variables in common.
     \item Connecting the inputs of $A$ and $B$ each to an output of $\lowerbox{\zspid}$ results in a controlled diagram of type $1 \to m+n$, corresponding to multiplying their corresponding multilinear polynomials, which have no variables in common.
     \item For any arithmetic diagram, connecting any $k > 1$ outputs each to an input of $\lowerbox{\coWs}: k \to 1$ reduces the number of output wires by $k-1$. This corresponds to identifying those variables of the multilinear polynomial to be the same. For example, if done after the above ways to add or multiply multilinear polynomials without variables in common, this furthermore enables adding or multiplying multilinear polynomials with shared variables.

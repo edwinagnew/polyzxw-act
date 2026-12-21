@@ -1,0 +1,27 @@
+% Define CleanCopy before inputting main.tex
+% to suppress the review shading. Both editions use the same mathematical source.
+\newif\ifshowchanges
+\ifdefined\CleanCopy\showchangesfalse\else\showchangestrue\fi
+\usepackage{framed}
+\usepackage{soul}
+\usepackage{needspace}
+\definecolor{revisionyellow}{RGB}{255,245,164}
+\colorlet{shadecolor}{revisionyellow}
+\ifshowchanges
+  \DeclareRobustCommand{\revtext}[1]{\begingroup\sethlcolor{revisionyellow}\hl{#1}\endgroup}
+  \newenvironment{revision}{\par\setlength{\fboxsep}{3pt}\setlength{\OuterFrameSep}{4pt}\begin{snugshade}}{\end{snugshade}}
+  \DeclareRobustCommand{\revfig}[1]{\begingroup\setlength{\fboxsep}{1.6pt}\colorbox{revisionyellow}{#1}\endgroup}
+  \DeclareRobustCommand{\revword}[1]{\begingroup\setlength{\fboxsep}{0.65pt}\colorbox{revisionyellow}{\strut #1}\endgroup}
+  % In the homomorphism diagrams, distinguish the authors' local markings from revisions.
+  \tikzset{bg/.style={-,filllayer,fill={rgb,255: red,184; green,227; blue,255},draw=lightgray}}
+\else
+  \DeclareRobustCommand{\revtext}[1]{#1}
+  \newenvironment{revision}{\par\ignorespaces}{\par}
+  \DeclareRobustCommand{\revfig}[1]{#1}
+  \DeclareRobustCommand{\revword}[1]{#1}
+\fi
+\hypersetup{hidelinks,pdftitle={Algebraic Structure of Quantum Controlled States and Operators},pdfauthor={Edwin Agnew, Lia Yeh, Richie Yeung},bookmarksnumbered=true}
+\raggedbottom
+\newcommand{\FreeAlg}{\mathbb C\langle\Sigma\rangle}
+\newcommand{\Theory}{\mathcal E_{\Sigma}}
+\newcommand{\Mats}{\widetilde{\mathcal M}_{n}}
