@@ -205,43 +205,7 @@ Since this is indeed the controlled matrix on a controlled gate, we obtain the r
 In this section, we prove a number of lemmas used throughout the paper.
 
 Firstly, \revword{as in~\eqref{eq:wboundary}, we define} the one-input, zero-output W node to have the same syntax and semantics as the one-input, zero-output phase-free X spider, as done for arbitrary finite dimension in~\cite{deVisme2025minzw}.
-%In this work, all our completeness proofs for arithmetic diagrams and controlled states and operators (i.e. excluding Section~\ref{sec:deriveaxioms})
-%The following proof implies that as the only place where $(\ref{rule:TA})$ applied is in the proof of the ZW-calculus rule $\left(\ref{eq:kill_quad}\right)$, it suffices to replace $(\ref{rule:TA})$ by $\left(\ref{eq:kill_quad}\right)$; all rules involving X spiders with two or more legs can be safely disregarded.
-The remainder of this section proves a number of lemmas used throughout the paper that are all syntactic equalities, because they are derived purely through applications of the axioms of the qubit ZXW-calculus given in Figure~\ref{fig:zxw_rules}.
-
-\textbf{Proof of Lemma \ref{lem:kill_quad}}
-\begin{proof}
-\begin{equation*}
-    \tikzfig{kill_quad}
-\end{equation*}
-\end{proof}
-
-
-
-This lemma is the analogue of ~\cite[Lemma 37]{poor2023completeness} for the qubit case.
-
-\begin{lemma}
-    \begin{equation}\label{eq:wdecomp}
-        \tikzfig{triangle-statement}
-        %\tikzfig{w_decomp_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-    \tikzfig{triangle}
-    \end{equation*}
-\end{proof}
-
-\begin{lemma}
-    \begin{equation}\label{eq:wid}
-        \tikzfig{wid}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{wid_proof}
-    \end{equation*}
-\end{proof}
+The remainder of this section proves a number of lemmas used throughout the paper that are all syntactic equalities, because they are derived purely through applications of the \revtext{white-background} axioms of the qubit ZXW-calculus given in Figure~\ref{fig:zxw_rules} \revtext{(with no use of the grey-shaded Hadamard rules} \revword{\eqref{rule:H}} \revtext{or} \revword{\eqref{rule:HD},} \revtext{nor of X-spider fusion).}
 
 \begin{lemma}
     \begin{equation}\label{eq:zerobox}
@@ -266,6 +230,38 @@ This lemma is the analogue of ~\cite[Lemma 37]{poor2023completeness} for the qub
 \end{proof}
 
 \begin{lemma}
+    \begin{equation}\label{eq:wid}
+        \tikzfig{wid}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \revfig{\tikzfig{wid_proof}}
+    \end{equation*}
+\end{proof}
+
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:xunit}
+        \tikzfig{xunit_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{xunit}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\noindent
+\textbf{Proof of Lemma \ref{lem:kill_quad}}
+\begin{proof}
+\begin{equation*}
+    \revfig{\tikzfig{kill_quad}}
+\end{equation*}
+\end{proof}
+
+\begin{lemma}
 \begin{equation}\label{eq:x-x=0}
     \tikzfig{cp_add2_statement}
 \end{equation}
@@ -284,7 +280,7 @@ This lemma is the analogue of ~\cite[Lemma 37]{poor2023completeness} for the qub
 \end{lemma}
 \begin{proof}
 \begin{equation*}
-    \tikzfig{cpk_add}
+    \revfig{\tikzfig{cpk_add}}
 \end{equation*}
 \end{proof}
 

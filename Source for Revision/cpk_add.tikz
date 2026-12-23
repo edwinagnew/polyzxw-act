@@ -80,7 +80,6 @@
 		\node [style=uw] (127) at (6.25, -5) {};
 		\node [style=none] (128) at (6.25, -4) {};
 		\node [style=label] (129) at (6.25, -9.25) {$\ldots$};
-		\node [style=label] (130) at (6.2, -6) {$\ldots$};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (1) to (2.center);

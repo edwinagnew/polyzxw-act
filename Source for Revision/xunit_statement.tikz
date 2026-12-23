@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=none] (0) at (-1.5, 1.25) {};
+		\node [style=rn] (1) at (-1.5, 0.25) {};
+		\node [style=rn] (2) at (-2.15, -0.65) {};
+		\node [style=none] (3) at (-0.85, -1.25) {};
+		\node [style=none] (4) at (0, 0) {$=$};
+		\node [style=none] (5) at (1.25, 1.25) {};
+		\node [style=none] (6) at (1.25, -1.25) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0.center) to (1);
+		\draw [bend right=15] (1) to (2);
+		\draw [bend left=15] (1) to (3.center);
+		\draw (5.center) to (6.center);
+	\end{pgfonlayer}
+\end{tikzpicture}
