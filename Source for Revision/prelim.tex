@@ -11,19 +11,24 @@ The qubit ZXW-calculus is built from the following generators:
   \left\llbracket \; \lowerbox[5]{\ccup} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 1 \end{bmatrix} \\
   \left\llbracket \;\; \tikzfig{zspid} \;\; \right\rrbracket ~=~ |0^m\rangle\langle0^n| + c|1^m\rangle\langle1^n|, c \in \mathbb{C} \qquad
   \left\llbracket \;\; \raisebox{-10pt}{\wspid[0.7]} \;\; \right\rrbracket ~=~ |00\rangle \braz + |01\rangle \brao + |10\rangle \brao \\
-  \left\llbracket \;\;\; \raisebox{-8pt}{\hgate} \;\; \right\rrbracket = \frac{1}{\sqrt{2}}\begin{bmatrix}1 & 1 \\ 1 & -1\end{bmatrix}
+  \mbox{\revfig{$\displaystyle\left\llbracket \;\; \tikzfig{xspid_gen} \;\; \right\rrbracket ~=~ 2^{\frac{m+n-2}{2}}\Big(|+^m\rangle\langle +^n| + (-1)^k |-^m\rangle\langle -^n|\Big), \;\; k \in \{0, 1\}, \; 1 \leq m+n \leq 2$}}
 \end{gather}
+\revtext{where} \revword{$\ket{\pm} := \frac{1}{\sqrt{2}}(\ket{0} \pm \ket{1})$.}
 
 Diagrams can be composed vertically (sequentially) and horizontally (in parallel), which are interpreted as matrix multiplication $\circ$ and tensor product $\otimes$, respectively.  For simplicity, we introduce the following notations:
 
-\begin{gather}\label{eq:notation}
-  \tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2} \qquad \qquad \tikzfig{xcirc}\\ 
-  \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}
+\begin{gather}
+  \label{eq:notation}\tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2} \qquad \qquad \revfig{\tikzfig{xcirc_zero}}\\
+  \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}\\
+  \label{eq:hdef}\revfig{\tikzfig{h_def}}\\
+  \label{eq:xdef}\mbox{\revfig{$\displaystyle\tikzfig{xcirc_kpi} \qquad (k \in \{0, 1\}, \; m+n = 0 \text{ or } m+n \geq 3)$}}
 \end{gather}
 
 where $u_{m,n} = \mbox{\revword{$2$}}^{\frac{m+n-2}{2}} - 1$, such that the green box $\numberbox[u_{m,n}]$ equals the scalar $2^{\frac{m+n-2}{2}}$.
 
 \begin{revision}
+Here \eqref{eq:hdef} defines the Hadamard box as syntactic shorthand for a diagram of Z, X, and W generators, which in turn defines $\{0,\pi\}$-phase X spiders of arities $m+n=0$ and $m+n\geq 3$ via~\eqref{eq:xdef} (such as the three-legged phase-free X spiders in \eqref{rule:B2} and \eqref{rule:TA}, using~\eqref{eq:notation}). Restricting the primitive $\{0,\pi\}$-phase X spiders to $1\leq m+n\leq 2$ allows \eqref{rule:S1} to consist solely of Z-spider fusion, while for every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$, $k\in\{0,1\}$) the colour-change identity of~\eqref{eq:xdef} holds as a derived equality from the white-background rules of Figure~\ref{fig:zxw_rules} (Proposition~\ref{prop:xdecomp}). Arbitrary-phase X spiders are introduced solely in Appendix~\ref{sec:deriveaxioms} once this soundness is established.
+
 We write $W_r$ for the one-input, $r$-output W node in~\eqref{eq:wdef}, and $W_r^{\mathsf T}$ for its transpose. For $r=0,1$ we use the conventions
 \begin{equation}\label{eq:wboundary}
  W_0=\bra0,\qquad W_1=I,\qquad W_0^{\mathsf T}=\ket0,\qquad W_1^{\mathsf T}=I.

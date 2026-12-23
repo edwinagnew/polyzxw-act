@@ -9,6 +9,8 @@
 		\node [style={rn_phase}] (11) at (-2.25, 0.5) {$k\pi$};
 		\node [style={rn_phase}] (12) at (1.75, 0) {$k\pi$};
 		\node [style={rn_phase}] (13) at (3.75, 0) {$k\pi$};
+		\node [style=none] (14) at (-2.25, -1.5) {$\cdots$};
+		\node [style=none] (15) at (2.75, -0.5) {$\cdots$};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw [in=90, out=-180] (4) to (10.center);
