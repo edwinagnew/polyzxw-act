@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Diagram 1: X_{1->1}(\pi) o X_{0->1}(\pi)
+		\node [style={rn_phase}] (0) at (-3.75, 0.85) {$\pi$};
+		\node [style={rn_phase}] (1) at (-3.75, 0.0) {$\pi$};
+		\node [style=none] (2) at (-3.75, -1.1) {};
+
+		\node [style=none] (3) at (-1.9, 0) {$\eqq{\ref{eq:xpi0}}$};
+
+		% Diagram 2: X_{1->1}(\pi) o X_{1->1}(\pi) o X_{0->1}(0)
+		\node [style=rn] (10) at (0, 1.25) {};
+		\node [style={rn_phase}] (11) at (0, 0.45) {$\pi$};
+		\node [style={rn_phase}] (12) at (0, -0.35) {$\pi$};
+		\node [style=none] (13) at (0, -1.25) {};
+
+		\node [style=none] (14) at (1.9, 0) {$\eqq{\ref{eq:pi_inv}}$};
+
+		% Diagram 3: X_{0->1}(0)
+		\node [style=rn] (20) at (3.75, 0.45) {};
+		\node [style=none] (21) at (3.75, -1.1) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1);
+		\draw (1) to (2.center);
+
+		\draw (10) to (11);
+		\draw (11) to (12);
+		\draw (12) to (13.center);
+
+		\draw (20) to (21.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

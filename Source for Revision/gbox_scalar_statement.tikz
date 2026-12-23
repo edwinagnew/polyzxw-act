@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=gbox] (0) at (-1.5, 0) {$c$};
+		\node [style=none] (1) at (0, 0) {$=$};
+		\node [style={rn_phase}] (2) at (1.5, 0.55) {$\pi$};
+		\node [style=gbox] (3) at (1.5, -0.55) {$1+c$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (2) to (3);
+	\end{pgfonlayer}
+\end{tikzpicture}
