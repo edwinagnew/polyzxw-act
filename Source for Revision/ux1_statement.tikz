@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style={rn_phase}] (0) at (-1.55, 1.15) {$\pi$};
+		\node [style=uw] (1) at (-1.55, 0.2) {};
+		\node [style=gn] (2) at (-0.85, -0.55) {};
+		\node [style=none] (3) at (-1.85, -1.25) {};
+
+		\node [style=none] (4) at (0.15, 0) {$=$};
+
+		\node [style=gn] (10) at (1.55, 0.5) {};
+		\node [style=none] (11) at (1.55, -1.25) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1);
+		\draw [in=90, out=-35] (1) to (2);
+		\draw [in=90, out=-135] (1) to (3.center);
+
+		\draw (10) to (11.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

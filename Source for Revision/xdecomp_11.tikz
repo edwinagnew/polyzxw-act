@@ -1,0 +1,159 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Row 1 (y ~ 3.25): k = 0, 1 -> 1
+		\node [style=none] (0) at (-6.0, 4.75) {};
+		\node [style=rn] (1) at (-6.0, 3.25) {};
+		\node [style=none] (2) at (-6.0, 1.75) {};
+
+		\node [style=none] (3) at (-4.35, 3.25) {$\eqq{\ref{rule:S2}}$};
+
+		\node [style=none] (4) at (-2.75, 4.75) {};
+		\node [style=none] (5) at (-2.75, 1.75) {};
+
+		\node [style=none] (6) at (0.15, 3.25) {$\eqq{\ref{rule:H},\ref{rule:S2},\ref{eq:gbox_scalar},\ref{rule:K0}}$};
+
+		\node [style=gbox] (7) at (3.0, 3.25) {$u_{1,1}$};
+		\node [style=none] (8) at (4.35, 5.0) {};
+		\node [style=hbox] (9) at (4.35, 4.1) {};
+		\node [style=gn] (10) at (4.35, 3.25) {};
+		\node [style=hbox] (11) at (4.35, 2.4) {};
+		\node [style=none] (12) at (4.35, 1.5) {};
+
+		% Row 2 (y ~ -3.25): k = 1, 1 -> 1
+		% Diagram 1: X_{1->1}(\pi)
+		\node [style=none] (20) at (-12.2, -1.75) {};
+		\node [style={rn_phase}] (21) at (-12.2, -3.25) {$\pi$};
+		\node [style=none] (22) at (-12.2, -4.75) {};
+
+		\node [style=none] (23) at (-10.45, -3.25) {$\eqq{\ref{rule:H},\ref{rule:HD}}$};
+
+		% Diagram 2: s(1/\sqrt{2}) x (rn_phase \pi -> U(1) -> gbox -2 -> L(1) -> hbox)
+		\node [style={rn_phase}] (30) at (-8.7, -2.7) {$\pi$};
+		\node [style=gbox] (31) at (-8.7, -3.8) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (32) at (-7.45, -0.45) {};
+		\node [style={rn_phase}] (33) at (-7.45, -1.2) {$\pi$};
+		\node [style=uw] (34) at (-7.45, -2.05) {};
+		\node [style=gn] (35) at (-6.75, -2.55) {};
+		\node [style=gbox] (36) at (-7.45, -2.95) {$-2$};
+		\node [style=dw] (37) at (-7.45, -3.85) {};
+		\node [style=gn] (38) at (-6.75, -3.35) {};
+		\node [style=hbox] (39) at (-7.45, -4.75) {};
+		\node [style=none] (40) at (-7.45, -5.55) {};
+
+		\node [style=none] (41) at (-5.45, -3.25) {$\eqq{\ref{eq:bruhat}}$};
+
+		% Diagram 3: s(1/\sqrt{2}) x (U(1) -> gbox -1 -> L(1) -> gbox -2 -> L(1) -> hbox)
+		\node [style={rn_phase}] (50) at (-3.85, -2.7) {$\pi$};
+		\node [style=gbox] (51) at (-3.85, -3.8) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (52) at (-2.6, -0.2) {};
+		\node [style=uw] (53) at (-2.6, -1.0) {};
+		\node [style=gn] (54) at (-1.9, -1.5) {};
+		\node [style=gbox] (55) at (-2.6, -1.85) {$-1$};
+		\node [style=dw] (56) at (-2.6, -2.7) {};
+		\node [style=gn] (57) at (-1.9, -2.2) {};
+		\node [style=gbox] (58) at (-2.6, -3.55) {$-2$};
+		\node [style=dw] (59) at (-2.6, -4.4) {};
+		\node [style=gn] (60) at (-1.9, -3.9) {};
+		\node [style=hbox] (61) at (-2.6, -5.25) {};
+		\node [style=none] (62) at (-2.6, -6.0) {};
+
+		\node [style=none] (63) at (0.05, -3.25) {$\eqq{\ref{rule:Pcpy},\ref{rule:S1},\ref{eq:u_add}}$};
+
+		% Diagram 4: s(1/\sqrt{2}) x (U(1) -> gbox 2 -> L(-1) -> hbox)
+		\node [style={rn_phase}] (70) at (2.4, -2.7) {$\pi$};
+		\node [style=gbox] (71) at (2.4, -3.8) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (72) at (3.65, -0.95) {};
+		\node [style=uw] (73) at (3.65, -1.8) {};
+		\node [style=gn] (74) at (4.35, -2.3) {};
+		\node [style=gbox] (75) at (3.65, -2.75) {$2$};
+		\node [style=dw] (76) at (3.65, -3.75) {};
+		\node [style=gbox] (77) at (4.45, -3.25) {$-1$};
+		\node [style=hbox] (78) at (3.65, -4.7) {};
+		\node [style=none] (79) at (3.65, -5.5) {};
+
+		\node [style=none] (80) at (6.05, -3.25) {$\eqq{\ref{rule:Pcpy},\ref{rule:S1}}$};
+
+		% Diagram 5: s(1/\sqrt{2}) x (U(1) -> gbox -2 -> L(1) -> gn_phase \pi -> hbox)
+		\node [style={rn_phase}] (81) at (8.0, -2.7) {$\pi$};
+		\node [style=gbox] (82) at (8.0, -3.8) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (83) at (9.25, -0.45) {};
+		\node [style=uw] (84) at (9.25, -1.3) {};
+		\node [style=gn] (85) at (9.95, -1.8) {};
+		\node [style=gbox] (86) at (9.25, -2.25) {$-2$};
+		\node [style=dw] (87) at (9.25, -3.2) {};
+		\node [style=gn] (88) at (9.95, -2.7) {};
+		\node [style={gn_phase}] (89) at (9.25, -4.05) {$\pi$};
+		\node [style=hbox] (96) at (9.25, -4.9) {};
+		\node [style=none] (97) at (9.25, -5.7) {};
+
+		\node [style=none] (98) at (11.9, -3.25) {$\eqq{\ref{rule:HD},\ref{eq:gbox_scalar},\ref{rule:K0}}$};
+
+		% Diagram 6: gbox u_{1,1} x (hbox -> gn_phase \pi -> hbox)
+		\node [style=gbox] (90) at (14.4, -3.25) {$u_{1,1}$};
+		\node [style=none] (91) at (15.65, -1.5) {};
+		\node [style=hbox] (92) at (15.65, -2.4) {};
+		\node [style={gn_phase}] (93) at (15.65, -3.25) {$\pi$};
+		\node [style=hbox] (94) at (15.65, -4.1) {};
+		\node [style=none] (95) at (15.65, -5.0) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Row 1
+		\draw (0.center) to (1);
+		\draw (1) to (2.center);
+		\draw (4.center) to (5.center);
+		\draw (8.center) to (9);
+		\draw (9) to (10);
+		\draw (10) to (11);
+		\draw (11) to (12.center);
+
+		% Row 2
+		\draw (20.center) to (21);
+		\draw (21) to (22.center);
+
+		\draw (30) to (31);
+		\draw (32.center) to (33);
+		\draw (33) to (34);
+		\draw [in=90, out=-35] (34) to (35);
+		\draw (34) to (36);
+		\draw (36) to (37);
+		\draw [in=35, out=-90] (38) to (37);
+		\draw (37) to (39);
+		\draw (39) to (40.center);
+
+		\draw (50) to (51);
+		\draw (52.center) to (53);
+		\draw [in=90, out=-35] (53) to (54);
+		\draw (53) to (55);
+		\draw (55) to (56);
+		\draw [in=35, out=-90] (57) to (56);
+		\draw (56) to (58);
+		\draw (58) to (59);
+		\draw [in=35, out=-90] (60) to (59);
+		\draw (59) to (61);
+		\draw (61) to (62.center);
+
+		\draw (70) to (71);
+		\draw (72.center) to (73);
+		\draw [in=90, out=-35] (73) to (74);
+		\draw (73) to (75);
+		\draw (75) to (76);
+		\draw [in=35, out=-90] (77) to (76);
+		\draw (76) to (78);
+		\draw (78) to (79.center);
+
+		\draw (81) to (82);
+		\draw (83.center) to (84);
+		\draw [in=90, out=-35] (84) to (85);
+		\draw (84) to (86);
+		\draw (86) to (87);
+		\draw [in=35, out=-90] (88) to (87);
+		\draw (87) to (89);
+		\draw (89) to (96);
+		\draw (96) to (97.center);
+
+		\draw (91.center) to (92);
+		\draw (92) to (93);
+		\draw (93) to (94);
+		\draw (94) to (95.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

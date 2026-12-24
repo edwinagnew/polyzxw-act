@@ -1,0 +1,114 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Diagram 1: U(1) o X_{1->1}(\pi)
+		\node [style=none] (0) at (-10.75, 1.85) {};
+		\node [style={rn_phase}] (1) at (-10.75, 0.85) {$\pi$};
+		\node [style=uw] (2) at (-10.75, -0.25) {};
+		\node [style=none] (3) at (-11.2, -1.85) {};
+		\node [style=gn] (4) at (-10.1, -1.1) {};
+
+		\node [style=none] (5) at (-8.85, 0) {$\eqq{\ref{rule:Bs1}}$};
+
+		% Diagram 2: bend top wire via cup + W_{1->2} o X_{0->1}(\pi)
+		\node [style=none] (10) at (-7.45, 1.85) {};
+		\node [style=none] (11) at (-7.45, -0.55) {};
+		\node [style=none] (12) at (-6.85, -0.55) {};
+		\node [style={rn_phase}] (13) at (-6.15, 1.65) {$\pi$};
+		\node [style=uw] (14) at (-6.15, 0.75) {};
+		\node [style=uw] (15) at (-5.55, -0.25) {};
+		\node [style=none] (16) at (-5.95, -1.85) {};
+		\node [style=gn] (17) at (-4.95, -1.1) {};
+
+		\node [style=none] (18) at (-3.75, 0) {$\eqq{\ref{rule:Aso}}$};
+
+		% Diagram 3: reassociate W_{1->2} so upper W sends right leg to gn and left leg to lower W
+		\node [style=none] (20) at (-2.4, 1.85) {};
+		\node [style=none] (21) at (-2.4, -0.95) {};
+		\node [style=none] (22) at (-1.8, -0.95) {};
+		\node [style={rn_phase}] (23) at (-0.95, 1.65) {$\pi$};
+		\node [style=uw] (24) at (-0.95, 0.75) {};
+		\node [style=gn] (25) at (-0.3, -0.05) {};
+		\node [style=uw] (26) at (-1.35, -0.2) {};
+		\node [style=none] (27) at (-0.9, -1.85) {};
+
+		\node [style=none] (28) at (0.8, 0) {$\eqq{\ref{rule:Bs1}}$};
+
+		% Diagram 4: upper W o X_{0->1}(\pi) = X(\pi) o Z_{0->1}(1)
+		\node [style=none] (30) at (2.15, 1.85) {};
+		\node [style=none] (31) at (2.15, -0.85) {};
+		\node [style=none] (32) at (2.75, -0.85) {};
+		\node [style=gn] (33) at (3.25, 1.65) {};
+		\node [style={rn_phase}] (34) at (3.25, 0.85) {$\pi$};
+		\node [style=uw] (35) at (3.25, -0.1) {};
+		\node [style=none] (36) at (3.7, -1.85) {};
+
+		\node [style=none] (37) at (4.9, 0) {$\eqq{\ref{rule:K1}}$};
+
+		% Diagram 5: absorb X(\pi) into Z_{0->1}(1) -> W_{1->2} o Z_{0->1}(1) bent
+		\node [style=none] (40) at (6.15, 1.85) {};
+		\node [style=none] (41) at (6.15, -0.75) {};
+		\node [style=none] (42) at (6.75, -0.75) {};
+		\node [style=gn] (43) at (7.25, 1.05) {};
+		\node [style=uw] (44) at (7.25, 0.05) {};
+		\node [style=none] (45) at (7.7, -1.85) {};
+
+		\node [style=none] (46) at (9.45, 0) {$\eqq{\ref{eq:ll_z_w},\ref{rule:S1},\ref{rule:S2}}$};
+
+		% Diagram 6: L(1) o Z_{1->1}(-1) o U(1)
+		\node [style=none] (50) at (11.45, 2.0) {};
+		\node [style=uw] (51) at (11.45, 1.1) {};
+		\node [style=gn] (52) at (12.15, 0.45) {};
+		\node [style=gbox] (53) at (11.45, 0) {$-1$};
+		\node [style=dw] (54) at (11.45, -1.1) {};
+		\node [style=gn] (55) at (12.15, -0.45) {};
+		\node [style=none] (56) at (11.45, -2.0) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Diagram 1
+		\draw (0.center) to (1);
+		\draw (1) to (2);
+		\draw [in=90, out=-140] (2) to (3.center);
+		\draw [in=90, out=-35] (2) to (4);
+
+		% Diagram 2
+		\draw (10.center) to (11.center);
+		\draw [bend right=90, looseness=1.5] (11.center) to (12.center);
+		\draw [in=-140, out=90] (12.center) to (14);
+		\draw (13) to (14);
+		\draw [in=90, out=-40] (14) to (15);
+		\draw [in=90, out=-140] (15) to (16.center);
+		\draw [in=90, out=-35] (15) to (17);
+
+		% Diagram 3
+		\draw (20.center) to (21.center);
+		\draw [bend right=90, looseness=1.5] (21.center) to (22.center);
+		\draw [in=-140, out=90] (22.center) to (26);
+		\draw (23) to (24);
+		\draw [in=90, out=-35] (24) to (25);
+		\draw [in=90, out=-140] (24) to (26);
+		\draw [in=90, out=-45] (26) to (27.center);
+
+		% Diagram 4
+		\draw (30.center) to (31.center);
+		\draw [bend right=90, looseness=1.5] (31.center) to (32.center);
+		\draw [in=-140, out=90] (32.center) to (35);
+		\draw (33) to (34);
+		\draw (34) to (35);
+		\draw [in=90, out=-45] (35) to (36.center);
+
+		% Diagram 5
+		\draw (40.center) to (41.center);
+		\draw [bend right=90, looseness=1.5] (41.center) to (42.center);
+		\draw [in=-140, out=90] (42.center) to (44);
+		\draw (43) to (44);
+		\draw [in=90, out=-45] (44) to (45.center);
+
+		% Diagram 6
+		\draw (50.center) to (51);
+		\draw (51) to (52);
+		\draw (51) to (53);
+		\draw (53) to (54);
+		\draw (54) to (55);
+		\draw (54) to (56.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

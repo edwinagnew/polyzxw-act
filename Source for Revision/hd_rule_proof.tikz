@@ -1,0 +1,333 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Row 1 (y ~ 7): hbox -> h_def -> hd Diagram 6 -> hd Diagram 7
+		\node [style=hbox] (10) at (-11.75, 7) {};
+		\node [style=none] (11) at (-11.75, 9) {};
+		\node [style=none] (12) at (-11.75, 5) {};
+
+		\node [style=none] (13) at (-10.35, 7) {$\eqq{\ref{eq:hdef}}$};
+
+		% Diagram 2: h_def (AND-style shorthand with s(1/\sqrt{2}) and gn_phase \pi -> rn_phase \pi)
+		\node [style={rn_phase}] (20) at (-8.85, 7.5) {$\pi$};
+		\node [style=gbox] (21) at (-8.85, 6.5) {$\frac{1}{\sqrt{2}}$};
+		\node [style={rn_phase}] (22) at (-7.1, 5.25) {$\pi$};
+		\node [style=none] (23) at (-7.45, 9.5) {};
+		\node [style={gn_phase}] (24) at (-5.95, 9.5) {$\pi$};
+		\node [style={rn_phase}] (25) at (-5.95, 8.75) {$\pi$};
+		\node [style={rn_phase}] (26) at (-5.2, 5.225) {$\pi$};
+		\node [style=none] (27) at (-5.2, 4.5) {};
+		\node [style=dw] (28) at (-5.2, 6.25) {};
+		\node [style=gn] (29) at (-5.95, 7.125) {};
+		\node [style=dw] (30) at (-6.7, 6.25) {};
+		\node [style=uw] (31) at (-5.95, 8.0) {};
+
+		\node [style=none] (32) at (-3.6, 7) {$\eqq{\ref{rule:K2},\ref{rule:K1}}$};
+
+		% Diagram 3: s(-1/\sqrt{2}) and gbox -1 -> uw
+		\node [style={rn_phase}] (363) at (-1.85, 7.5) {$\pi$};
+		\node [style=gbox] (364) at (-1.85, 6.5) {$-\frac{1}{\sqrt{2}}$};
+		\node [style={rn_phase}] (181) at (-0.125, 5.25) {$\pi$};
+		\node [style=none] (182) at (-0.5, 9.5) {};
+		\node [style=gbox] (188) at (1.0, 9.125) {$-1$};
+		\node [style={rn_phase}] (189) at (1.75, 5.225) {$\pi$};
+		\node [style=none] (190) at (1.75, 4.5) {};
+		\node [style=dw] (192) at (1.75, 6.25) {};
+		\node [style=gn] (194) at (1.0, 7.125) {};
+		\node [style=dw] (197) at (0.25, 6.25) {};
+		\node [style=uw] (198) at (1.0, 8.125) {};
+
+		\node [style=none] (199) at (3.25, 7) {$\eqq{\ref{eq:breaktwo}}$};
+
+		% Diagram 4: after eq:breaktwo
+		\node [style={rn_phase}] (361) at (4.85, 7.5) {$\pi$};
+		\node [style=gbox] (362) at (4.85, 6.5) {$-\frac{1}{\sqrt{2}}$};
+		\node [style={rn_phase}] (200) at (6.25, 5.25) {$\pi$};
+		\node [style=none] (201) at (6.0, 9.75) {};
+		\node [style=gbox] (202) at (8.125, 9.375) {$-1$};
+		\node [style=gn] (206) at (7.625, 5.5) {};
+		\node [style=uw] (207) at (7.125, 6.25) {};
+		\node [style=gn] (209) at (8.625, 5.5) {};
+		\node [style=uw] (210) at (9.125, 6.25) {};
+		\node [style=gn] (212) at (8.125, 7) {};
+		\node [style={gn_phase}] (213) at (8.625, 7.75) {$\pi$};
+		\node [style=uw] (214) at (8.125, 8.5) {};
+		\node [style=none] (215) at (7.625, 7.75) {};
+		\node [style={rn_phase}] (203) at (9.625, 5.25) {$\pi$};
+		\node [style=none] (204) at (9.625, 4.525) {};
+
+		% Row 2 (y ~ 0.5)
+		\node [style=none] (216) at (-12.5, 0.5) {$\eqq{\ref{eq:flip}}$};
+		\node [style={rn_phase}] (359) at (-11.1, 1) {$\pi$};
+		\node [style=gbox] (360) at (-11.1, 0) {$-\frac{1}{\sqrt{2}}$};
+		\node [style=none] (217) at (-9.625, -1.75) {};
+		\node [style=none] (218) at (-10.25, 3.25) {};
+		\node [style=gbox] (219) at (-8.25, 2.875) {$-1$};
+		\node [style=gn] (220) at (-8.75, -0.25) {};
+		\node [style=dw] (221) at (-9.25, -1) {};
+		\node [style=gn] (222) at (-7.75, -0.25) {};
+		\node [style=dw] (223) at (-7.25, -1) {};
+		\node [style=gn] (224) at (-8.25, 0.5) {};
+		\node [style=gbox] (225) at (-7.75, 1.25) {$-1$};
+		\node [style=uw] (226) at (-8.25, 2) {};
+		\node [style=none] (227) at (-8.75, 1.25) {};
+		\node [style=none] (229) at (-7.25, -1.975) {};
+		\node [style={rn_phase}] (230) at (-9.25, 0.25) {$\pi$};
+		\node [style={rn_phase}] (231) at (-7.25, 0.25) {$\pi$};
+
+		\node [style=none] (232) at (-5.85, 0.5) {$\eqq{\ref{rule:K1}}$};
+		\node [style={rn_phase}] (357) at (-4.65, 1) {$\pi$};
+		\node [style=gbox] (358) at (-4.65, 0) {$-\frac{1}{\sqrt{2}}$};
+		\node [style=none] (233) at (-3.1, -1.75) {};
+		\node [style=none] (234) at (-3.75, 3.25) {};
+		\node [style=gbox] (235) at (-1.75, 2.875) {$-1$};
+		\node [style=gn] (236) at (-2.25, -0.25) {};
+		\node [style=dw] (237) at (-2.75, -1) {};
+		\node [style=gn] (238) at (-1.25, -0.25) {};
+		\node [style=dw] (239) at (-0.75, -1) {};
+		\node [style=gn] (240) at (-1.75, 0.5) {};
+		\node [style=gbox] (241) at (-1.25, 1.25) {$-1$};
+		\node [style=uw] (242) at (-1.75, 2) {};
+		\node [style={rn_phase}] (243) at (-2.25, 1.25) {$\pi$};
+		\node [style=none] (244) at (-0.75, -1.975) {};
+
+		\node [style=none] (245) at (0.25, 0.5) {$\eqq{\ref{rule:Pcpy}}$};
+		\node [style={rn_phase}] (365) at (1.5, 1) {$\pi$};
+		\node [style=gbox] (366) at (1.5, 0) {$-\frac{1}{\sqrt{2}}$};
+		\node [style=none] (246) at (3.125, -2) {};
+		\node [style=none] (247) at (2.5, 3.5) {};
+		\node [style=gn] (249) at (4, -0.5) {};
+		\node [style=dw] (250) at (3.5, -1.25) {};
+		\node [style=gn] (251) at (5, -0.5) {};
+		\node [style=dw] (252) at (5.5, -1.25) {};
+		\node [style=gn] (253) at (4.5, 0.25) {};
+		\node [style={rn_phase}] (256) at (4, 1) {$\pi$};
+		\node [style=none] (257) at (5.5, -2.225) {};
+		\node [style=gn] (258) at (4.5, 3.375) {};
+		\node [style=gn] (259) at (5, 1.75) {};
+		\node [style=uw] (260) at (4.5, 2.5) {};
+		\node [style=gbox] (261) at (4, 1.75) {$-1$};
+
+		\node [style=none] (262) at (6.4, 0.5) {$\eqq{\ref{rule:K2}}$};
+		\node [style={rn_phase}] (329) at (7.55, 1) {$\pi$};
+		\node [style=gbox] (330) at (7.55, 0) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (263) at (9.1, -2) {};
+		\node [style=none] (264) at (8.5, 3.75) {};
+		\node [style=gn] (265) at (10.0, -0.5) {};
+		\node [style=dw] (266) at (9.5, -1.25) {};
+		\node [style=gn] (267) at (11.0, -0.5) {};
+		\node [style=dw] (268) at (11.5, -1.25) {};
+		\node [style=gn] (269) at (10.5, 0.25) {};
+		\node [style=gbox] (270) at (10.0, 1) {$-1$};
+		\node [style=none] (271) at (11.5, -2.225) {};
+		\node [style=gn] (272) at (10.5, 3.375) {};
+		\node [style=gn] (273) at (11.0, 1.75) {};
+		\node [style=uw] (274) at (10.5, 2.5) {};
+		\node [style={rn_phase}] (275) at (10.0, 1.75) {$\pi$};
+
+		% Row 3 (y ~ -6)
+		\node [style=none] (276) at (-12.5, -6) {$\eqq{\ref{eq:flip}}$};
+		\node [style={rn_phase}] (331) at (-11.35, -5.5) {$\pi$};
+		\node [style=gbox] (332) at (-11.35, -6.5) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (277) at (-9.625, -8.25) {};
+		\node [style=none] (278) at (-10.25, -3.25) {};
+		\node [style=gn] (279) at (-8.75, -6.75) {};
+		\node [style=dw] (280) at (-9.25, -7.5) {};
+		\node [style=gn] (281) at (-7.75, -6.75) {};
+		\node [style=dw] (282) at (-7.25, -7.5) {};
+		\node [style=gbox] (283) at (-8.25, -6) {$-1$};
+		\node [style=none] (285) at (-7.25, -8.475) {};
+		\node [style=gn] (286) at (-8.75, -3.375) {};
+		\node [style=gn] (287) at (-7.75, -4) {};
+		\node [style=dw] (288) at (-8.25, -4.75) {};
+		\node [style={rn_phase}] (290) at (-8.75, -4) {$\pi$};
+
+		\node [style=none] (291) at (-5.85, -6) {$\eqq{\ref{rule:K1}}$};
+		\node [style={rn_phase}] (333) at (-4.75, -5.5) {$\pi$};
+		\node [style=gbox] (334) at (-4.75, -6.5) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (292) at (-3.25, -8.25) {};
+		\node [style=none] (293) at (-3.9, -3.25) {};
+		\node [style=gn] (294) at (-2.375, -6.75) {};
+		\node [style=dw] (295) at (-2.875, -7.5) {};
+		\node [style=gn] (296) at (-1.375, -6.75) {};
+		\node [style=dw] (297) at (-0.875, -7.5) {};
+		\node [style=gbox] (298) at (-1.875, -6) {$-1$};
+		\node [style=none] (299) at (-0.875, -8.475) {};
+		\node [style=gn] (301) at (-1.375, -4) {};
+		\node [style=dw] (302) at (-1.875, -4.75) {};
+		\node [style=gn] (303) at (-2.375, -4) {};
+
+		\node [style=none] (304) at (0.125, -6) {$\eqq{\ref{rule:Add}}$};
+		\node [style={rn_phase}] (339) at (1.25, -5.5) {$\pi$};
+		\node [style=gbox] (340) at (1.25, -6.5) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (305) at (2.625, -8.25) {};
+		\node [style=none] (306) at (1.95, -3.25) {};
+		\node [style=gn] (307) at (3.5, -6.75) {};
+		\node [style=dw] (308) at (3, -7.5) {};
+		\node [style=gn] (309) at (4.5, -6.75) {};
+		\node [style=dw] (310) at (5, -7.5) {};
+		\node [style=gbox] (311) at (4, -6) {$-1$};
+		\node [style=none] (312) at (5, -8.475) {};
+		\node [style=gbox] (314) at (4, -4.75) {$2$};
+
+		\node [style=none] (315) at (6.0, -6) {$=$};
+		\node [style={rn_phase}] (337) at (7.0, -5.5) {$\pi$};
+		\node [style=gbox] (338) at (7.0, -6.5) {$\frac{1}{\sqrt{2}}$};
+		\node [style=gn] (318) at (8.875, -5.25) {};
+		\node [style=uw] (319) at (8.375, -4.5) {};
+		\node [style=gn] (320) at (7.875, -6.75) {};
+		\node [style=dw] (321) at (8.375, -7.5) {};
+		\node [style=gbox] (322) at (8.375, -6) {$-2$};
+		\node [style=none] (323) at (8.375, -8.475) {};
+		\node [style=none] (324) at (8.375, -3.5) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Diagram 1
+		\draw (11.center) to (10);
+		\draw (10) to (12.center);
+
+		% Diagram 2
+		\draw (20) to (21);
+		\draw [in=-180, out=-90, looseness=0.25] (23.center) to (22);
+		\draw (27.center) to (26);
+		\draw [in=150, out=-60, looseness=0.75] (29) to (28);
+		\draw [in=-150, out=150, looseness=0.50] (30) to (31);
+		\draw [in=-30, out=30, looseness=0.50] (28) to (31);
+		\draw (31) to (29);
+		\draw (24) to (25);
+		\draw (25) to (31);
+		\draw [in=0, out=-90, looseness=0.75] (30) to (22);
+		\draw (28) to (26);
+		\draw [in=30, out=-120, looseness=0.75] (29) to (30);
+
+		% Diagram 3
+		\draw (363) to (364);
+		\draw [in=-180, out=-90, looseness=0.25] (182.center) to (181);
+		\draw (190.center) to (189);
+		\draw [in=150, out=-60, looseness=0.75] (194) to (192);
+		\draw [in=-150, out=150, looseness=0.50] (197) to (198);
+		\draw [in=-30, out=30, looseness=0.50] (192) to (198);
+		\draw (198) to (194);
+		\draw (188) to (198);
+		\draw [in=0, out=-90, looseness=0.75] (197) to (181);
+		\draw (192) to (189);
+		\draw [in=30, out=-120, looseness=0.75] (194) to (197);
+
+		% Diagram 4
+		\draw (361) to (362);
+		\draw [in=-165, out=-90, looseness=0.25] (201.center) to (200);
+		\draw (204.center) to (203);
+		\draw [in=90, out=-30] (207) to (206);
+		\draw [in=90, out=-150] (210) to (209);
+		\draw [in=90, out=-135] (212) to (207);
+		\draw [in=90, out=-45] (212) to (210);
+		\draw (214)
+			 to [in=90, out=-150] (215.center)
+			 to [in=90, out=-90, looseness=0.75] (212);
+		\draw [in=90, out=-30] (214) to (213);
+		\draw (202) to (214);
+		\draw [in=-150, out=15, looseness=1.50] (200) to (207);
+		\draw [in=90, out=-30] (210) to (203);
+
+		% Row 2
+		\draw (359) to (360);
+		\draw [in=180, out=-90, looseness=0.50] (218.center) to (217.center);
+		\draw [in=-90, out=30] (221) to (220);
+		\draw [in=-90, out=150] (223) to (222);
+		\draw (226)
+			 to [in=90, out=-150] (227.center)
+			 to [in=90, out=-90, looseness=0.75] (224);
+		\draw [in=90, out=-30] (226) to (225);
+		\draw (219) to (226);
+		\draw [in=-90, out=0] (217.center) to (221);
+		\draw (224) to (230);
+		\draw [in=150, out=-165] (230) to (221);
+		\draw (224) to (231);
+		\draw [in=30, out=-15] (231) to (223);
+		\draw (229.center) to (223);
+
+		\draw (357) to (358);
+		\draw [in=180, out=-90, looseness=0.50] (234.center) to (233.center);
+		\draw [in=-90, out=30] (237) to (236);
+		\draw [in=-90, out=150] (239) to (238);
+		\draw [in=90, out=-150] (242) to (243);
+		\draw [in=90, out=-90, looseness=0.75] (243) to (240);
+		\draw [in=90, out=-30] (242) to (241);
+		\draw (235) to (242);
+		\draw [in=-90, out=0] (233.center) to (237);
+		\draw (244.center) to (239);
+		\draw [in=150, out=-165] (240) to (237);
+		\draw [in=30, out=-15] (240) to (239);
+
+		\draw (365) to (366);
+		\draw [in=180, out=-90, looseness=0.50] (247.center) to (246.center);
+		\draw [in=-90, out=30] (250) to (249);
+		\draw [in=-90, out=150] (252) to (251);
+		\draw [in=90, out=-90, looseness=0.75] (256) to (253);
+		\draw [in=-90, out=0] (246.center) to (250);
+		\draw (257.center) to (252);
+		\draw [in=150, out=-165] (253) to (250);
+		\draw [in=30, out=-15] (253) to (252);
+		\draw [in=90, out=-150] (260) to (261);
+		\draw [in=90, out=-30] (260) to (259);
+		\draw (258) to (260);
+		\draw (261) to (256);
+
+		\draw (329) to (330);
+		\draw [in=180, out=-90, looseness=0.50] (264.center) to (263.center);
+		\draw [in=-90, out=30] (266) to (265);
+		\draw [in=-90, out=150] (268) to (267);
+		\draw [in=90, out=-90, looseness=0.75] (270) to (269);
+		\draw [in=-90, out=0] (263.center) to (266);
+		\draw (271.center) to (268);
+		\draw [in=150, out=-165] (269) to (266);
+		\draw [in=30, out=-15] (269) to (268);
+		\draw [in=90, out=-150] (274) to (275);
+		\draw [in=90, out=-30] (274) to (273);
+		\draw (272) to (274);
+		\draw (275) to (270);
+
+		% Row 3
+		\draw (331) to (332);
+		\draw [in=180, out=-90, looseness=0.50] (278.center) to (277.center);
+		\draw [in=-90, out=30] (280) to (279);
+		\draw [in=-90, out=150] (282) to (281);
+		\draw [in=-90, out=0] (277.center) to (280);
+		\draw (285.center) to (282);
+		\draw [in=150, out=-165] (283) to (280);
+		\draw [in=30, out=-15] (283) to (282);
+		\draw [in=-90, out=30] (288) to (287);
+		\draw (286) to (290);
+		\draw [in=150, out=-90] (290) to (288);
+		\draw (288) to (283);
+
+		\draw (333) to (334);
+		\draw [in=180, out=-90, looseness=0.50] (293.center) to (292.center);
+		\draw [in=-90, out=30] (295) to (294);
+		\draw [in=-90, out=150] (297) to (296);
+		\draw [in=-90, out=0] (292.center) to (295);
+		\draw (299.center) to (297);
+		\draw [in=150, out=-165] (298) to (295);
+		\draw [in=30, out=-15] (298) to (297);
+		\draw [in=-90, out=30] (302) to (301);
+		\draw [in=150, out=-90] (303) to (302);
+		\draw (302) to (298);
+
+		\draw (339) to (340);
+		\draw [in=180, out=-90, looseness=0.50] (306.center) to (305.center);
+		\draw [in=-90, out=30] (308) to (307);
+		\draw [in=-90, out=150] (310) to (309);
+		\draw [in=-90, out=0] (305.center) to (308);
+		\draw (312.center) to (310);
+		\draw [in=150, out=-165] (311) to (308);
+		\draw [in=30, out=-15] (311) to (310);
+		\draw (314) to (311);
+
+		\draw (337) to (338);
+		\draw [in=90, out=-30] (319) to (318);
+		\draw [in=-90, out=150] (321) to (320);
+		\draw (323.center) to (321);
+		\draw [in=-150, out=165] (322) to (319);
+		\draw [in=30, out=-15] (322) to (321);
+		\draw (324.center) to (319);
+	\end{pgfonlayer}
+\end{tikzpicture}

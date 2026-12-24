@@ -1,0 +1,50 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Diagram 1: U(-a) o U(a)
+		\node [style=none] (0) at (-6.75, 1.85) {};
+		\node [style=uw] (1) at (-6.75, 0.9) {};
+		\node [style=gbox] (2) at (-5.95, 0.2) {$a$};
+		\node [style=uw] (3) at (-6.75, -0.45) {};
+		\node [style=gbox] (4) at (-5.85, -1.15) {$-a$};
+		\node [style=none] (5) at (-6.75, -1.85) {};
+
+		\node [style=none] (6) at (-4.3, 0) {$\eqq{\ref{eq:u_add}}$};
+
+		% Diagram 2: U(0)
+		\node [style=none] (10) at (-2.45, 1.65) {};
+		\node [style=uw] (11) at (-2.45, 0.35) {};
+		\node [style=gbox] (12) at (-1.65, -0.55) {$0$};
+		\node [style=none] (13) at (-2.45, -1.65) {};
+
+		\node [style=none] (14) at (-0.2, 0) {$\eqq{\ref{rule:Zer}}$};
+
+		% Diagram 3: (id x X_{1->0}(0)) o W_{1->2}
+		\node [style=none] (20) at (1.55, 1.65) {};
+		\node [style=uw] (21) at (1.55, 0.35) {};
+		\node [style=rn] (22) at (2.3, -0.55) {};
+		\node [style=none] (23) at (1.55, -1.65) {};
+
+		\node [style=none] (24) at (3.75, 0) {$\eqq{\ref{eq:wid}}$};
+
+		% Diagram 4: id_1
+		\node [style=none] (30) at (5.35, 1.65) {};
+		\node [style=none] (31) at (5.35, -1.65) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0.center) to (1);
+		\draw [in=90, out=-35] (1) to (2);
+		\draw (1) to (3);
+		\draw [in=90, out=-35] (3) to (4);
+		\draw (3) to (5.center);
+
+		\draw (10.center) to (11);
+		\draw [in=90, out=-35] (11) to (12);
+		\draw (11) to (13.center);
+
+		\draw (20.center) to (21);
+		\draw [in=90, out=-35] (21) to (22);
+		\draw (21) to (23.center);
+
+		\draw (30.center) to (31.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

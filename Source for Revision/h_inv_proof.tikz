@@ -1,0 +1,117 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Diagram 1: H o H
+		\node [style=none] (0) at (-11.75, 2.5) {};
+		\node [style=hbox] (1) at (-11.75, 0.75) {};
+		\node [style=hbox] (2) at (-11.75, -0.75) {};
+		\node [style=none] (3) at (-11.75, -2.5) {};
+
+		\node [style=none] (4) at (-10.2, 0) {$\eqq{\ref{rule:HD}}$};
+
+		% Diagram 2: s(1/\sqrt{2}) x s(1/\sqrt{2}) x (U(1) -> gbox -2 -> L(1) -> U(1) -> gbox -2 -> L(1))
+		\node [style={rn_phase}] (10) at (-8.5, 1.65) {$\pi$};
+		\node [style=gbox] (11) at (-8.5, 0.55) {$\frac{1}{\sqrt{2}}$};
+		\node [style={rn_phase}] (12) at (-8.5, -0.55) {$\pi$};
+		\node [style=gbox] (13) at (-8.5, -1.65) {$\frac{1}{\sqrt{2}}$};
+		\node [style=none] (14) at (-7.0, 3.1) {};
+		\node [style=uw] (15) at (-7.0, 2.3) {};
+		\node [style=gn] (16) at (-6.3, 1.75) {};
+		\node [style=gbox] (17) at (-7.0, 1.35) {$-2$};
+		\node [style=dw] (18) at (-7.0, 0.45) {};
+		\node [style=gn] (19) at (-6.3, 0.95) {};
+		\node [style=uw] (20) at (-7.0, -0.45) {};
+		\node [style=gn] (21) at (-6.3, -0.95) {};
+		\node [style=gbox] (22) at (-7.0, -1.35) {$-2$};
+		\node [style=dw] (23) at (-7.0, -2.3) {};
+		\node [style=gn] (24) at (-6.3, -1.75) {};
+		\node [style=none] (25) at (-7.0, -3.1) {};
+
+		\node [style=none] (26) at (-4.1, 0) {$\eqq{\ref{eq:ul_swap},\ref{rule:K0},\ref{rule:S1}}$};
+
+		% Diagram 3: scalars cancel; U(1) -> gbox -2 -> U(1/2) -> gbox 1/4 -> L(1/2) -> gbox -2 -> L(1)
+		\node [style=none] (30) at (-1.5, 3.85) {};
+		\node [style=uw] (31) at (-1.5, 3.05) {};
+		\node [style=gn] (32) at (-0.8, 2.55) {};
+		\node [style=gbox] (33) at (-1.5, 2.15) {$-2$};
+		\node [style=uw] (34) at (-1.5, 1.25) {};
+		\node [style=gbox] (35) at (-0.65, 0.65) {$\frac{1}{2}$};
+		\node [style=gbox] (36) at (-1.5, 0) {$\frac{1}{4}$};
+		\node [style=dw] (37) at (-1.5, -1.25) {};
+		\node [style=gbox] (38) at (-0.65, -0.65) {$\frac{1}{2}$};
+		\node [style=gbox] (39) at (-1.5, -2.15) {$-2$};
+		\node [style=dw] (40) at (-1.5, -3.05) {};
+		\node [style=gn] (41) at (-0.8, -2.55) {};
+		\node [style=none] (42) at (-1.5, -3.85) {};
+
+		\node [style=none] (43) at (1.35, 0) {$\eqq{\ref{rule:Pcpy},\ref{rule:S1}}$};
+
+		% Diagram 4: U(1) -> U(-1) -> gn -> L(-1) -> L(1)
+		\node [style=none] (50) at (3.75, 2.95) {};
+		\node [style=uw] (51) at (3.75, 2.05) {};
+		\node [style=gn] (52) at (4.45, 1.55) {};
+		\node [style=uw] (53) at (3.75, 1.05) {};
+		\node [style=gbox] (54) at (4.55, 0.5) {$-1$};
+		\node [style=gn] (55) at (3.75, 0) {};
+		\node [style=dw] (56) at (3.75, -1.05) {};
+		\node [style=gbox] (57) at (4.55, -0.5) {$-1$};
+		\node [style=dw] (58) at (3.75, -2.05) {};
+		\node [style=gn] (59) at (4.45, -1.55) {};
+		\node [style=none] (60) at (3.75, -2.95) {};
+
+		\node [style=none] (61) at (6.75, 0) {$\eqq{\ref{eq:u_inv},\ref{rule:S2}}$};
+
+		% Diagram 5: id_1
+		\node [style=none] (70) at (9.0, 2.5) {};
+		\node [style=none] (71) at (9.0, -2.5) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Diagram 1
+		\draw (0.center) to (1);
+		\draw (1) to (2);
+		\draw (2) to (3.center);
+
+		% Diagram 2
+		\draw (10) to (11);
+		\draw (12) to (13);
+		\draw (14.center) to (15);
+		\draw [in=90, out=-35] (15) to (16);
+		\draw (15) to (17);
+		\draw (17) to (18);
+		\draw [in=35, out=-90] (19) to (18);
+		\draw (18) to (20);
+		\draw [in=90, out=-35] (20) to (21);
+		\draw (20) to (22);
+		\draw (22) to (23);
+		\draw [in=35, out=-90] (24) to (23);
+		\draw (23) to (25.center);
+
+		% Diagram 3
+		\draw (30.center) to (31);
+		\draw [in=90, out=-35] (31) to (32);
+		\draw (31) to (33);
+		\draw (33) to (34);
+		\draw [in=90, out=-35] (34) to (35);
+		\draw (34) to (36);
+		\draw (36) to (37);
+		\draw [in=35, out=-90] (38) to (37);
+		\draw (37) to (39);
+		\draw (39) to (40);
+		\draw [in=35, out=-90] (41) to (40);
+		\draw (40) to (42.center);
+
+		% Diagram 4
+		\draw (50.center) to (51);
+		\draw [in=90, out=-35] (51) to (52);
+		\draw (51) to (53);
+		\draw [in=90, out=-35] (53) to (54);
+		\draw (53) to (55);
+		\draw (55) to (56);
+		\draw [in=35, out=-90] (57) to (56);
+		\draw (56) to (58);
+		\draw [in=35, out=-90] (59) to (58);
+		\draw (58) to (60.center);
+
+		% Diagram 5
+		\draw (70.center) to (71.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

@@ -319,57 +319,58 @@ The remainder of this section proves a number of lemmas used throughout the pape
 
 
 \section{Derivation of the qubit ZXW-calculus axioms}\label{sec:deriveaxioms}
-This section derives the axioms of Figure~\ref{fig:zxw_rules}, purely through syntactic equalities of axioms directly sourced from the arbitrary finite dimension setting derived in~\cite{poor2023completeness}, with the dimension then restricted to two to recover the qubit case. We then derived using these rules other simpler rules introduced by earlier works, notably~\cite{wang2022algebraiczx}, to choose simpler axioms complete for the qubit ZXW-calculus for Figure~\ref{fig:zxw_rules}.
+\begin{revision}
+This appendix is organised into two parts. In Section~\ref{sec:derive_gray}, starting strictly from the white-background rules of Figure~\ref{fig:zxw_rules} and the syntactic shorthands~\eqref{eq:notation}--\eqref{eq:xdef} (with no use of X-spider fusion or colour-change), we derive the two grey-shaded Hadamard rules \eqref{rule:HD} and \eqref{rule:H}, establish the Hadamard-conjugated colour-change identity for every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$, $k\in\{0,1\}$), and use this soundness to introduce arbitrary-phase X spiders and derive single-wire X-spider fusion and X-basis copying. In Section~\ref{sec:specialise_qudit}, we record how the rule set of Figure~\ref{fig:zxw_rules} specialises from the arbitrary-finite-dimension ZXW-calculus~\cite{poor2023completeness}.
 
-Some of the rules are trivial in the qubit setting and were thus disregarded in this work: $(D1)$, $(H1)$, $(ZV)$, $(VW)$ reduce to the same diagram on both sides of the equality, being identity. Likewise, the $-1$ multiplier which equals the identity in the qubit setting is omitted in the second equality of $(P1)$, here renamed to $\left(\ref{rule:H}\right)$ to match the original rule name.
+\subsection{Derivation of \eqref{rule:HD}, \eqref{rule:H}, and $\{0,\pi\}$-phase X-spider colour-change}\label{sec:derive_gray}
+We begin with elementary lemmas derived solely from the white-background rules of Figure~\ref{fig:zxw_rules} and Appendix~\ref{sec:applem}.
 
-For $(VA)$, adopting the \revword{convention~\eqref{eq:wboundary}} that the one-output W node is the identity --- which moreover \revword{agrees} with \cite{deVisme2025minzw} --- makes the equation trivial in the qubit setting.
-
-% It is straightforward to see that $(KZ)$ in the qubit setting is derivable through observing all its multipliers are identities in the qubit setting, unfusing a one-output X spider, applying the generalised $(\ref{rule:TA})$ rule from Lemmas 39 and 40 of~\cite{poor2023completeness} (neither of which apply $(KZ)$), and applying $(\ref{rule:Bs0})$ then $(\ref{rule:K0})$.
-First we prove $(KZ)$. This proof relies on the generalised $(\ref{rule:TA})$ rule from Lemmas 39 and 40 of~\cite{poor2023completeness}, whose proof is identical in the qubit case. Note also that all multipliers on the LHS of $(KZ)$ simplify to the identity.
-
+\end{revision}
+\Needspace{12\baselineskip}
+\begin{revision}
 \begin{lemma}
-\begin{equation}\tag{KZ}
-    \tikzfig{KZ-statement}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\begin{equation*}
-    \tikzfig{KZ}
-\end{equation*}
-\end{proof}
-
-
-The remainder of this section is to derive $(\ref{rule:HD})$ from $(HD)$ of~\cite{poor2023completeness}, for which we first derive a number of lemmas.
-
-\begin{lemma}
-    \begin{equation}\label{eq:hopf}
-        \tikzfig{hopf_statement}
+    \begin{equation}\label{eq:pi_inv}
+        \tikzfig{pi_inv_statement}
     \end{equation}
 \end{lemma}
 \begin{proof}
     \begin{equation*}
-    \tikzfig{hopf}
+        \tikzfig{pi_inv}
     \end{equation*}
 \end{proof}
+\end{revision}
 
-Next, we will prove $(\ref{rule:Bs1})$ from the $(\ref{rule:Bs1})$ rule of~\cite{poor2023completeness} restricted to the qubit setting, which is:
-\begin{equation}\label{eq:tpcd}
-    \tikzfig{trianglepicopydit2}
-\end{equation}
-
+\Needspace{18\baselineskip}
+\begin{revision}
 \begin{lemma}
-    \begin{equation}\label{eq:wpi}
-        \tikzfig{pi-statement}
+    \begin{gather}
+        \label{eq:xpi0}\tikzfig{xpi0_statement}\\
+        \label{eq:xpipi}\tikzfig{xpipi_statement}
+    \end{gather}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{xpi0}
+    \end{equation*}
+    \begin{equation*}
+        \tikzfig{xpi0_2}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{12\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:gbox_scalar}
+        \tikzfig{gbox_scalar_statement}
     \end{equation}
 \end{lemma}
 \begin{proof}
     \begin{equation*}
-        \tikzfig{pi}
+        \tikzfig{gbox_scalar}
     \end{equation*}
 \end{proof}
-Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{rule:Bs1})$ rule of~\cite{poor2023completeness} restricted to the qubit setting), and we can derive the latter from the former by simply applying $(\ref{rule:K1})$, we have opted to replace the latter axiom with the former, which is simpler, in Figure~\ref{fig:zxw_rules}.
+\end{revision}
 
 \begin{lemma}
     \begin{equation}\label{eq:flip}
@@ -378,7 +379,7 @@ Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{
 \end{lemma}
 \begin{proof}
     \begin{equation*}
-        \tikzfig{flip}
+        \revfig{\tikzfig{flip}}
     \end{equation*}
 \end{proof}
 
@@ -391,30 +392,6 @@ Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{
     \revword{We show that $(\bra1\otimes I)W_2=\ket0\bra1$.}
     \begin{equation*}
         \revfig{\tikzfig{wont}}
-    \end{equation*}
-    \revtext{For the step labelled} \revword{\eqref{eq:flip},} \revtext{compose both sides of that equation with a red} \revword{$\pi$} \revtext{spider above and below. Two consecutive red} \revword{$\pi$} \revtext{spiders cancel by} \revword{\eqref{eq:notation}, \eqref{rule:H}, \eqref{rule:S1} and \eqref{rule:S2}.} \revtext{We use the same cancellation after the last application of} \revword{\eqref{rule:K0}.}
-\end{proof}
-
-
-\begin{lemma}
-\begin{equation}\label{eq:inner}
-	\tikzfig{inner_statement}
-\end{equation}
-\end{lemma}
-\begin{proof}
-\begin{equation*}
-\tikzfig{inner}
-\end{equation*}
-\end{proof}
-
-\begin{lemma}
-    \begin{equation}\label{eq:xcpy}
-        \tikzfig{xcpy_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{xcpy}
     \end{equation*}
 \end{proof}
 
@@ -430,17 +407,6 @@ Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{
 \end{proof}
 
 \begin{lemma}
-    \begin{equation}\label{eq:break}
-        \tikzfig{break-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{break}
-    \end{equation*}
-\end{proof}
-
-\begin{lemma}
     \begin{equation}\label{eq:breaktwo}
         \tikzfig{break2-statement}
     \end{equation}
@@ -451,7 +417,276 @@ Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{
     \end{equation*}
 \end{proof}
 
-Finally, we derive the axiom $(\ref{rule:HD})$.
+\Needspace{14\baselineskip}
+\begin{revision}
+We can now derive the grey-shaded Hadamard decomposition rule \eqref{rule:HD} directly from the defining shorthand~\eqref{eq:hdef} for the Hadamard box. Compare~\eqref{eq:hdef} with the diagram for the binary AND gate in Definition~\ref{def:and}:
+\begin{equation*}
+    \tikzfig{hdand}
+\end{equation*}
+which applies a $-1$ phase determined by the logical AND of the input and output bits, up to the $\frac{1}{\sqrt{2}}$ normalisation scalar.
+\end{revision}
+
+\Needspace{23\baselineskip}
+\begin{revision}
+\begin{prop}[Derivation of \eqref{rule:HD}]\label{prop:hd_rule}
+    Rule~\eqref{rule:HD} of Figure~\ref{fig:zxw_rules} is derivable from the white-background rules.
+\end{prop}
+\begin{proof}
+    \begin{equation*}
+        \scalebox{0.92}{\tikzfig{hd_rule_proof}}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{6\baselineskip}
+\begin{revision}
+To derive the grey-shaded Hadamard self-inverse rule \eqref{rule:H} and $\{0,\pi\}$-phase X-spider colour-change without appealing to Theorem~\ref{thm:uni_pnf}, we first establish elementary identities for the upper-triangular shear gadgets (and, by cup/cap transpose via~\eqref{eq:wdef}, their lower-triangular counterparts) followed by two shear-exchange lemmas, applying at most one non-simple rewrite rule at each step.
+\end{revision}
+
+\Needspace{29\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{gather}
+        \label{eq:u_add}\tikzfig{u_add_statement}\\
+        \label{eq:u_inv}\tikzfig{u_inv_statement}\\
+        \label{eq:ux1}\tikzfig{ux1_statement}
+    \end{gather}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{u_add_proof}
+    \end{equation*}
+    \begin{equation*}
+        \tikzfig{u_inv_proof}
+    \end{equation*}
+    \begin{equation*}
+        \tikzfig{ux1_proof}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{14\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:uu_pnf}
+        \tikzfig{uu_pnf_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{uu_pnf}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{28\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:half_bzw}
+        \tikzfig{half_bzw_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{half_bzw}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{42\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:ll_z_w}
+        \tikzfig{ll_z_w_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \scalebox{0.9}{\tikzfig{ll_z_w_1}}
+    \end{equation*}
+    \begin{equation*}
+        \scalebox{0.9}{\tikzfig{ll_z_w_2}}
+    \end{equation*}
+    \begin{equation*}
+        \scalebox{0.9}{\tikzfig{ll_z_w_3}}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{14\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:bruhat}
+        \tikzfig{bruhat_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \scalebox{0.9}{\tikzfig{bruhat}}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{28\baselineskip}
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:ul_swap}
+        \tikzfig{ul_swap_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \scalebox{0.9}{\tikzfig{ul_swap}}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{13\baselineskip}
+\begin{revision}
+\begin{prop}[Derivation of \eqref{rule:H}]\label{prop:h_rule}
+    Rule~\eqref{rule:H} of Figure~\ref{fig:zxw_rules} is derivable from the white-background rules.
+\end{prop}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{h_inv_proof}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{30\baselineskip}
+\begin{revision}
+\begin{prop}[$\{0,\pi\}$-phase X-spider colour-change]\label{prop:xdecomp}
+    For every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$ and $k\in\{0,1\}$), the Hadamard-conjugated colour-change decomposition of~\eqref{eq:xdef} is derivable from the white-background rules of Figure~\ref{fig:zxw_rules}.
+\end{prop}
+\begin{proof}
+    For $m+n=1$, we prove the $0\to 1$ cases $k=0$ and $k=1$ (from which the $1\to 0$ cases follow by cup/cap transpose, as the Hadamard shorthand is self-transpose by \eqref{rule:HD} and~\eqref{eq:wdef}):
+    \begin{equation*}
+        \scalebox{0.88}{\tikzfig{xdecomp_01}}
+    \end{equation*}
+    For $m+n=2$, we prove the $1\to 1$ cases $k=0$ and $k=1$ (from which the $0\to 2$ and $2\to 0$ cases follow by bending one wire with $\ccap$ or $\ccup$):
+    \begin{equation*}
+        \scalebox{0.84}{\tikzfig{xdecomp_11}}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\Needspace{14\baselineskip}
+\begin{revision}
+Combining Proposition~\ref{prop:xdecomp} (for $1\leq m+n\leq 2$) with the defining shorthand~\eqref{eq:xdef} (for $m+n=0$ and $m+n\geq 3$), every $\{0,\pi\}$-phase X spider of any arity $m,n\geq 0$ is syntactically equal to the Hadamard-conjugated Z spider on the right-hand side of~\eqref{eq:xdef}. Consequently, we may soundly extend this notation in the appendix to arbitrary-phase X spiders ($\alpha\in\mathbb{R}$, $m,n\geq 0$) via
+\begin{equation}\label{eq:xalpha}
+    \tikzfig{xcirc}
+\end{equation}
+as~\eqref{eq:xalpha} agrees syntactically with all primitive and derived $\{0,\pi\}$-phase X spiders at $\alpha=k\pi$ ($k\in\{0,1\}$) and hence respects all axioms of Figure~\ref{fig:zxw_rules} for $\alpha\in\{0,\pi\}$. Moreover, single-wire X-spider fusion (which carries no extra scalar factor since $2^{\frac{m_1+n_1-1}{2}}\cdot 2^{\frac{m_2+n_2-1}{2}} = 2^{\frac{(m_1+m_2)+(n_1+n_2)-2}{2}}$), computational-basis inner products, and X-basis copying follow immediately:
+\end{revision}
+
+\Needspace{10\baselineskip}
+\begin{revision}
+\begin{corollary}[Single-wire X-spider fusion]\label{cor:xfuse_1wire}
+    Any two X spiders connected by a single wire fuse by adding their phases:
+    \begin{equation}\label{eq:xfuse_1wire}
+        \scalebox{0.92}{\tikzfig{xfuse_1wire}}
+    \end{equation}
+\end{corollary}
+\end{revision}
+
+\begin{lemma}
+\begin{equation}\label{eq:inner}
+	\tikzfig{inner_statement}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\revfig{\tikzfig{inner}}
+\end{equation*}
+\end{proof}
+
+\begin{lemma}
+    \begin{equation}\label{eq:xcpy}
+        \tikzfig{xcpy_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \revfig{\tikzfig{xcpy}}
+    \end{equation*}
+\end{proof}
+
+\subsection{Specialisation from arbitrary finite dimension}\label{sec:specialise_qudit}
+\revtext{We now record how the axioms of} \revword{Figure~\ref{fig:zxw_rules}} \revtext{specialise from the arbitrary-finite-dimension ZXW-calculus}~\cite{poor2023completeness} when the dimension is restricted to two to recover the qubit case, and how simpler rules introduced by earlier works, notably~\cite{wang2022algebraiczx}, are recovered.
+
+Some of the rules are trivial in the qubit setting and were thus disregarded in this work: $(D1)$, $(H1)$, $(ZV)$, $(VW)$ reduce to the same diagram on both sides of the equality, being identity. Likewise, the $-1$ multiplier which equals the identity in the qubit setting is omitted in the second equality of $(P1)$, here renamed to $\left(\ref{rule:H}\right)$ to match the original rule name.
+
+For $(VA)$, adopting the \revword{convention~\eqref{eq:wboundary}} that the one-output W node is the identity --- which moreover \revword{agrees} with \cite{deVisme2025minzw} --- makes the equation trivial in the qubit setting.
+
+First we prove $(KZ)$, \revtext{using Corollary}~\revword{\ref{cor:xfuse_1wire}} \revtext{and} the generalised $(\ref{rule:TA})$ rule from Lemmas 39 and 40 of~\cite{poor2023completeness}, whose proof is identical in the qubit case. Note also that all multipliers on the LHS of $(KZ)$ simplify to the identity.
+
+\begin{lemma}
+\begin{equation}\tag{KZ}
+    \tikzfig{KZ-statement}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\begin{equation*}
+    \tikzfig{KZ}
+\end{equation*}
+\end{proof}
+
+\revtext{Next, we record the Hopf rule, the qubit analogue of} \revword{\cite[Lemma 37]{poor2023completeness},} \revtext{and the equivalence between} \revword{\eqref{rule:Bs1}} \revtext{and the qubit restriction of} \revword{$(Bs1)$} \revtext{from}~\cite{poor2023completeness}.
+
+\begin{lemma}
+    \begin{equation}\label{eq:hopf}
+        \tikzfig{hopf_statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+    \tikzfig{hopf}
+    \end{equation*}
+\end{proof}
+
+\begin{revision}
+\begin{lemma}
+    \begin{equation}\label{eq:wdecomp}
+        \tikzfig{triangle-statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+    \tikzfig{triangle}
+    \end{equation*}
+\end{proof}
+\end{revision}
+
+\revtext{Restricting the} \revword{$(Bs1)$} \revtext{rule of}~\cite{poor2023completeness} \revtext{to the qubit setting gives:}
+\begin{equation}\label{eq:tpcd}
+    \tikzfig{trianglepicopydit2}
+\end{equation}
+
+\begin{lemma}
+    \begin{equation}\label{eq:wpi}
+        \tikzfig{pi-statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \revfig{\tikzfig{pi}}
+    \end{equation*}
+\end{proof}
+Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{rule:Bs1})$ rule of~\cite{poor2023completeness} restricted to the qubit setting), and we can derive the latter from the former by simply applying $(\ref{rule:K1})$, we have opted to replace the latter axiom with the former, which is simpler, in Figure~\ref{fig:zxw_rules}.
+
+\begin{lemma}
+    \begin{equation}\label{eq:break}
+        \tikzfig{break-statement}
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{break}
+    \end{equation*}
+\end{proof}
+
+Finally, we \revtext{verify that the} \revword{$(HD)$} \revtext{axiom of}~\cite{poor2023completeness} \revtext{restricted to the qubit setting also reduces to our defining Hadamard shorthand}~\revword{\eqref{eq:hdef}} \revtext{and to}~\revword{\eqref{rule:HD}.}
 \begin{prop*}
     \begin{equation}\label{eq:hd}
         \tikzfig{hd-statement}
@@ -463,14 +698,6 @@ Finally, we derive the axiom $(\ref{rule:HD})$.
         \tikzfig{hd}
     \end{equation*}
 \end{proof}
-
-\begin{remark}
-    As a useful observation, compare the following diagram for the Hadamard gate derived above, to the diagram for the AND gate from Definition~\ref{def:and}.
-    \begin{equation*}
-        \tikzfig{hdand}
-    \end{equation*}
-    This precisely agrees with its action applying a $-1$ phase determined by the AND of the input and output bit.
-\end{remark}
 
 \section{Proofs for Section~\ref{sec:ring}}
 

@@ -13,7 +13,7 @@
 		\node [style=gn] (94) at (-5.5, -1) {};
 		\node [style=none] (95) at (-5.5, -1.75) {};
 		\node [style=none] (96) at (-3, -1.75) {};
-		\node [style=none] (97) at (-2, 0) {$\eqq{\ref{eq:wdecomp}}$};
+		\node [style=none] (97) at (-2, 0) {$\eqq{\ref{rule:K0}}$};
 		\node [style={rn_phase}] (99) at (-0.125, 1.375) {$\pi$};
 		\node [style=uw] (100) at (-0.375, 0.375) {};
 		\node [style=gn] (101) at (0.125, -0.375) {};

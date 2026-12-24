@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% LHS: U(1) o L(1) (top: L(1), bottom: U(1))
+		\node [style=none] (0) at (-1.85, 2.0) {};
+		\node [style=dw] (1) at (-1.85, 0.75) {};
+		\node [style=gn] (2) at (-1.15, 1.45) {};
+		\node [style=uw] (3) at (-1.85, -0.75) {};
+		\node [style=gn] (4) at (-1.15, -1.45) {};
+		\node [style=none] (5) at (-1.85, -2.0) {};
+
+		\node [style=none] (6) at (0, 0) {$=$};
+
+		% RHS: s(2) x L(1/2) o Z(1/4) o U(1/2) (top: U(1/2), middle: Z(1/4), bottom: L(1/2))
+		\node [style={rn_phase}] (10) at (1.35, 0.55) {$\pi$};
+		\node [style=gbox] (11) at (1.35, -0.55) {$2$};
+		\node [style=none] (12) at (2.75, 2.25) {};
+		\node [style=uw] (13) at (2.75, 1.25) {};
+		\node [style=gbox] (14) at (3.6, 0.55) {$\frac{1}{2}$};
+		\node [style=gbox] (15) at (2.75, 0) {$\frac{1}{4}$};
+		\node [style=dw] (16) at (2.75, -1.25) {};
+		\node [style=gbox] (17) at (3.6, -0.55) {$\frac{1}{2}$};
+		\node [style=none] (18) at (2.75, -2.25) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0.center) to (1);
+		\draw [in=35, out=-90] (2) to (1);
+		\draw (1) to (3);
+		\draw [in=90, out=-35] (3) to (4);
+		\draw (3) to (5.center);
+
+		\draw (10) to (11);
+		\draw (12.center) to (13);
+		\draw [in=90, out=-35] (13) to (14);
+		\draw (13) to (15);
+		\draw (15) to (16);
+		\draw [in=35, out=-90] (17) to (16);
+		\draw (16) to (18.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

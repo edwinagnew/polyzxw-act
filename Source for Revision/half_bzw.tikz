@@ -1,0 +1,235 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Row 1 (y ~ 6.0): Diag 1 -> Diag 2 -> Diag 3
+		% Diag 1: (id x U(1)) o Z_{1->2}(1)
+		\node [style=none] (0) at (-8.5, 8.1) {};
+		\node [style=gn] (1) at (-8.5, 7.1) {};
+		\node [style=none] (2) at (-9.25, 4.1) {};
+		\node [style=uw] (3) at (-7.75, 6.0) {};
+		\node [style=none] (4) at (-8.15, 4.1) {};
+		\node [style=gn] (5) at (-7.1, 5.05) {};
+
+		\node [style=none] (6) at (-5.1, 6.0) {$\eqq{\ref{eq:wid}}$};
+
+		% Diag 2: expand left wire via (X_{1->0}(0) x id) o W_{1->2}
+		\node [style=none] (10) at (-1.15, 8.1) {};
+		\node [style=gn] (11) at (-1.15, 7.1) {};
+		\node [style=uw] (12) at (-2.05, 6.0) {};
+		\node [style=rn] (13) at (-2.65, 5.05) {};
+		\node [style=none] (14) at (-1.65, 4.1) {};
+		\node [style=uw] (15) at (-0.25, 6.0) {};
+		\node [style=none] (16) at (-0.65, 4.1) {};
+		\node [style=gn] (17) at (0.35, 5.05) {};
+
+		\node [style=none] (18) at (2.5, 6.0) {$\eqq{\ref{eq:dbl_dist}}$};
+
+		% Diag 3: after eq:dbl_dist
+		\node [style=none] (20) at (6.75, 8.4) {};
+		\node [style=uw] (21) at (6.75, 7.55) {};
+		\node [style=gn] (22) at (5.3, 6.4) {};
+		\node [style=gn] (23) at (6.25, 6.4) {};
+		\node [style=gn] (24) at (7.25, 6.4) {};
+		\node [style=gn] (25) at (8.2, 6.4) {};
+		\node [style=dw] (26) at (5.15, 5.1) {};
+		\node [style=dw] (27) at (6.25, 5.1) {};
+		\node [style=dw] (28) at (7.35, 5.1) {};
+		\node [style=dw] (29) at (8.45, 5.1) {};
+		\node [style=rn] (30) at (5.15, 4.25) {};
+		\node [style=none] (31) at (6.25, 4.0) {};
+		\node [style=none] (32) at (7.35, 4.0) {};
+		\node [style=gn] (33) at (8.45, 4.25) {};
+
+		% Row 2 (y ~ 0.0): Diag 4 -> Diag 5 -> Diag 6
+		\node [style=none] (39) at (-10.8, 0.0) {$\eqq{\ref{eq:dist_circ}}$};
+
+		% Diag 4: after eq:dist_circ (a=1) eliminates dw_4 (29)
+		\node [style=none] (40) at (-7.15, 2.3) {};
+		\node [style=uw] (41) at (-7.15, 1.45) {};
+		\node [style=gn] (42) at (-8.5, 0.35) {};
+		\node [style=gn] (43) at (-6.7, 0.35) {};
+		\node [style=dw] (44) at (-8.4, -0.9) {};
+		\node [style=dw] (45) at (-7.25, -0.9) {};
+		\node [style=dw] (46) at (-6.1, -0.9) {};
+		\node [style=rn] (47) at (-8.4, -1.75) {};
+		\node [style=none] (48) at (-7.25, -2.0) {};
+		\node [style=none] (49) at (-6.1, -2.0) {};
+
+		\node [style=none] (50) at (-4.1, 0.0) {$\eqq{\ref{rule:Zer}}$};
+
+		% Diag 5: replace rn (47) on dw_1 by gbox 0 (and show gn + gn on B2 via S1,S2)
+		\node [style=none] (60) at (-0.45, 2.3) {};
+		\node [style=uw] (61) at (-0.45, 1.45) {};
+		\node [style=gn] (62) at (-1.8, 0.35) {};
+		\node [style=gn] (63) at (-1.05, 0.35) {};
+		\node [style=gn] (64) at (-1.05, -0.45) {};
+		\node [style=gn] (65) at (0.05, 0.35) {};
+		\node [style=dw] (66) at (-1.75, -0.9) {};
+		\node [style=dw] (67) at (-0.5, -0.9) {};
+		\node [style=dw] (68) at (0.65, -0.9) {};
+		\node [style=gbox] (69) at (-1.75, -1.75) {$0$};
+		\node [style=none] (70) at (-0.5, -2.0) {};
+		\node [style=none] (71) at (0.65, -2.0) {};
+
+		\node [style=none] (72) at (2.85, 0.0) {$\eqq{\ref{eq:dist_circ}}$};
+
+		% Diag 6: after eq:dist_circ (a=0) on dw_1 (66)
+		\node [style=none] (80) at (6.75, 2.3) {};
+		\node [style=uw] (81) at (6.75, 1.45) {};
+		\node [style=gbox] (82) at (5.45, 0.25) {$0$};
+		\node [style=gbox] (83) at (6.25, 0.25) {$0$};
+		\node [style=gn] (84) at (7.15, 0.35) {};
+		\node [style=dw] (85) at (6.75, -0.9) {};
+		\node [style=dw] (86) at (7.95, -0.9) {};
+		\node [style=none] (87) at (6.75, -2.0) {};
+		\node [style=none] (88) at (7.95, -2.0) {};
+
+		% Row 3 (y ~ -5.8): Diag 7 -> Diag 8 -> Diag 9
+		\node [style=none] (89) at (-10.8, -5.8) {$\eqq{\ref{eq:zerobox}}$};
+
+		% Diag 7: replace B1's 1->1 gbox 0 by X_{0->1}(0) o X_{1->0}(0)
+		\node [style=none] (90) at (-7.15, -3.5) {};
+		\node [style=uw] (91) at (-7.15, -4.35) {};
+		\node [style=rn] (92) at (-8.45, -5.25) {};
+		\node [style=rn] (93) at (-8.15, -5.95) {};
+		\node [style=gbox] (94) at (-7.65, -5.55) {$0$};
+		\node [style=gn] (95) at (-6.75, -5.45) {};
+		\node [style=dw] (96) at (-7.15, -6.7) {};
+		\node [style=dw] (97) at (-5.95, -6.7) {};
+		\node [style=none] (98) at (-7.15, -7.8) {};
+		\node [style=none] (99) at (-5.95, -7.8) {};
+
+		\node [style=none] (100) at (-4.1, -5.8) {$\eqq{\ref{rule:Zer}}$};
+
+		% Diag 8: replace B2's 1->0 gbox 0 by rn
+		\node [style=none] (110) at (-0.45, -3.5) {};
+		\node [style=uw] (111) at (-0.45, -4.35) {};
+		\node [style=rn] (112) at (-1.75, -5.25) {};
+		\node [style=rn] (113) at (-1.45, -5.95) {};
+		\node [style=rn] (114) at (-0.95, -5.55) {};
+		\node [style=gn] (115) at (-0.05, -5.45) {};
+		\node [style=dw] (116) at (-0.45, -6.7) {};
+		\node [style=dw] (117) at (0.75, -6.7) {};
+		\node [style=none] (118) at (-0.45, -7.8) {};
+		\node [style=none] (119) at (0.75, -7.8) {};
+
+		\node [style=none] (120) at (2.85, -5.8) {$\eqq{\ref{eq:wid}}$};
+
+		% Diag 9: LHS of half_bzw_statement
+		\node [style=none] (130) at (6.5, -3.8) {};
+		\node [style=uw] (131) at (6.5, -4.8) {};
+		\node [style=gn] (132) at (7.0, -5.75) {};
+		\node [style=dw] (133) at (5.9, -6.65) {};
+		\node [style=none] (134) at (5.9, -7.65) {};
+		\node [style=none] (135) at (7.5, -7.65) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Diag 1
+		\draw (0.center) to (1);
+		\draw [in=90, out=-140] (1) to (2.center);
+		\draw [in=90, out=-40] (1) to (3);
+		\draw [in=90, out=-135] (3) to (4.center);
+		\draw [in=90, out=-35] (3) to (5);
+
+		% Diag 2
+		\draw (10.center) to (11);
+		\draw [in=90, out=-145] (11) to (12);
+		\draw [in=90, out=-140] (12) to (13);
+		\draw [in=90, out=-40] (12) to (14.center);
+		\draw [in=90, out=-35] (11) to (15);
+		\draw [in=90, out=-140] (15) to (16.center);
+		\draw [in=90, out=-35] (15) to (17);
+
+		% Diag 3
+		\draw (20.center) to (21);
+		\draw [in=90, out=-160] (21) to (22);
+		\draw [in=90, out=-120] (21) to (23);
+		\draw [in=90, out=-60] (21) to (24);
+		\draw [in=90, out=-20] (21) to (25);
+		\draw (22) to (26);
+		\draw (22) to (28);
+		\draw (23) to (26);
+		\draw (23) to (29);
+		\draw (24) to (27);
+		\draw (24) to (28);
+		\draw (25) to (27);
+		\draw (25) to (29);
+		\draw (26) to (30);
+		\draw (27) to (31.center);
+		\draw (28) to (32.center);
+		\draw (29) to (33);
+
+		% Diag 4
+		\draw (40.center) to (41);
+		\draw [in=90, out=-155] (41) to (42);
+		\draw [in=45, out=-120] (41) to (44);
+		\draw [in=90, out=-60] (41) to (43);
+		\draw [in=45, out=-20, looseness=0.8] (41) to (45);
+		\draw (42) to (44);
+		\draw (42) to (46);
+		\draw (43) to (45);
+		\draw (43) to (46);
+		\draw (44) to (47);
+		\draw (45) to (48.center);
+		\draw (46) to (49.center);
+
+		% Diag 5
+		\draw (60.center) to (61);
+		\draw [in=90, out=-155] (61) to (62);
+		\draw [in=90, out=-120] (61) to (63);
+		\draw [in=90, out=-60] (61) to (65);
+		\draw [in=45, out=-20, looseness=0.8] (61) to (67);
+		\draw (62) to (66);
+		\draw (62) to (68);
+		\draw (63) to (66);
+		\draw (63) to (64);
+		\draw (65) to (67);
+		\draw (65) to (68);
+		\draw (66) to (69);
+		\draw (67) to (70.center);
+		\draw (68) to (71.center);
+
+		% Diag 6
+		\draw (80.center) to (81);
+		\draw [in=90, out=-155] (81) to (82);
+		\draw [in=145, out=-70] (82) to (86);
+		\draw [in=90, out=-120] (81) to (83);
+		\draw [in=90, out=-60] (81) to (84);
+		\draw [in=45, out=-20, looseness=0.8] (81) to (85);
+		\draw (84) to (85);
+		\draw (84) to (86);
+		\draw (85) to (87.center);
+		\draw (86) to (88.center);
+
+		% Diag 7
+		\draw (90.center) to (91);
+		\draw [in=90, out=-155] (91) to (92);
+		\draw [in=145, out=-60] (93) to (97);
+		\draw [in=90, out=-120] (91) to (94);
+		\draw [in=90, out=-60] (91) to (95);
+		\draw [in=45, out=-20, looseness=0.8] (91) to (96);
+		\draw (95) to (96);
+		\draw (95) to (97);
+		\draw (96) to (98.center);
+		\draw (97) to (99.center);
+
+		% Diag 8
+		\draw (110.center) to (111);
+		\draw [in=90, out=-155] (111) to (112);
+		\draw [in=145, out=-60] (113) to (117);
+		\draw [in=90, out=-120] (111) to (114);
+		\draw [in=90, out=-60] (111) to (115);
+		\draw [in=45, out=-20, looseness=0.8] (111) to (116);
+		\draw (115) to (116);
+		\draw (115) to (117);
+		\draw (116) to (118.center);
+		\draw (117) to (119.center);
+
+		% Diag 9
+		\draw (130.center) to (131);
+		\draw [in=150, out=-145, looseness=0.75] (131) to (133);
+		\draw [in=90, out=-40] (131) to (132);
+		\draw [in=35, out=-135] (132) to (133);
+		\draw [in=90, out=-45] (132) to (135.center);
+		\draw (133) to (134.center);
+	\end{pgfonlayer}
+\end{tikzpicture}
