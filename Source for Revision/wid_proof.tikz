@@ -1,51 +1,51 @@
 \begin{tikzpicture}
 	\begin{pgfonlayer}{nodelayer}
 		% Diagram 1: (id x X_{1->0}(0)) o W_{1->2}
-		\node [style=none] (0) at (-8.5, 1.5) {};
-		\node [style=uw] (1) at (-8.5, 0.25) {};
-		\node [style=none] (2) at (-9.25, -1.5) {};
-		\node [style=rn] (3) at (-7.75, -0.75) {};
+		\node [style=none] (0) at (-8.8, 1.6) {};
+		\node [style=uw] (1) at (-8.8, 0.35) {};
+		\node [style=none] (2) at (-9.55, -1.6) {};
+		\node [style=rn] (3) at (-8.0, -0.75) {};
 
-		\node [style=none] (4) at (-6.25, 0) {$\eqq{\ref{rule:Zer},\ref{rule:S2}}$};
+		\node [style=none] (4) at (-6.4, 0) {$\eqq{\ref{rule:Zer},\ref{rule:S2}}$};
 
 		% Diagram 2: Z_{1->1}(1) o U(0)
-		\node [style=none] (10) at (-4.0, 1.75) {};
-		\node [style=uw] (11) at (-4.0, 0.75) {};
-		\node [style=gbox] (12) at (-3.25, -0.1) {$0$};
-		\node [style=gn] (13) at (-4.75, -0.5) {};
-		\node [style=none] (14) at (-4.75, -1.75) {};
+		\node [style=none] (10) at (-4.0, 1.85) {};
+		\node [style=uw] (11) at (-4.0, 0.8) {};
+		\node [style=gbox] (12) at (-3.15, -0.05) {$0$};
+		\node [style=gn] (13) at (-4.65, -0.55) {};
+		\node [style=none] (14) at (-4.65, -1.85) {};
 
-		\node [style=none] (15) at (-1.5, 0) {$\eqq{\ref{eq:cp_add},\ref{eq:zerobox}}$};
+		\node [style=none] (15) at (-1.35, 0) {$\eqq{\ref{eq:cp_add},\ref{eq:zerobox}}$};
 
 		% Diagram 3: L(0) o U(0) o U(0)
-		\node [style=none] (20) at (1.0, 2.25) {};
-		\node [style=uw] (21) at (1.0, 1.35) {};
-		\node [style=gbox] (22) at (1.75, 0.6) {$0$};
-		\node [style=uw] (23) at (0.35, 0.35) {};
-		\node [style=gbox] (24) at (1.1, -0.35) {$0$};
-		\node [style=gbox] (25) at (1.1, -1.05) {$0$};
-		\node [style=dw] (26) at (0.35, -1.65) {};
-		\node [style=none] (27) at (0.35, -2.35) {};
+		\node [style=none] (20) at (1.15, 2.55) {};
+		\node [style=uw] (21) at (1.15, 1.7) {};
+		\node [style=gbox] (22) at (2.0, 0.95) {$0$};
+		\node [style=uw] (23) at (0.5, 0.65) {};
+		\node [style=gbox] (24) at (1.4, -0.05) {$0$};
+		\node [style=gbox] (25) at (1.4, -1.05) {$0$};
+		\node [style=dw] (26) at (0.5, -1.75) {};
+		\node [style=none] (27) at (0.5, -2.55) {};
 
-		\node [style=none] (28) at (3.5, 0) {$\eqq{\ref{rule:Aso},\ref{rule:Add}}$};
+		\node [style=none] (28) at (3.85, 0) {$\eqq{\ref{rule:Aso},\ref{rule:Add}}$};
 
 		% Diagram 4: L(0) o U(0)
-		\node [style=none] (30) at (5.75, 1.75) {};
-		\node [style=uw] (31) at (5.75, 0.85) {};
-		\node [style=gbox] (32) at (6.45, 0.35) {$0$};
-		\node [style=gbox] (33) at (6.45, -0.35) {$0$};
-		\node [style=dw] (34) at (5.75, -0.85) {};
-		\node [style=none] (35) at (5.75, -1.75) {};
+		\node [style=none] (30) at (6.1, 2.05) {};
+		\node [style=uw] (31) at (6.1, 1.1) {};
+		\node [style=gbox] (32) at (6.95, 0.55) {$0$};
+		\node [style=gbox] (33) at (6.95, -0.55) {$0$};
+		\node [style=dw] (34) at (6.1, -1.1) {};
+		\node [style=none] (35) at (6.1, -2.05) {};
 
-		\node [style=none] (36) at (8.5, 0) {$\eqq{\ref{eq:zerobox},\ref{eq:cp_add}}$};
+		\node [style=none] (36) at (9.0, 0) {$\eqq{\ref{eq:zerobox},\ref{eq:cp_add}}$};
 
 		% Diagram 5: Z_{1->1}(1) = id
-		\node [style=none] (40) at (10.75, 1.5) {};
-		\node [style=gn] (41) at (10.75, 0) {};
-		\node [style=none] (42) at (10.75, -1.5) {};
-		\node [style=none] (43) at (11.85, 0) {$\eqq{\ref{rule:S2}}$};
-		\node [style=none] (44) at (13.0, 1.5) {};
-		\node [style=none] (45) at (13.0, -1.5) {};
+		\node [style=none] (40) at (11.2, 1.6) {};
+		\node [style=gn] (41) at (11.2, 0) {};
+		\node [style=none] (42) at (11.2, -1.6) {};
+		\node [style=none] (43) at (12.35, 0) {$\eqq{\ref{rule:S2}}$};
+		\node [style=none] (44) at (13.5, 1.6) {};
+		\node [style=none] (45) at (13.5, -1.6) {};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (0.center) to (1);
@@ -53,22 +53,22 @@
 		\draw [bend left=15] (1) to (3);
 
 		\draw (10.center) to (11);
-		\draw [bend left=15] (11) to (12);
-		\draw [bend right=15] (11) to (13);
+		\draw [in=90, out=-35] (11) to (12);
+		\draw [in=90, out=-140] (11) to (13);
 		\draw (13) to (14.center);
 
 		\draw (20.center) to (21);
-		\draw [bend left=15] (21) to (22);
-		\draw [bend right=15] (21) to (23);
-		\draw [bend left=15] (23) to (24);
-		\draw [in=135, out=-135, looseness=0.75] (23) to (26);
-		\draw [bend left=15] (25) to (26);
+		\draw [in=90, out=-35] (21) to (22);
+		\draw [in=90, out=-140] (21) to (23);
+		\draw [in=90, out=-35] (23) to (24);
+		\draw [in=140, out=-140, looseness=0.75] (23) to (26);
+		\draw [in=35, out=-90] (25) to (26);
 		\draw (26) to (27.center);
 
 		\draw (30.center) to (31);
-		\draw [bend left=15] (31) to (32);
-		\draw [in=135, out=-135, looseness=0.75] (31) to (34);
-		\draw [bend left=15] (33) to (34);
+		\draw [in=90, out=-35] (31) to (32);
+		\draw [in=140, out=-140, looseness=0.75] (31) to (34);
+		\draw [in=35, out=-90] (33) to (34);
 		\draw (34) to (35.center);
 
 		\draw (40.center) to (41);

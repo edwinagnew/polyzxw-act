@@ -1,0 +1,169 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Row 1 (y ~ 3.2): Diag 1 -> Diag 2 -> Diag 3
+		% Diag 1: LHS of (TA)
+		\node [style=none] (0) at (-9.6, 5.1) {};
+		\node [style=none] (1) at (-7.8, 5.1) {};
+		\node [style=uw] (2) at (-9.6, 4.0) {};
+		\node [style=rn] (3) at (-7.8, 4.0) {};
+		\node [style=gn] (4) at (-9.6, 2.2) {};
+		\node [style=gn] (5) at (-7.8, 2.2) {};
+		\node [style=none] (6) at (-9.6, 1.2) {};
+		\node [style=none] (7) at (-7.8, 1.2) {};
+
+		\node [style=none] (8) at (-5.4, 3.2) {$\eqq{\ref{eq:triforce_def}}$};
+
+		% Diag 2: X_{1->2} expanded as unfolded W Triforce
+		\node [style=none] (10) at (-3.1, 5.2) {};
+		\node [style=none] (11) at (-0.8, 5.2) {};
+		\node [style=uw] (12) at (-3.1, 4.2) {};
+		\node [style=uw] (13) at (-0.8, 4.35) {};
+		\node [style=dw] (14) at (-1.55, 2.95) {};
+		\node [style=dw] (15) at (-0.05, 2.95) {};
+		\node [style=gn] (16) at (-2.55, 1.95) {};
+		\node [style=gn] (17) at (-0.55, 1.95) {};
+		\node [style=none] (18) at (-2.55, 1.1) {};
+		\node [style=none] (19) at (-0.55, 1.1) {};
+
+		\node [style=none] (20) at (2.0, 3.2) {$\eqq{\ref{rule:BZW},\ref{rule:Aso}}$};
+
+		% Diag 3: push bottom-left Z_{2->1} up through left coW
+		\node [style=none] (21) at (4.3, 5.3) {};
+		\node [style=none] (22) at (6.9, 5.3) {};
+		\node [style=uw] (23) at (4.3, 4.4) {};
+		\node [style=uw] (24) at (6.9, 4.4) {};
+		\node [style=gn] (25) at (5.45, 3.55) {};
+		\node [style=gn] (26) at (5.75, 2.75) {};
+		\node [style=dw] (27) at (7.35, 3.1) {};
+		\node [style=dw] (28) at (4.7, 1.9) {};
+		\node [style=gn] (29) at (6.85, 1.9) {};
+		\node [style=none] (30) at (4.7, 1.05) {};
+		\node [style=none] (31) at (6.85, 1.05) {};
+
+		% Row 2 (y ~ -3.2): Diag 4 -> Diag 5 -> Diag 6
+		\node [style=none] (32) at (-11.35, -3.2) {$\eqq{\ref{rule:BZW},\ref{rule:Aso},\ref{rule:S1}}$};
+
+		% Diag 4: push bottom-right Z_{2->1} up through right coW and fuse middle Z nodes
+		\node [style=none] (40) at (-8.55, -1.0) {};
+		\node [style=none] (41) at (-5.85, -1.0) {};
+		\node [style=uw] (42) at (-8.55, -1.9) {};
+		\node [style=uw] (43) at (-5.85, -1.9) {};
+		\node [style=gn] (44) at (-7.55, -2.8) {};
+		\node [style=gn] (45) at (-5.95, -2.8) {};
+		\node [style=gn] (46) at (-7.2, -3.55) {};
+		\node [style=dw] (47) at (-8.35, -4.5) {};
+		\node [style=dw] (48) at (-6.05, -4.5) {};
+		\node [style=none] (49) at (-8.35, -5.3) {};
+		\node [style=none] (50) at (-6.05, -5.3) {};
+
+		\node [style=none] (51) at (-3.45, -3.2) {$\eqq{\ref{eq:kill_quad},\ref{rule:Aso},\ref{rule:S1}}$};
+
+		% Diag 5: apply (Sq) to the parallel W -> Z loop
+		\node [style=none] (60) at (-0.95, -1.0) {};
+		\node [style=none] (61) at (1.65, -1.0) {};
+		\node [style=uw] (62) at (-0.95, -1.9) {};
+		\node [style=uw] (63) at (1.65, -1.9) {};
+		\node [style=rn] (64) at (-0.85, -2.85) {};
+		\node [style=gn] (65) at (0.1, -2.8) {};
+		\node [style=gn] (66) at (1.55, -2.8) {};
+		\node [style=rn] (67) at (0.35, -3.3) {};
+		\node [style=gn] (68) at (0.35, -3.9) {};
+		\node [style=dw] (69) at (-0.75, -4.6) {};
+		\node [style=dw] (70) at (1.45, -4.6) {};
+		\node [style=none] (71) at (-0.75, -5.35) {};
+		\node [style=none] (72) at (1.45, -5.35) {};
+
+		\node [style=none] (73) at (3.85, -3.2) {$\eqq{\ref{rule:K0},\ref{eq:wid}}$};
+
+		% Diag 6: RHS of (TA)
+		\node [style=none] (80) at (5.95, -1.2) {};
+		\node [style=none] (81) at (7.75, -1.2) {};
+		\node [style=uw] (82) at (5.95, -2.3) {};
+		\node [style=uw] (83) at (7.75, -2.3) {};
+		\node [style=gn] (84) at (5.95, -4.1) {};
+		\node [style=gn] (85) at (7.75, -4.1) {};
+		\node [style=none] (86) at (5.95, -5.1) {};
+		\node [style=none] (87) at (7.75, -5.1) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Diag 1
+		\draw (0.center) to (2);
+		\draw (1.center) to (3);
+		\draw [in=135, out=-135] (2) to (4);
+		\draw [in=135, out=-45] (2) to (5);
+		\draw [in=45, out=-135] (3) to (4);
+		\draw [in=45, out=-45] (3) to (5);
+		\draw (4) to (6.center);
+		\draw (5) to (7.center);
+
+		% Diag 2
+		\draw (10.center) to (12);
+		\draw (11.center) to (13);
+		\draw [in=135, out=-135] (12) to (16);
+		\draw [in=145, out=-45] (12) to (17);
+		\draw [in=135, out=-140] (13) to (14);
+		\draw [in=45, out=-40] (13) to (15);
+		\draw [bend left=75, looseness=1.4] (14) to (15);
+		\draw [in=45, out=-90] (14) to (16);
+		\draw [in=45, out=-90] (15) to (17);
+		\draw (16) to (18.center);
+		\draw (17) to (19.center);
+
+		% Diag 3
+		\draw (21.center) to (23);
+		\draw (22.center) to (24);
+		\draw [in=140, out=-65] (23) to (25);
+		\draw [in=145, out=-105] (23) to (26);
+		\draw [in=145, out=-140] (23) to (29);
+		\draw [in=45, out=-140] (24) to (25);
+		\draw [in=45, out=-40] (24) to (27);
+		\draw [in=135, out=45, looseness=1.25] (26) to (27);
+		\draw [in=135, out=-120] (25) to (28);
+		\draw [in=45, out=-135] (26) to (28);
+		\draw [in=45, out=-90] (27) to (29);
+		\draw (28) to (30.center);
+		\draw (29) to (31.center);
+
+		% Diag 4
+		\draw (40.center) to (42);
+		\draw (41.center) to (43);
+		\draw [in=140, out=-40] (42) to (44);
+		\draw [in=155, out=-80] (42) to (46);
+		\draw [in=195, out=-125] (42) to (46);
+		\draw [in=140, out=-25] (42) to (45);
+		\draw [in=45, out=-140] (43) to (44);
+		\draw [in=45, out=-40] (43) to (45);
+		\draw [in=135, out=-125] (44) to (47);
+		\draw [in=45, out=-145] (46) to (47);
+		\draw [in=135, out=-35] (46) to (48);
+		\draw [in=45, out=-65] (45) to (48);
+		\draw (47) to (49.center);
+		\draw (48) to (50.center);
+
+		% Diag 5
+		\draw (60.center) to (62);
+		\draw (61.center) to (63);
+		\draw [in=140, out=-45] (62) to (65);
+		\draw [in=90, out=-95] (62) to (64);
+		\draw [in=145, out=-25] (62) to (66);
+		\draw [in=45, out=-140] (63) to (65);
+		\draw [in=45, out=-40] (63) to (66);
+		\draw (67) to (68);
+		\draw [in=135, out=-130] (65) to (69);
+		\draw [in=45, out=-145] (68) to (69);
+		\draw [in=135, out=-35] (68) to (70);
+		\draw [in=45, out=-65] (66) to (70);
+		\draw (69) to (71.center);
+		\draw (70) to (72.center);
+
+		% Diag 6
+		\draw (80.center) to (82);
+		\draw (81.center) to (83);
+		\draw [in=135, out=-135] (82) to (84);
+		\draw [in=135, out=-45] (82) to (85);
+		\draw [in=45, out=-135] (83) to (84);
+		\draw [in=45, out=-45] (83) to (85);
+		\draw (84) to (86.center);
+		\draw (85) to (87.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

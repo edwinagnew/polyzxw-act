@@ -1,0 +1,40 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% 0-output boundary case of (b_1), transposed: Z_{1->1}(r) on red 0-state = red 0-state
+		\node [style=rn] (0) at (-5.2, 0.75) {};
+		\node [style=gbox] (1) at (-5.2, -0.25) {$r$};
+		\node [style=none] (2) at (-5.2, -1.25) {};
+
+		\node [style=none] (3) at (-3.8, 0) {$\eqq{\ref{rule:S1}}$};
+
+		\node [style=rn] (10) at (-2.1, 0.9) {};
+		\node [style=gn] (11) at (-2.1, 0.0) {};
+		\node [style=gbox] (12) at (-2.75, -0.85) {$r$};
+		\node [style=none] (13) at (-1.55, -1.25) {};
+
+		\node [style=none] (14) at (-0.35, 0) {$\eqq{\ref{rule:K0}}$};
+
+		\node [style=rn] (20) at (1.05, 0.55) {};
+		\node [style=gbox] (21) at (1.05, -0.45) {$r$};
+		\node [style=rn] (22) at (1.95, 0.45) {};
+		\node [style=none] (23) at (1.95, -1.1) {};
+
+		\node [style=none] (24) at (3.25, 0) {$\eqq{\ref{rule:Ept}}$};
+
+		\node [style=rn] (30) at (4.55, 0.45) {};
+		\node [style=none] (31) at (4.55, -1.1) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1);
+		\draw (1) to (2.center);
+
+		\draw (10) to (11);
+		\draw [in=90, out=-135] (11) to (12);
+		\draw [in=90, out=-45] (11) to (13.center);
+
+		\draw (20) to (21);
+		\draw (22) to (23.center);
+
+		\draw (30) to (31.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

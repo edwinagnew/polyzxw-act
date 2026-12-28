@@ -5,29 +5,24 @@ This section introduces the qubit case of the ZXW-calculus, a graphical formalis
 The qubit ZXW-calculus is built from the following generators:
 
 \begin{gather}
-  \left\llbracket \quad \lowerbox{\idwire[0.5]} \;\;\; \right\rrbracket ~=~ \begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix} \quad
+  \label{eq:wire_gen}\left\llbracket \quad \lowerbox{\idwire[0.5]} \;\;\; \right\rrbracket ~=~ \begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix} \quad
   \left\llbracket \; \lowerbox[10]{\swap[0.4]} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix} \quad
   \Big\llbracket \; \lowerbox[3]{\ccap} \; \Big\rrbracket ~=~ \begin{bmatrix} 1 \\ 0 \\ 0 \\ 1\end{bmatrix} \quad
   \left\llbracket \; \lowerbox[5]{\ccup} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 1 \end{bmatrix} \\
-  \left\llbracket \;\; \tikzfig{zspid} \;\; \right\rrbracket ~=~ |0^m\rangle\langle0^n| + c|1^m\rangle\langle1^n|, c \in \mathbb{C} \qquad
-  \left\llbracket \;\; \raisebox{-10pt}{\wspid[0.7]} \;\; \right\rrbracket ~=~ |00\rangle \braz + |01\rangle \brao + |10\rangle \brao \\
-  \mbox{\revfig{$\displaystyle\left\llbracket \;\; \tikzfig{xspid_gen} \;\; \right\rrbracket ~=~ 2^{\frac{m+n-2}{2}}\Big(|+^m\rangle\langle +^n| + (-1)^k |-^m\rangle\langle -^n|\Big), \;\; k \in \{0, 1\}, \; 1 \leq m+n \leq 2$}}
+  \label{eq:zw_gen}\left\llbracket \;\; \tikzfig{zspid} \;\; \right\rrbracket ~=~ |0^m\rangle\langle0^n| + c|1^m\rangle\langle1^n|, c \in \mathbb{C} \qquad
+  \left\llbracket \;\; \raisebox{-10pt}{\wspid[0.7]} \;\; \right\rrbracket ~=~ |00\rangle \braz + |01\rangle \brao + |10\rangle \brao
 \end{gather}
-\revtext{where} \revword{$\ket{\pm} := \frac{1}{\sqrt{2}}(\ket{0} \pm \ket{1})$.}
 
 Diagrams can be composed vertically (sequentially) and horizontally (in parallel), which are interpreted as matrix multiplication $\circ$ and tensor product $\otimes$, respectively.  For simplicity, we introduce the following notations:
 
 \begin{gather}
   \label{eq:notation}\tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2} \qquad \qquad \revfig{\tikzfig{xcirc_zero}}\\
   \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}\\
-  \label{eq:hdef}\revfig{\tikzfig{h_def}}\\
-  \label{eq:xdef}\mbox{\revfig{$\displaystyle\tikzfig{xcirc_kpi} \qquad (k \in \{0, 1\}, \; m+n = 0 \text{ or } m+n \geq 3)$}}
+  \label{eq:triforce_def}\revfig{\tikzfig{x3_triforce_def} \qquad \qquad \tikzfig{x1_zw_def}}
 \end{gather}
 
-where $u_{m,n} = \mbox{\revword{$2$}}^{\frac{m+n-2}{2}} - 1$, such that the green box $\numberbox[u_{m,n}]$ equals the scalar $2^{\frac{m+n-2}{2}}$.
-
 \begin{revision}
-Here \eqref{eq:hdef} defines the Hadamard box as syntactic shorthand for a diagram of Z, X, and W generators, which in turn defines $\{0,\pi\}$-phase X spiders of arities $m+n=0$ and $m+n\geq 3$ via~\eqref{eq:xdef} (such as the three-legged phase-free X spiders in \eqref{rule:B2} and \eqref{rule:TA}, using~\eqref{eq:notation}). Restricting the primitive $\{0,\pi\}$-phase X spiders to $1\leq m+n\leq 2$ allows \eqref{rule:S1} to consist solely of Z-spider fusion, while for every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$, $k\in\{0,1\}$) the colour-change identity of~\eqref{eq:xdef} holds as a derived equality from the white-background rules of Figure~\ref{fig:zxw_rules} (Proposition~\ref{prop:xdecomp}). Arbitrary-phase X spiders are introduced solely in Appendix~\ref{sec:deriveaxioms} once this soundness is established.
+Notice that the primitive generators in~\eqref{eq:wire_gen}--\eqref{eq:zw_gen} consist solely of Z spiders and the binary W node (together with the structural wire generators), so the base calculus is purely a qubit ZW-calculus. Equation~\eqref{eq:triforce_def} defines the three-legged phase-free X spider as a pure-ZW shorthand via the \emph{Triforce} of three W nodes whose outputs are pairwise connected~\cite{kissinger2012pictures} (used for the CX gate in~\eqref{eq:CX}), alongside pure-ZW shorthands for the computational-basis states $\ketz$ and $\keto$ (and, upside-down, their effects $\braz$ and $\brao$). All remaining X-spider shorthands, the derived Hadamard generator, and the remaining rules of the qubit ZXW-calculus are recovered from the ZW Rules of Figure~\ref{fig:zxw_rules} in Appendix~\ref{sec:deriveaxioms}.
 
 We write $W_r$ for the one-input, $r$-output W node in~\eqref{eq:wdef}, and $W_r^{\mathsf T}$ for its transpose. For $r=0,1$ we use the conventions
 \begin{equation}\label{eq:wboundary}
@@ -37,19 +32,19 @@ Indeed, $W_r\ket0=\ket{0^r}$ and $W_r\ket1$ is the sum of the $r$ basis states w
 \end{revision}
 
 Equations in ZXW apply diagrammatic rewrite rules which prove equalities of the underlying matrices. Omitted from Figure~\ref{fig:zxw_rules} are the \emph{structural rules} ubiquitous to quantum graphical calculi, such as that swapping twice yields the two-qubit identity and that an S-shaped cup and cap pair yields the one-qubit identity. These collectively are referred to as the \emph{Only Connectivity Matters} rule, which governs that in this calculus the following operations preserve semantic equality: So long as all connections are preserved between all inputs, outputs, and generators of the diagram, the spatial position and orientation of each generator can be varied, and wires are free to cross or bend.
-The Z and X generators are symmetric with respect to swapping two inputs, while the Z, X, and W generators are symmetric with respect to swapping two outputs:
+The Z \revtext{generators} are symmetric with respect to swapping two inputs, while the Z\revtext{ and W generators} are symmetric with respect to swapping two outputs:
 \begin{equation}
   \scalebox{0.9}{\tikzfig{wsymetrydit}}
   \tag{Sym}\label{rule:Sym}
 \end{equation}
-However, unlike the Z and X generators, the W generator is not symmetric with respect to swapping an input and an output due to the following:
+However, unlike the Z \revtext{generators (and the three-fold symmetric Triforce shorthand}~\revword{\eqref{eq:triforce_def}}\revtext{)}, the W generator is not symmetric with respect to swapping an input and an output due to the following:
 \begin{equation}
   \scalebox{0.9}{\tikzfig{w-asym}}
   \tag{Asym}\label{rule:Asym}
 \end{equation}
 For this reason, care must be taken that \revtext{the distinguished wire of each W generator is aligned with the tip of the triangle. This is the input of} \revword{$W_r$} \revtext{and the output of} \revword{$W_r^{\mathsf T}$}.
 
-The complete rule set of the qubit ZXW-calculus from Ref.~\cite{poor2023completeness}, and our new rules for controlled states and controlled square matrices, are presented in Figure~\ref{fig:zxw_rules}. Several important lemmas are found in Appendix~\ref{sec:applem}.
+The complete rule set of the qubit \revword{ZW}-calculus \revtext{(see Appendix}~\revword{\ref{sec:deriveaxioms}} \revtext{and Refs.}~\revword{\cite{poor2023completeness,deVisme2025minzw}}\revtext{)}, and our new rules for controlled states and controlled square matrices, are presented in Figure~\ref{fig:zxw_rules}. Several important lemmas are found in Appendix~\ref{sec:applem}.
 
 \input{zxw_rules}
 

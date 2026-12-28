@@ -1,0 +1,95 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Row 1 (y = 2.0): G(1) = empty (also proves (e) for k=1)
+		\node [style={rn_phase}] (0) at (-6.0, 2.55) {$\pi$};
+		\node [style=gn] (1) at (-6.0, 1.45) {};
+		\node [style=none] (2) at (-4.45, 2.0) {$\eqq{\ref{eq:gbox_scalar}}$};
+		\node [style=gbox] (3) at (-3.0, 2.0) {$0$};
+		\node [style=none] (4) at (-1.3, 2.0) {$\eqq{\ref{rule:S1},\ref{rule:Zer}}$};
+		\node [style=rn] (5) at (0.35, 2.55) {};
+		\node [style=gn] (6) at (0.35, 1.45) {};
+		\node [style=none] (7) at (1.75, 2.0) {$\eqq{\ref{rule:Ept}}$};
+		% Dotted empty box
+		\node [style=none] (8) at (3.0, 2.55) {$\cdot$};
+		\node [style=none] (9) at (3.45, 2.55) {$\cdot$};
+		\node [style=none] (10) at (3.9, 2.55) {$\cdot$};
+		\node [style=none] (11) at (3.0, 2.0) {$\cdot$};
+		\node [style=none] (12) at (3.9, 2.0) {$\cdot$};
+		\node [style=none] (13) at (3.0, 1.45) {$\cdot$};
+		\node [style=none] (14) at (3.45, 1.45) {$\cdot$};
+		\node [style=none] (15) at (3.9, 1.45) {$\cdot$};
+
+		% Row 2 (y = -1.0): (cp) on left; G(r) G(s) = G(rs) on right
+		% Left: (cp)
+		\node [style={rn_phase}] (20) at (-9.3, -0.1) {$\pi$};
+		\node [style=gbox] (21) at (-9.3, -1.0) {$r$};
+		\node [style=none] (22) at (-9.95, -2.0) {};
+		\node [style=none] (23) at (-9.3, -1.85) {$\cdots$};
+		\node [style=none] (24) at (-8.65, -2.0) {};
+
+		\node [style=none] (25) at (-7.7, -1.0) {$\eqq{\ref{rule:S1}}$};
+
+		\node [style={rn_phase}] (26) at (-6.0, -0.05) {$\pi$};
+		\node [style=gn] (27) at (-6.0, -0.9) {};
+		\node [style=gbox] (28) at (-6.75, -1.75) {$r$};
+		\node [style=none] (29) at (-6.05, -2.0) {};
+		\node [style=none] (30) at (-5.6, -1.85) {$\cdots$};
+		\node [style=none] (31) at (-5.15, -2.0) {};
+
+		\node [style=none] (32) at (-4.15, -1.0) {$\eqq{\ref{rule:K0}}$};
+
+		\node [style={rn_phase}] (33) at (-3.05, -0.45) {$\pi$};
+		\node [style=gbox] (34) at (-3.05, -1.55) {$r$};
+		\node [style={rn_phase}] (35) at (-2.15, -0.65) {$\pi$};
+		\node [style=none] (36) at (-2.15, -1.85) {};
+		\node [style=none] (37) at (-1.65, -1.25) {$\cdots$};
+		\node [style={rn_phase}] (38) at (-1.15, -0.65) {$\pi$};
+		\node [style=none] (39) at (-1.15, -1.85) {};
+
+		\node [style=none] (52) at (0.55, -1.35) {$,$};
+
+		% Right: scalar multiplication G(r) G(s) = G(rs)
+		\node [style={rn_phase}] (40) at (2.35, -0.45) {$\pi$};
+		\node [style=gbox] (41) at (2.35, -1.55) {$r$};
+		\node [style={rn_phase}] (42) at (3.25, -0.45) {$\pi$};
+		\node [style=gbox] (43) at (3.25, -1.55) {$s$};
+
+		\node [style=none] (44) at (4.45, -1.0) {$\eqq{\ref{rule:K0}}$};
+
+		\node [style={rn_phase}] (45) at (6.0, -0.1) {$\pi$};
+		\node [style=gn] (46) at (6.0, -0.9) {};
+		\node [style=gbox] (47) at (5.45, -1.75) {$r$};
+		\node [style=gbox] (48) at (6.55, -1.75) {$s$};
+
+		\node [style=none] (49) at (7.65, -1.0) {$\eqq{\ref{rule:S1}}$};
+
+		\node [style={rn_phase}] (50) at (8.85, -0.45) {$\pi$};
+		\node [style=gbox] (51) at (8.85, -1.55) {$rs$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1);
+		\draw (5) to (6);
+
+		\draw (20) to (21);
+		\draw [in=90, out=-135] (21) to (22.center);
+		\draw [in=90, out=-45] (21) to (24.center);
+
+		\draw (26) to (27);
+		\draw [in=90, out=-145] (27) to (28);
+		\draw [in=90, out=-95] (27) to (29.center);
+		\draw [in=90, out=-35] (27) to (31.center);
+
+		\draw (33) to (34);
+		\draw (35) to (36.center);
+		\draw (38) to (39.center);
+
+		\draw (40) to (41);
+		\draw (42) to (43);
+
+		\draw (45) to (46);
+		\draw [in=90, out=-135] (46) to (47);
+		\draw [in=90, out=-45] (46) to (48);
+
+		\draw (50) to (51);
+	\end{pgfonlayer}
+\end{tikzpicture}

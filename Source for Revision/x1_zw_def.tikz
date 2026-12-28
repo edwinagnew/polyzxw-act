@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Left shorthand: X_{0->1}(0) := Z_{0->1}(0)
+		\node [style=rn] (0) at (-3.7, 0.55) {};
+		\node [style=none] (1) at (-3.7, -0.75) {};
+		\node [style=none] (2) at (-2.65, 0) {$:=$};
+		\node [style=gbox] (3) at (-1.6, 0.55) {$0$};
+		\node [style=none] (4) at (-1.6, -0.75) {};
+
+		% Right shorthand: X_{0->1}(\pi) := (I x Z_{1->0}(-1)) o W_{1->2} o Z_{0->1}(1)
+		\node [style={rn_phase}] (10) at (0.65, 0.55) {$\pi$};
+		\node [style=none] (11) at (0.65, -0.75) {};
+		\node [style=none] (12) at (1.8, 0) {$:=$};
+		\node [style=gn] (13) at (3.15, 1.15) {};
+		\node [style=uw] (14) at (3.15, 0.25) {};
+		\node [style=none] (15) at (2.6, -1.05) {};
+		\node [style=gbox] (16) at (3.85, -0.65) {$-1$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1.center);
+		\draw (3) to (4.center);
+
+		\draw (10) to (11.center);
+		\draw (13) to (14);
+		\draw [in=90, out=-135] (14) to (15.center);
+		\draw [in=90, out=-35] (14) to (16);
+	\end{pgfonlayer}
+\end{tikzpicture}

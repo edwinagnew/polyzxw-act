@@ -1,37 +1,35 @@
 \begin{tikzpicture}
 	\begin{pgfonlayer}{nodelayer}
-		% Diagram 1: s(1+c)
-		\node [style={rn_phase}] (0) at (-6.75, 0.65) {$\pi$};
-		\node [style=gbox] (1) at (-6.75, -0.55) {$1+c$};
+		% Diagram 1: s(1+c) = Z_{1->0}(1+c) o X_{0->1}(\pi)
+		\node [style={rn_phase}] (0) at (-6.5, 0.65) {$\pi$};
+		\node [style=gbox] (1) at (-6.5, -0.55) {$1+c$};
 
-		\node [style=none] (2) at (-5.1, 0) {$\eqq{\ref{rule:Add}}$};
+		\node [style=none] (2) at (-4.6, 0) {$\eqq{\ref{eq:triforce_def}}$};
 
-		% Diagram 2: (Z_{1->0}(1) x Z_{1->0}(c)) o W_{1->2} o X_{0->1}(\pi)
-		\node [style={rn_phase}] (10) at (-3.25, 1.15) {$\pi$};
-		\node [style=uw] (11) at (-3.25, 0.2) {};
-		\node [style=gn] (12) at (-3.85, -0.75) {};
-		\node [style=gbox] (13) at (-2.65, -0.75) {$c$};
+		% Diagram 2: (Z_{1->0}(1+c) x Z_{1->0}(-1)) o W_{1->2} o Z_{0->1}(1)
+		\node [style=gn] (10) at (-2.4, 1.15) {};
+		\node [style=uw] (11) at (-2.4, 0.2) {};
+		\node [style=gbox] (12) at (-3.1, -0.75) {$1+c$};
+		\node [style=gbox] (13) at (-1.65, -0.75) {$-1$};
 
-		\node [style=none] (14) at (-1.2, 0) {$\eqq{\ref{rule:Bs1}}$};
+		\node [style=none] (14) at (0.15, 0) {$\eqq{\ref{rule:Add}}$};
 
-		% Diagram 3: Z_{1->0}(c) o X_{1->1}(\pi) o Z_{0->1}(1)
-		\node [style=gn] (20) at (0.5, 0.95) {};
-		\node [style={rn_phase}] (21) at (0.5, 0.05) {$\pi$};
-		\node [style=gbox] (22) at (0.5, -0.85) {$c$};
+		% Diagram 3: Z_{1->0}(c) o Z_{0->1}(1)
+		\node [style=gn] (20) at (2.0, 0.65) {};
+		\node [style=gbox] (21) at (2.0, -0.55) {$c$};
 
-		\node [style=none] (23) at (2.25, 0) {$\eqq{\ref{rule:K1},\ref{rule:S1}}$};
+		\node [style=none] (23) at (3.65, 0) {$\eqq{\ref{rule:S1}}$};
 
 		% Diagram 4: gbox c (0 -> 0)
-		\node [style=gbox] (30) at (4.0, 0) {$c$};
+		\node [style=gbox] (30) at (5.2, 0) {$c$};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (0) to (1);
 
 		\draw (10) to (11);
-		\draw [bend right=15] (11) to (12);
-		\draw [bend left=15] (11) to (13);
+		\draw [in=90, out=-135] (11) to (12);
+		\draw [in=90, out=-45] (11) to (13);
 
 		\draw (20) to (21);
-		\draw (21) to (22);
 	\end{pgfonlayer}
 \end{tikzpicture}

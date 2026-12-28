@@ -24,6 +24,8 @@
 \tikzstyle{dw}=[shape=isosceles triangle, isosceles triangle stretches=true, fill=black, draw=black, minimum width=0.4cm, minimum height=3mm, inner sep=1pt, shape border rotate=-90]
 \tikzstyle{lw}=[shape=isosceles triangle, isosceles triangle stretches=true, fill=black, draw=black, minimum width=0.4cm, minimum height=3mm, inner sep=1pt, shape border rotate=135]
 \tikzstyle{rw}=[shape=isosceles triangle, isosceles triangle stretches=true, fill=black, draw=black, minimum width=0.4cm, minimum height=3mm, inner sep=1pt, shape border rotate=-45]
+\tikzstyle{blw}=[shape=isosceles triangle, isosceles triangle stretches=true, fill=black, draw=black, minimum width=0.4cm, minimum height=3mm, inner sep=1pt, shape border rotate=210]
+\tikzstyle{brw}=[shape=isosceles triangle, isosceles triangle stretches=true, fill=black, draw=black, minimum width=0.4cm, minimum height=3mm, inner sep=1pt, shape border rotate=-30]
 \tikzstyle{d_split}=[shape=trapezium, fill=white, draw=black, minimum width=11pt, inner sep=1pt]
 \tikzstyle{d_merge}=[shape=trapezium, fill=white, draw=black, minimum width=11pt, inner sep=1pt, rotate=180]
 \tikzstyle{braceedge}=[decorate, decoration={brace, amplitude=2mm, raise=-1mm}]

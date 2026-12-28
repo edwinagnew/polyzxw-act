@@ -1,0 +1,103 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Diagram 1: W_m after W_n^T
+		\node [style=none] (0) at (-8.5, 2.2) {};
+		\node [style=none] (1) at (-7.75, 2.0) {$\cdots$};
+		\node [style=none] (2) at (-7.0, 2.2) {};
+		\node [style=dw] (3) at (-7.75, 1.0) {};
+		\node [style=uw] (4) at (-7.75, -0.5) {};
+		\node [style=none] (5) at (-8.5, -2.0) {};
+		\node [style=none] (6) at (-7.75, -1.65) {$\cdots$};
+		\node [style=none] (7) at (-7.0, -2.0) {};
+
+		\node [style=none] (8) at (-5.65, 0) {$\eqq{\ref{rule:S2},\ref{rule:S1}}$};
+
+		% Diagram 2: insert 0->1 green state fused into connecting wire via 2->1 green spider
+		\node [style=gn] (10) at (-4.35, 1.1) {};
+		\node [style=none] (11) at (-3.55, 2.2) {};
+		\node [style=none] (12) at (-2.9, 2.0) {$\cdots$};
+		\node [style=none] (13) at (-2.25, 2.2) {};
+		\node [style=dw] (14) at (-2.9, 1.1) {};
+		\node [style=gn] (15) at (-3.5, 0.15) {};
+		\node [style=uw] (16) at (-3.5, -0.8) {};
+		\node [style=none] (17) at (-4.25, -2.0) {};
+		\node [style=none] (18) at (-3.5, -1.65) {$\cdots$};
+		\node [style=none] (19) at (-2.75, -2.0) {};
+
+		\node [style=none] (20) at (-1.1, 0) {$\eqq{\ref{rule:BZW}}$};
+
+		% Diagram 3: LHS of (WW) with 0->1 green state on top-left guard input
+		\node [style=gn] (21) at (0.35, 0.95) {};
+		\node [style=uw] (22) at (0.35, -0.2) {};
+		\node [style=label] (23) at (0.4, -0.85) {$\cdots$};
+		\node [style=none] (24) at (1.35, 2.2) {};
+		\node [style=none] (25) at (2.15, 2.0) {$\cdots$};
+		\node [style=none] (26) at (2.95, 2.2) {};
+		\node [style=dw] (27) at (2.15, 1.05) {};
+		\node [style=uw] (28) at (2.15, -0.2) {};
+		\node [style=gn] (29) at (0.75, -1.45) {};
+		\node [style=none] (30) at (1.75, -1.45) {$\cdots$};
+		\node [style=gn] (31) at (2.75, -1.45) {};
+		\node [style=none] (32) at (0.75, -2.15) {};
+		\node [style=none] (33) at (2.75, -2.15) {};
+
+		\node [style=none] (34) at (4.1, 0) {$\eqq{\ref{rule:WW}}$};
+
+		% Diagram 4: RHS of (b_2)
+		\node [style=gn] (40) at (5.3, 0.95) {};
+		\node [style=uw] (41) at (5.3, -0.2) {};
+		\node [style=label] (42) at (5.7, -0.85) {$\cdots$};
+		\node [style=none] (43) at (6.45, 2.2) {};
+		\node [style=none] (44) at (7.55, 1.9) {$\cdots$};
+		\node [style=none] (45) at (8.65, 2.2) {};
+		\node [style=uw] (46) at (6.45, 1.25) {};
+		\node [style=uw] (47) at (8.65, 1.25) {};
+		\node [style=dw] (48) at (6.45, -0.2) {};
+		\node [style=none] (49) at (7.55, -0.7) {$\cdots$};
+		\node [style=dw] (50) at (8.65, -0.2) {};
+		\node [style=gn] (51) at (6.45, -1.45) {};
+		\node [style=gn] (52) at (8.65, -1.45) {};
+		\node [style=none] (53) at (6.45, -2.15) {};
+		\node [style=none] (54) at (8.65, -2.15) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw [in=135, out=-90] (0.center) to (3);
+		\draw [in=45, out=-90] (2.center) to (3);
+		\draw (3) to (4);
+		\draw [in=90, out=-135] (4) to (5.center);
+		\draw [in=90, out=-45] (4) to (7.center);
+
+		\draw [in=135, out=-90] (11.center) to (14);
+		\draw [in=45, out=-90] (13.center) to (14);
+		\draw [in=135, out=-90] (10) to (15);
+		\draw [in=45, out=-90] (14) to (15);
+		\draw (15) to (16);
+		\draw [in=90, out=-135] (16) to (17.center);
+		\draw [in=90, out=-45] (16) to (19.center);
+
+		\draw (21) to (22);
+		\draw [in=135, out=-90] (24.center) to (27);
+		\draw [in=45, out=-90] (26.center) to (27);
+		\draw (27) to (28);
+		\draw [in=135, out=-135] (22) to (29);
+		\draw [in=160, out=-40, looseness=0.8] (22) to (31);
+		\draw (28) to (29);
+		\draw (28) to (31);
+		\draw (29) to (32.center);
+		\draw (31) to (33.center);
+
+		\draw (40) to (41);
+		\draw (43.center) to (46);
+		\draw (45.center) to (47);
+		\draw (46) to (48);
+		\draw (46) to (50);
+		\draw (47) to (48);
+		\draw (47) to (50);
+		\draw [in=150, out=-135, looseness=1.1] (41) to (51);
+		\draw [in=150, out=-30, looseness=0.75] (41) to (52);
+		\draw (48) to (51);
+		\draw (50) to (52);
+		\draw (51) to (53.center);
+		\draw (52) to (54.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

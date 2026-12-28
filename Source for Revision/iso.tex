@@ -18,20 +18,19 @@ When trying to multiply these diagrams, rather than getting $(x-1)(2x+3) = 2x^2 
 \end{equation}
 
 \Needspace{8\baselineskip}
-The reason for the missing $2x^2$ term is due to the following:
-\begin{lemma}\label{lem:kill_quad}
-    \begin{equation}\label{eq:kill_quad}
-        \tikzfig{kill_quad_statement}
-    \end{equation}
-\end{lemma}
-This lemma, proven in Appendix~\ref{sec:applem}, implies that $x^2 = 0$ for all variables $x$. Other than this, controlled state arithmetic appears to faithfully reflect polynomial arithmetic. To formalise this correspondence, we introduce the following definition.
+The reason for the missing $2x^2$ term is due to \revtext{axiom}~\revword{\eqref{eq:kill_quad}} \revtext{of Figure}~\revword{\ref{fig:zxw_rules}:}
+\begin{equation*}
+    \tikzfig{kill_quad_statement}
+    \tag{\ref{eq:kill_quad}}
+\end{equation*}
+\revtext{This axiom} implies that $x^2 = 0$ for all variables $x$. Other than this, controlled state arithmetic appears to faithfully reflect polynomial arithmetic. To formalise this correspondence, we introduce the following definition.
 
 \begin{definition}\label{def:arithmetic}
     A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes. \revtext{We include the boundary cases of} \revword{\eqref{eq:wboundary}.}
 \end{definition}
 
 To interpret an arithmetic ZXW diagram as an arithmetic expression, read $\lowerbox{\wspid}$ as $+$, $\lowerbox{\zspid}$ as $\times$, $\lowerbox{\numberstate}$ as the number $a$, $\lowerbox{\coW}$ as fanout and output/bottom wires as variables $x_1, ..., x_n$ numbered from left to right. The following lemma establishes that all arithmetic diagrams are controlled states:
-\begin{lemma}
+\begin{lemma}\label{lem:arith_cs}
     For any arithmetic diagram $A$, \begin{equation}\label{eq:arith_cs}
         \tikzfig{arith0_statement}\,.
     \end{equation}
@@ -78,7 +77,7 @@ Thus, every controlled state can be represented as at least one arithmetic diagr
     We present an algorithm to rewrite any arithmetic diagram to PNF in Appendix~\ref{sec:isoproofs}. As with~\cite{poor2023completeness}, this is sufficient for completeness since equality of diagrams reduces to writing both diagrams in PNF and then reversing one of the directions.
 \end{proof}
 \begin{remark}\label{remark:minZW}
-    \revtext{We use the qubit ZXW-calculus rules of} \revword{Figure~\ref{fig:zxw_rules}.} \revtext{Several of the rules used for arithmetic diagrams also follow from} the minimal qubit ZW-calculus rules from~\cite{deVisme2025minzw}, derived independently from this work~\cite{Agnew2023Masters}. \revword{For instance,} the qubit ZXW-calculus \ref{rule:WW} rule is derived in their~\cite[Lemma 23]{deVisme2025minzw}.
+    \revtext{As shown in Appendix}~\revword{\ref{sec:deriveaxioms},} \revtext{the ZW Rules of} \revword{Figure~\ref{fig:zxw_rules}} \revtext{are bi-interpretable with the qubit (}\revword{$d=2$}\revtext{) case of} the minimal ZW-calculus rules from~\cite{deVisme2025minzw}, derived independently from this work~\cite{Agnew2023Masters}. \revword{For instance,} the \ref{rule:WW} rule is derived from their contextual W-bialgebra rule in~\cite[Lemma 23]{deVisme2025minzw}\revtext{, and the converse holds in three steps (Theorem}~\revword{\ref{thm:zw2_complete}}\revtext{).}
 \end{remark}
 
 \subsection{Isomorphism}\label{sec:wireoperations}

@@ -140,7 +140,7 @@
 \end{proof}
 
 Before we prove Proposition \ref{prop:FF}, we first need to define the AND gate in the ZXW-calculus.
-The AND gate is a primitive in the ZH-calculus~\cite{backens2019zh}. We can also represent the binary AND gate in the ZXW-calculus\revtext{. The proof of} \revword{\eqref{eq:and0}} \revtext{uses Lemma}~\revword{\ref{lem:wone}.}
+The AND gate is a primitive in the ZH-calculus~\cite{backens2019zh}. We can also represent the binary AND gate in the ZXW-calculus\revtext{ using the $1\to 1$ $\pi$-phase X shorthand}~\revword{\eqref{eq:xgate_def}} \revtext{from Appendix}~\revword{\ref{sec:deriveaxioms}}\revtext{; the proof of} \revword{\eqref{eq:and0}} \revtext{uses Lemma}~\revword{\ref{lem:wone}.}
 \begin{definition}\label{def:and}
     \begin{equation}
         \tikzfig{and_def}
@@ -205,9 +205,11 @@ Since this is indeed the controlled matrix on a controlled gate, we obtain the r
 In this section, we prove a number of lemmas used throughout the paper.
 
 Firstly, \revword{as in~\eqref{eq:wboundary}, we define} the one-input, zero-output W node to have the same syntax and semantics as the one-input, zero-output phase-free X spider, as done for arbitrary finite dimension in~\cite{deVisme2025minzw}.
-The remainder of this section proves a number of lemmas used throughout the paper that are all syntactic equalities, because they are derived purely through applications of the \revtext{white-background} axioms of the qubit ZXW-calculus given in Figure~\ref{fig:zxw_rules} \revtext{(with no use of the grey-shaded Hadamard rules} \revword{\eqref{rule:H}} \revtext{or} \revword{\eqref{rule:HD},} \revtext{nor of X-spider fusion).}
+%In this work, all our completeness proofs for arithmetic diagrams and controlled states and operators (i.e. excluding Section~\ref{sec:deriveaxioms})
+%The following proof implies that as the only place where $(\ref{rule:TA})$ applied is in the proof of the ZW-calculus rule $\left(\ref{eq:kill_quad}\right)$, it suffices to replace $(\ref{rule:TA})$ by $\left(\ref{eq:kill_quad}\right)$; all rules involving X spiders with two or more legs can be safely disregarded.
+The remainder of this section proves a number of lemmas used throughout the paper that are all syntactic equalities, because they are derived purely through applications of the axioms of the qubit \revword{ZW}-calculus given in Figure~\ref{fig:zxw_rules}.
 
-\begin{lemma}
+\begin{lemma}\label{lem:zerobox}
     \begin{equation}\label{eq:zerobox}
         \tikzfig{zerobox_statement}
     \end{equation}
@@ -218,7 +220,7 @@ The remainder of this section proves a number of lemmas used throughout the pape
     \end{equation*}
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}\label{lem:cp_add}
     \begin{equation}\label{eq:cp_add}
         \tikzfig{cpadd_statement}
     \end{equation}
@@ -229,7 +231,7 @@ The remainder of this section proves a number of lemmas used throughout the pape
 \end{equation*}
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}\label{lem:wid}
     \begin{equation}\label{eq:wid}
         \tikzfig{wid}
     \end{equation}
@@ -238,27 +240,6 @@ The remainder of this section proves a number of lemmas used throughout the pape
     \begin{equation*}
         \revfig{\tikzfig{wid_proof}}
     \end{equation*}
-\end{proof}
-
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:xunit}
-        \tikzfig{xunit_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{xunit}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\noindent
-\textbf{Proof of Lemma \ref{lem:kill_quad}}
-\begin{proof}
-\begin{equation*}
-    \revfig{\tikzfig{kill_quad}}
-\end{equation*}
 \end{proof}
 
 \begin{lemma}
@@ -280,7 +261,7 @@ The remainder of this section proves a number of lemmas used throughout the pape
 \end{lemma}
 \begin{proof}
 \begin{equation*}
-    \revfig{\tikzfig{cpk_add}}
+    \tikzfig{cpk_add}
 \end{equation*}
 \end{proof}
 
@@ -320,15 +301,118 @@ The remainder of this section proves a number of lemmas used throughout the pape
 
 \section{Derivation of the qubit ZXW-calculus axioms}\label{sec:deriveaxioms}
 \begin{revision}
-This appendix is organised into two parts. In Section~\ref{sec:derive_gray}, starting strictly from the white-background rules of Figure~\ref{fig:zxw_rules} and the syntactic shorthands~\eqref{eq:notation}--\eqref{eq:xdef} (with no use of X-spider fusion or colour-change), we derive the two grey-shaded Hadamard rules \eqref{rule:HD} and \eqref{rule:H}, establish the Hadamard-conjugated colour-change identity for every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$, $k\in\{0,1\}$), and use this soundness to introduce arbitrary-phase X spiders and derive single-wire X-spider fusion and X-basis copying. In Section~\ref{sec:specialise_qudit}, we record how the rule set of Figure~\ref{fig:zxw_rules} specialises from the arbitrary-finite-dimension ZXW-calculus~\cite{poor2023completeness}.
+Starting from the twelve ZW Rules of Figure~\ref{fig:zxw_rules} (together with~\eqref{rule:Sym} and the pure-ZW shorthands~\eqref{eq:notation}--\eqref{eq:wboundary}), we first derive the trialgebra rule~\eqref{rule:TA} from~\eqref{eq:kill_quad} and verify full qubit completeness via a short diagrammatic translation with the crossing-free minimal qubit ZW-calculus $\mathbf{ZW}_2$ of de~Visme and Vilmart~\cite[Section~2 and Figure~1]{deVisme2025minzw} (Theorem~\ref{thm:zw2_complete}). From this we recover the remaining shorthands and rules of the qubit ZXW-calculus (Corollary~\ref{cor:zxw_rules}) and supply the explicit diagrammatic derivation of Lemma~\ref{lem:wone} used in Appendices~\ref{sec:ctrlmapproofs} and~\ref{sec:isoproofs}.
 
-\subsection{Derivation of \eqref{rule:HD}, \eqref{rule:H}, and $\{0,\pi\}$-phase X-spider colour-change}\label{sec:derive_gray}
-We begin with elementary lemmas derived solely from the white-background rules of Figure~\ref{fig:zxw_rules} and Appendix~\ref{sec:applem}.
-
+Decomposing the three-legged phase-free X spider via the W Triforce~\eqref{eq:triforce_def} yields~\eqref{rule:TA} directly from~\eqref{eq:kill_quad} (and conversely~\eqref{eq:kill_quad} follows from~\eqref{rule:TA}, \eqref{rule:BZW}, \eqref{rule:S1}, and~\eqref{rule:S2}):
 \end{revision}
-\Needspace{12\baselineskip}
+\begin{prop}[\revword{Derivation of~\eqref{rule:TA}}]\label{prop:ta_rule}
+    \revtext{The trialgebra rule}
+    \begin{equation}\tag{TA}\label{rule:TA}
+        \scalebox{0.80}{\tikzfig{trialgebra}}
+    \end{equation}
+    \revtext{is derivable from the ZW Rules of Figure}~\revword{\ref{fig:zxw_rules}.}
+\end{prop}
 \begin{revision}
-\begin{lemma}
+\begin{proof}
+    \begin{equation*}
+        \scalebox{0.72}{\tikzfig{ta_proof}}
+    \end{equation*}
+\end{proof}
+
+We next record two three-step pure-ZW identities for green scalar boxes and the upper-triangular shear gadget:
+\begin{lemma}\label{lem:shears}
+    \begin{gather}
+        \label{eq:gbox_scalar}\tikzfig{gbox_scalar_statement}\\
+        \label{eq:ux1}\tikzfig{ux1_statement}
+    \end{gather}
+\end{lemma}
+\begin{proof}
+    \begin{equation*}
+        \tikzfig{gbox_scalar}
+    \end{equation*}
+    \begin{equation*}
+        \tikzfig{ux1_proof}
+    \end{equation*}
+\end{proof}
+
+\paragraph{General translation strategy.} Because the ZW Rules of Figure~\ref{fig:zxw_rules} are almost identical to $\mathbf{ZW}_2$~\cite[Figure~1]{deVisme2025minzw}, full qubit completeness follows from~\cite[Theorem~15]{deVisme2025minzw} by defining two semantics-preserving translations back and forth:
+\begin{enumerate}[label={(\arabic*)}]
+    \item \emph{Forward translation $F$ (from this work's ZW diagrams to $\mathbf{ZW}_2$):} Because $0!=1!=1$, all degree-dependent factorial and multinomial factors in~\cite[Section~2.1.2]{deVisme2025minzw} equal~$1$ when $d=2$, so the Z spiders and W nodes of $\mathbf{ZW}_2$ have the exact same qubit matrices as~\eqref{eq:zw_gen}, \eqref{eq:wdef}, and~\eqref{eq:wboundary}. Thus $F$ leaves every wire generator, Z spider, and binary W node unchanged, preserving the matrix interpretation of every diagram.
+    \item \emph{Backward translation $G$ (from $\mathbf{ZW}_2$ to this work's ZW diagrams):} On wires, Z spiders, and $m$-output W nodes, $G$ likewise maps each generator to the matching wire, Z spider, or inductively defined W tree~\eqref{eq:wdef} (with~\eqref{eq:wboundary} for zero or one output). For general $d\geq 3$, $\mathbf{ZW}_d$ also includes the basis state $\ket{1}$ and global scalars $r\in\mathbb{C}$ as primitive generators; at $d=2$, $G$ maps both to existing pure-ZW shorthands in our calculus:
+    \begin{equation}\label{eq:zw2_trans}
+        \tikzfig{zw2_trans_def}
+    \end{equation}
+    \item \emph{Round-trip identity and rule preservation:} Because both $F$ and $G$ act as the identity on wires, Z spiders, and binary W nodes, translating any pure-ZW diagram $D$ of this work into $\mathbf{ZW}_2$ via $F$ and back via $G$ returns the exact same diagram $D$ syntactically ($G(F(D)) = D$). Consequently, once we check that every axiom of $\mathbf{ZW}_2$ becomes derivable from Figure~\ref{fig:zxw_rules} after applying $G$, completeness follows at once: whenever two pure-ZW diagrams $D_1$ and $D_2$ represent the same linear map, $F(D_1)$ and $F(D_2)$ represent that same linear map in $\mathbf{ZW}_2$, so $\mathbf{ZW}_2$ proves $F(D_1)=F(D_2)$ by~\cite[Theorem~15]{deVisme2025minzw}, and applying $G$ to each rewrite step produces a proof of $D_1 = G(F(D_1)) = G(F(D_2)) = D_2$ from the ZW Rules of Figure~\ref{fig:zxw_rules}.
+\end{enumerate}
+
+\begin{thm}[Completeness of the Figure~\ref{fig:zxw_rules} ZW Rules]\label{thm:zw2_complete}
+    The ZW Rules of Figure~\ref{fig:zxw_rules} (together with Only Connectivity Matters and~\eqref{rule:Sym}) are sound and complete for all qubit linear maps.
+\end{thm}
+\begin{proof}
+    Soundness of each rule in Figure~\ref{fig:zxw_rules} is immediate by matrix evaluation. By the bidirectional translation strategy above, it suffices to verify that $G$ turns the scalar conventions and the eleven axioms $(s)$, $(a)$, $(id)$, $(h)$, $(b_1)$, $(b_2)$, $(+)$, $(e)$, $(cp)$, $(\ell)$, $(u)$ of~\cite[Figure~1]{deVisme2025minzw} at $d=2$ into equalities derivable from Figure~\ref{fig:zxw_rules}. Eight of those eleven rules match our rules almost verbatim:
+    \begin{itemize}
+        \item $(s)$ (single-wire Z fusion) is a special case of~\eqref{rule:S1}, and $(\ell)$ (removing a self-loop on a Z spider) follows immediately by inserting a phase-free $1\to 1$ Z spider on the loop wire via~\eqref{rule:S2} and fusing both ends via~\eqref{rule:S1};
+        \item $(id)$ is Lemma~\ref{lem:wid}, and $(a)$ (W associativity) is~\eqref{rule:Aso} together with~\eqref{eq:wdef}, \eqref{eq:wboundary}, and Lemma~\ref{lem:wid};
+        \item $(h)$ at $d=2$ is the upside-down transpose of~\eqref{eq:kill_quad} combined with~\eqref{rule:Zer};
+        \item $(+)$ is the upside-down transpose of~\eqref{rule:Add};
+        \item $(u)$ at $d=2$ (once the self-loop on its Z effect is fused away by~\eqref{rule:S2} and~\eqref{rule:S1}, since $\frac{1}{(2-1)!}=1$) is~\eqref{eq:ux1} of Lemma~\ref{lem:shears};
+        \item $(b_1)$ simply combines~\eqref{rule:Pcpy} and~\eqref{rule:BZW} into one rule (extended to multiple legs by induction via~\eqref{rule:S1} and~\eqref{rule:Aso}); for the zero-output boundary case $W_0$, pushing a phase-free Z spider past $W_0$ is the transpose of~\eqref{rule:K0} ($k=0$), while pushing a $1\to 1$ green $r$-box past $W_0$ is the transpose of:
+        \begin{equation*}
+            \tikzfig{zw2_b1_zero}
+        \end{equation*}
+    \end{itemize}
+    The remaining three rules --- $(e)$, $(cp)$ (together with the scalar laws $G(1)=\text{empty}$ and juxtaposition of $G(r)$ and $G(s)$ equalling $G(rs)$), and $(b_2)$ --- follow in two or three steps each: for $(e)$, the $\ket{0}$ case is~\eqref{rule:Ept} ($a=1$), while the $\ket{1}$ case (which coincides with $G(1)=\text{empty}$), $(cp)$, and scalar multiplication are given by
+    \begin{equation*}
+        \scalebox{0.92}{\tikzfig{zw2_scalars}}
+    \end{equation*}
+    Finally, for $(b_2)$ with two or more inputs and outputs, inserting a one-legged phase-free Z state via~\eqref{rule:S2} and~\eqref{rule:S1} and applying~\eqref{rule:BZW} produces the left-hand side of~\eqref{rule:WW} with that Z state on its top-left input, so~\eqref{rule:WW} yields $(b_2)$ directly:
+    \begin{equation*}
+        \scalebox{0.92}{\tikzfig{zw2_b2}}
+    \end{equation*}
+    (When either W node has one wire, $W_1$ is the identity wire by~\eqref{eq:wboundary} and $(b_2)$ reduces directly via~\eqref{rule:BZW}, \eqref{rule:S1}, and~\eqref{rule:S2}; when either has zero wires, $W_0$ is a one-legged red $0$-node and both sides reduce to disconnected one-legged red $0$-nodes via~\eqref{rule:Bs0}, \eqref{rule:K0}, \eqref{rule:Zer}, and~\eqref{rule:Ept}.)
+\end{proof}
+
+We now introduce pure-ZW shorthands for the $1\to 1$ $\pi$-phase X spider and the derived Hadamard generator:
+\begin{gather}
+    \label{eq:xgate_def}\tikzfig{xgate_from_triforce_def}\\
+    \scalebox{0.9}{\tikzfig{h_short_def}}\tag{HD}\label{rule:HD}
+\end{gather}
+Here~\eqref{eq:xgate_def} is symmetric in its two external legs under~\eqref{rule:Sym}, while in~\eqref{rule:HD} each binary W node with one leg terminated by a one-legged phase-free Z spider realises the shear matrix $\begin{bsmallmatrix}1 & 1\\ 0 & 1\end{bsmallmatrix}$ or $\begin{bsmallmatrix}1 & 0\\ 1 & 1\end{bsmallmatrix}$ --- the triangle generator and its transpose in Quanlong Wang's algebraic ZX-calculus --- so~\eqref{rule:HD} is the pure-ZW form of the algebraic ZX Hadamard rule $(EU)$ of~\cite[Figure~1]{wang2020algzx} and~\cite[Figure~1]{wang2022algebraiczx}.
+\end{revision}
+
+\begin{remark}
+    As a useful observation, compare \revtext{the Hadamard gate}~\revword{\eqref{rule:HD}} to the diagram for the AND gate from Definition~\ref{def:and}:
+    \begin{equation*}
+        \revfig{\scalebox{0.88}{\tikzfig{hdand}}}
+    \end{equation*}
+    \revtext{Up to the} \revword{$\frac{1}{\sqrt{2}}$} \revtext{normalisation scalar, this} precisely agrees with its action applying a $-1$ phase determined by the AND of the input and output bit.
+\end{remark}
+
+\begin{revision}
+For $m,n\in\mathbb{N}$, let $u_{m,n} := 2^{\frac{m+n-2}{2}}-1$, so that the floating green box $\numberbox[u_{m,n}]$ represents the scalar $2^{\frac{m+n-2}{2}}$ by~\eqref{eq:gbox_scalar}. Direct matrix evaluation shows that on all low-arity $\{0,\pi\}$-phase cases already introduced in~\eqref{eq:notation}, \eqref{eq:triforce_def}, and~\eqref{eq:xgate_def}, the right-hand diagram below has the exact same linear map and is therefore provably equal to those shorthands in Figure~\ref{fig:zxw_rules} by Theorem~\ref{thm:zw2_complete}. We may thus consistently define arbitrary-arity, arbitrary-phase X spiders ($\alpha\in\mathbb{R}$, $m,n\in\mathbb{N}$) via
+\end{revision}
+\begin{equation}\label{eq:xalpha}
+    \tikzfig{xcirc}
+\end{equation}
+\begin{corollary}[\revword{Recovery of remaining qubit ZX and ZXW rules}]\label{cor:zxw_rules}
+    \revtext{For} \revword{$k\in\{0,1\}$, $a\in\mathbb{C}\setminus\{0\}$,} \revtext{and} \revword{$\alpha,\beta\in\mathbb{R}$,} \revtext{the remaining rules of the qubit ZXW-calculus --- namely}
+    \begin{gather}
+        \scalebox{0.9}{\tikzfig{bs1}}\tag{Bs1}\label{rule:Bs1}\\
+        \scalebox{0.9}{\tikzfig{pimultiplecpdit}}\tag{K1}\label{rule:K1}\\
+        \scalebox{0.9}{\tikzfig{k2adit}}\tag{K2}\label{rule:K2}\\
+        \scalebox{0.9}{\tikzfig{h_id}}\tag{H}\label{rule:H}\\
+        \revfig{\scalebox{0.9}{\tikzfig{xfuse_1wire}}}\label{eq:xfuse_1wire}\\
+        \scalebox{0.9}{\tikzfig{b2}}\tag{B2}\label{rule:B2}
+    \end{gather}
+    \revtext{--- are all derivable from the ZW Rules of Figure}~\revword{\ref{fig:zxw_rules}.}
+\end{corollary}
+\begin{revision}
+\begin{proof}
+    Upon unfolding the shorthands~\eqref{eq:triforce_def} and~\eqref{eq:xgate_def}--\eqref{eq:xalpha}, both sides of each equation are pure-ZW diagrams with identical matrix interpretations under~\eqref{eq:wire_gen}--\eqref{eq:zw_gen}, so derivability from Figure~\ref{fig:zxw_rules} follows immediately from Theorem~\ref{thm:zw2_complete}.
+\end{proof}
+
+Finally, using~\eqref{rule:Bs1} and~\eqref{rule:K1}, we supply explicit diagrammatic derivations of the helper identities used in Appendices~\ref{sec:ctrlmapproofs} and~\ref{sec:isoproofs}:
+\begin{lemma}\label{lem:pi_inv}
     \begin{equation}\label{eq:pi_inv}
         \tikzfig{pi_inv_statement}
     \end{equation}
@@ -338,11 +422,8 @@ We begin with elementary lemmas derived solely from the white-background rules o
         \tikzfig{pi_inv}
     \end{equation*}
 \end{proof}
-\end{revision}
 
-\Needspace{18\baselineskip}
-\begin{revision}
-\begin{lemma}
+\begin{lemma}\label{lem:xpi0_xpipi}
     \begin{gather}
         \label{eq:xpi0}\tikzfig{xpi0_statement}\\
         \label{eq:xpipi}\tikzfig{xpipi_statement}
@@ -358,31 +439,6 @@ We begin with elementary lemmas derived solely from the white-background rules o
 \end{proof}
 \end{revision}
 
-\Needspace{12\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:gbox_scalar}
-        \tikzfig{gbox_scalar_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{gbox_scalar}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\begin{lemma}
-    \begin{equation}\label{eq:flip}
-        \tikzfig{flip-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \revfig{\tikzfig{flip}}
-    \end{equation*}
-\end{proof}
-
 \begin{lemma}\label{lem:wone}
     \begin{equation}\label{eq:wont}
         \tikzfig{wont-statement}
@@ -392,310 +448,6 @@ We begin with elementary lemmas derived solely from the white-background rules o
     \revword{We show that $(\bra1\otimes I)W_2=\ket0\bra1$.}
     \begin{equation*}
         \revfig{\tikzfig{wont}}
-    \end{equation*}
-\end{proof}
-
-\begin{lemma}
-    \begin{equation}\label{eq:halfloopid}
-        \tikzfig{halfloopid-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{halfloopid}
-    \end{equation*}
-\end{proof}
-
-\begin{lemma}
-    \begin{equation}\label{eq:breaktwo}
-        \tikzfig{break2-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{break2}
-    \end{equation*}
-\end{proof}
-
-\Needspace{14\baselineskip}
-\begin{revision}
-We can now derive the grey-shaded Hadamard decomposition rule \eqref{rule:HD} directly from the defining shorthand~\eqref{eq:hdef} for the Hadamard box. Compare~\eqref{eq:hdef} with the diagram for the binary AND gate in Definition~\ref{def:and}:
-\begin{equation*}
-    \tikzfig{hdand}
-\end{equation*}
-which applies a $-1$ phase determined by the logical AND of the input and output bits, up to the $\frac{1}{\sqrt{2}}$ normalisation scalar.
-\end{revision}
-
-\Needspace{23\baselineskip}
-\begin{revision}
-\begin{prop}[Derivation of \eqref{rule:HD}]\label{prop:hd_rule}
-    Rule~\eqref{rule:HD} of Figure~\ref{fig:zxw_rules} is derivable from the white-background rules.
-\end{prop}
-\begin{proof}
-    \begin{equation*}
-        \scalebox{0.92}{\tikzfig{hd_rule_proof}}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{6\baselineskip}
-\begin{revision}
-To derive the grey-shaded Hadamard self-inverse rule \eqref{rule:H} and $\{0,\pi\}$-phase X-spider colour-change without appealing to Theorem~\ref{thm:uni_pnf}, we first establish elementary identities for the upper-triangular shear gadgets (and, by cup/cap transpose via~\eqref{eq:wdef}, their lower-triangular counterparts) followed by two shear-exchange lemmas, applying at most one non-simple rewrite rule at each step.
-\end{revision}
-
-\Needspace{29\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{gather}
-        \label{eq:u_add}\tikzfig{u_add_statement}\\
-        \label{eq:u_inv}\tikzfig{u_inv_statement}\\
-        \label{eq:ux1}\tikzfig{ux1_statement}
-    \end{gather}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{u_add_proof}
-    \end{equation*}
-    \begin{equation*}
-        \tikzfig{u_inv_proof}
-    \end{equation*}
-    \begin{equation*}
-        \tikzfig{ux1_proof}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{14\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:uu_pnf}
-        \tikzfig{uu_pnf_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{uu_pnf}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{28\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:half_bzw}
-        \tikzfig{half_bzw_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{half_bzw}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{42\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:ll_z_w}
-        \tikzfig{ll_z_w_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \scalebox{0.9}{\tikzfig{ll_z_w_1}}
-    \end{equation*}
-    \begin{equation*}
-        \scalebox{0.9}{\tikzfig{ll_z_w_2}}
-    \end{equation*}
-    \begin{equation*}
-        \scalebox{0.9}{\tikzfig{ll_z_w_3}}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{14\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:bruhat}
-        \tikzfig{bruhat_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \scalebox{0.9}{\tikzfig{bruhat}}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{28\baselineskip}
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:ul_swap}
-        \tikzfig{ul_swap_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \scalebox{0.9}{\tikzfig{ul_swap}}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{13\baselineskip}
-\begin{revision}
-\begin{prop}[Derivation of \eqref{rule:H}]\label{prop:h_rule}
-    Rule~\eqref{rule:H} of Figure~\ref{fig:zxw_rules} is derivable from the white-background rules.
-\end{prop}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{h_inv_proof}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{30\baselineskip}
-\begin{revision}
-\begin{prop}[$\{0,\pi\}$-phase X-spider colour-change]\label{prop:xdecomp}
-    For every primitive $\{0,\pi\}$-phase X spider ($1\leq m+n\leq 2$ and $k\in\{0,1\}$), the Hadamard-conjugated colour-change decomposition of~\eqref{eq:xdef} is derivable from the white-background rules of Figure~\ref{fig:zxw_rules}.
-\end{prop}
-\begin{proof}
-    For $m+n=1$, we prove the $0\to 1$ cases $k=0$ and $k=1$ (from which the $1\to 0$ cases follow by cup/cap transpose, as the Hadamard shorthand is self-transpose by \eqref{rule:HD} and~\eqref{eq:wdef}):
-    \begin{equation*}
-        \scalebox{0.88}{\tikzfig{xdecomp_01}}
-    \end{equation*}
-    For $m+n=2$, we prove the $1\to 1$ cases $k=0$ and $k=1$ (from which the $0\to 2$ and $2\to 0$ cases follow by bending one wire with $\ccap$ or $\ccup$):
-    \begin{equation*}
-        \scalebox{0.84}{\tikzfig{xdecomp_11}}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\Needspace{14\baselineskip}
-\begin{revision}
-Combining Proposition~\ref{prop:xdecomp} (for $1\leq m+n\leq 2$) with the defining shorthand~\eqref{eq:xdef} (for $m+n=0$ and $m+n\geq 3$), every $\{0,\pi\}$-phase X spider of any arity $m,n\geq 0$ is syntactically equal to the Hadamard-conjugated Z spider on the right-hand side of~\eqref{eq:xdef}. Consequently, we may soundly extend this notation in the appendix to arbitrary-phase X spiders ($\alpha\in\mathbb{R}$, $m,n\geq 0$) via
-\begin{equation}\label{eq:xalpha}
-    \tikzfig{xcirc}
-\end{equation}
-as~\eqref{eq:xalpha} agrees syntactically with all primitive and derived $\{0,\pi\}$-phase X spiders at $\alpha=k\pi$ ($k\in\{0,1\}$) and hence respects all axioms of Figure~\ref{fig:zxw_rules} for $\alpha\in\{0,\pi\}$. Moreover, single-wire X-spider fusion (which carries no extra scalar factor since $2^{\frac{m_1+n_1-1}{2}}\cdot 2^{\frac{m_2+n_2-1}{2}} = 2^{\frac{(m_1+m_2)+(n_1+n_2)-2}{2}}$), computational-basis inner products, and X-basis copying follow immediately:
-\end{revision}
-
-\Needspace{10\baselineskip}
-\begin{revision}
-\begin{corollary}[Single-wire X-spider fusion]\label{cor:xfuse_1wire}
-    Any two X spiders connected by a single wire fuse by adding their phases:
-    \begin{equation}\label{eq:xfuse_1wire}
-        \scalebox{0.92}{\tikzfig{xfuse_1wire}}
-    \end{equation}
-\end{corollary}
-\end{revision}
-
-\begin{lemma}
-\begin{equation}\label{eq:inner}
-	\tikzfig{inner_statement}
-\end{equation}
-\end{lemma}
-\begin{proof}
-\begin{equation*}
-\revfig{\tikzfig{inner}}
-\end{equation*}
-\end{proof}
-
-\begin{lemma}
-    \begin{equation}\label{eq:xcpy}
-        \tikzfig{xcpy_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \revfig{\tikzfig{xcpy}}
-    \end{equation*}
-\end{proof}
-
-\subsection{Specialisation from arbitrary finite dimension}\label{sec:specialise_qudit}
-\revtext{We now record how the axioms of} \revword{Figure~\ref{fig:zxw_rules}} \revtext{specialise from the arbitrary-finite-dimension ZXW-calculus}~\cite{poor2023completeness} when the dimension is restricted to two to recover the qubit case, and how simpler rules introduced by earlier works, notably~\cite{wang2022algebraiczx}, are recovered.
-
-Some of the rules are trivial in the qubit setting and were thus disregarded in this work: $(D1)$, $(H1)$, $(ZV)$, $(VW)$ reduce to the same diagram on both sides of the equality, being identity. Likewise, the $-1$ multiplier which equals the identity in the qubit setting is omitted in the second equality of $(P1)$, here renamed to $\left(\ref{rule:H}\right)$ to match the original rule name.
-
-For $(VA)$, adopting the \revword{convention~\eqref{eq:wboundary}} that the one-output W node is the identity --- which moreover \revword{agrees} with \cite{deVisme2025minzw} --- makes the equation trivial in the qubit setting.
-
-First we prove $(KZ)$, \revtext{using Corollary}~\revword{\ref{cor:xfuse_1wire}} \revtext{and} the generalised $(\ref{rule:TA})$ rule from Lemmas 39 and 40 of~\cite{poor2023completeness}, whose proof is identical in the qubit case. Note also that all multipliers on the LHS of $(KZ)$ simplify to the identity.
-
-\begin{lemma}
-\begin{equation}\tag{KZ}
-    \tikzfig{KZ-statement}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\begin{equation*}
-    \tikzfig{KZ}
-\end{equation*}
-\end{proof}
-
-\revtext{Next, we record the Hopf rule, the qubit analogue of} \revword{\cite[Lemma 37]{poor2023completeness},} \revtext{and the equivalence between} \revword{\eqref{rule:Bs1}} \revtext{and the qubit restriction of} \revword{$(Bs1)$} \revtext{from}~\cite{poor2023completeness}.
-
-\begin{lemma}
-    \begin{equation}\label{eq:hopf}
-        \tikzfig{hopf_statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-    \tikzfig{hopf}
-    \end{equation*}
-\end{proof}
-
-\begin{revision}
-\begin{lemma}
-    \begin{equation}\label{eq:wdecomp}
-        \tikzfig{triangle-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-    \tikzfig{triangle}
-    \end{equation*}
-\end{proof}
-\end{revision}
-
-\revtext{Restricting the} \revword{$(Bs1)$} \revtext{rule of}~\cite{poor2023completeness} \revtext{to the qubit setting gives:}
-\begin{equation}\label{eq:tpcd}
-    \tikzfig{trianglepicopydit2}
-\end{equation}
-
-\begin{lemma}
-    \begin{equation}\label{eq:wpi}
-        \tikzfig{pi-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \revfig{\tikzfig{pi}}
-    \end{equation*}
-\end{proof}
-Because we can derive the above lemma from Equation~\eqref{eq:tpcd} (the $(\ref{rule:Bs1})$ rule of~\cite{poor2023completeness} restricted to the qubit setting), and we can derive the latter from the former by simply applying $(\ref{rule:K1})$, we have opted to replace the latter axiom with the former, which is simpler, in Figure~\ref{fig:zxw_rules}.
-
-\begin{lemma}
-    \begin{equation}\label{eq:break}
-        \tikzfig{break-statement}
-    \end{equation}
-\end{lemma}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{break}
-    \end{equation*}
-\end{proof}
-
-Finally, we \revtext{verify that the} \revword{$(HD)$} \revtext{axiom of}~\cite{poor2023completeness} \revtext{restricted to the qubit setting also reduces to our defining Hadamard shorthand}~\revword{\eqref{eq:hdef}} \revtext{and to}~\revword{\eqref{rule:HD}.}
-\begin{prop*}
-    \begin{equation}\label{eq:hd}
-        \tikzfig{hd-statement}
-    \end{equation}
-    where the middle of the three diagrams is the result of restricting the $(HD)$ axiom from~\cite{poor2023completeness} for arbitrary finite dimension, to the qubit (two-dimensional) setting.
-\end{prop*}
-\begin{proof}
-    \begin{equation*}
-        \tikzfig{hd}
     \end{equation*}
 \end{proof}
 
@@ -904,18 +656,17 @@ Now we prove the remaining ring properties using purely diagrammatic rewrites.
 
 \begin{proof}
     Let $A$ be an arithmetic diagram. If $A = \numberstate$, we are done.
-    \revtext{More generally, if} \revword{$A$} \revtext{has no outputs, its interpretation is} \revword{$[\,1\;\;a\,]$} \revtext{for some} \revword{$a\in\mathbb C$} \revtext{by} \revword{\eqref{eq:arith_cs}.} \revtext{By completeness of the qubit ZXW-calculus, we can therefore rewrite it as the number} \revword{$\numberstate$.}
 
-    \revtext{Remove one-output W nodes by} \revword{\eqref{eq:wboundary}} \revtext{and one-output Z spiders by} \revword{\eqref{rule:S2}.} \revtext{A zero-input transposed W node supplies} \revword{$\ket0$,} \revtext{which we can propagate as in the proof of} \revword{\eqref{eq:arith_cs}.} \revtext{If this state reaches an output, all coefficients involving that variable vanish. A wire on its own represents} \revword{$x_1$.}
+    \revtext{First eliminate boundary generators: remove one-output or one-input W nodes by} \revword{\eqref{eq:wboundary}} \revtext{and one-input, one-output Z spiders by} \revword{\eqref{rule:S2};} \revtext{replace} \revword{$W_0=\bra0$} \revtext{by} \revword{$\numberstate[0]$} \revtext{via} \revword{\eqref{rule:Zer}} \revtext{and} \revword{$Z_0$} \revtext{by} \revword{$\numberstate[1]$} \revtext{via} \revword{\eqref{eq:notation}.} \revtext{Each} \revword{$W_0^{\mathsf T}=\ket0$} \revtext{propagates downward through} \revword{$W_r$, $Z_r$, $W_r^{\mathsf T}$,} \revtext{and} \revword{$\numberstate[a]$} \revtext{via} \revword{\eqref{rule:Bs0}, \eqref{rule:K0},} \revtext{the transpose of} \revword{\eqref{eq:wid},} \revtext{and} \revword{\eqref{rule:Ept}} \revtext{until any remaining} \revword{$\ket0$} \revtext{states sit directly on output wires. A bare wire from the input to an output represents} \revword{$x_1 = W_1^{\mathsf T}\circ Z_1\circ W_1$.}
 
-    \revtext{Now suppose} $A$ has at least one output. First, we shall rewrite $A$ into three layers, consisting of: (1) a single W at the top, (2) a layer of $\raisebox{-5pt}{\zspids}$ and (3) a layer of $\numberstate$'s and $\raisebox{-5pt}{\coWs}$'s. Then we shall collect terms and order the boxes to produce a PNF.
+    First, we shall rewrite $A$ into three layers, consisting of: (1) a single W at the top, (2) a layer of $\raisebox{-5pt}{\zspids}$ and (3) a layer of $\numberstate$'s and $\raisebox{-5pt}{\coWs}$'s. Then we shall collect terms and order the boxes to produce a PNF.
 
-    If the top of \revtext{the remaining diagram is a Z spider, we use} \revword{\eqref{eq:wid}} \revtext{backwards to introduce a W node.}
+    If the top of \revtext{the remaining diagram is not a W node, we use} \revword{\eqref{eq:wid}} \revtext{backwards to introduce one} \revtext{(and for any output wire carrying a disconnected} \revword{$\ket0$,} \revtext{we attach an auxiliary} \revword{$\numberstate[0]$} \revtext{branch to the top W node via} \revword{\eqref{eq:wid}} \revtext{and connect that output via} \revword{$\numberstate[0]\otimes\ket0 = (\numberstate[0]\otimes I)\circ Z_{1\to 2}$} \revtext{using} \revword{\eqref{rule:Zer}, \eqref{eq:zerobox},} \revtext{and} \revword{\eqref{rule:S1}}\revtext{):}
     \begin{enumerate}[label={(\arabic*)}]
     \item $\tikzfig{algtop1}$
     \end{enumerate}
 
-    (1) guarantees there is a W at the top\revword{, possibly $W_1$}. We shall now repeatedly apply rewrites underneath the W until there are exactly three layers. Assume that fusion is applied as much as possible between each stage and (\ref{eq:kill_quad}) is applied and simplified with (\ref{rule:K0}) to remove $\raisebox{-8pt}{\xsq}$ whenever possible. Then for as long as there are at least 4 layers, we can apply one of the following rewrites:
+    (1) guarantees there is a W at the top\revword{, possibly $W_1$}. We shall now repeatedly apply rewrites underneath the W until there are exactly three layers. Assume that fusion is applied as much as possible between each stage \revtext{(via} \revword{\eqref{rule:Aso}} \revtext{and} \revword{\eqref{rule:S1},} \revtext{inserting} \revword{$Z_1=I$} \revtext{via} \revword{\eqref{rule:S2}} \revtext{on any wire feeding} \revword{$W_r^{\mathsf T}$} \revtext{without a Z spider and pushing any phased} \revword{$Z_{1\to 1}(c)$} \revtext{downward via} \revword{\eqref{rule:Pcpy}} \revtext{or its transpose)} and (\ref{eq:kill_quad}) is applied and simplified with (\ref{rule:K0}) to remove $\raisebox{-8pt}{\xsq}$ whenever possible. Then for as long as there are at least 4 layers, we can apply one of the following rewrites:
         \begin{enumerate}[resume, label={(\arabic*)}]
             \item $\tikzfig{algcases1}$
             \item $\tikzfig{algcases2}$
@@ -931,8 +682,8 @@ Now we prove the remaining ring properties using purely diagrammatic rewrites.
     \tikzfig{algcases35}
     \end{equation*}
 
-    \revtext{To see that a finite derivation always exists, including for the boundary cases, take the coefficients of the second column of} \revword{$A$.} \revtext{By} \revword{\eqref{eq:arith_cs}} \revtext{and Proposition}~\revword{\ref{prop:vec_pnf},} \revtext{the PNF with these coefficients has the same two columns as} \revword{$A$.} \revtext{Completeness of the qubit ZXW-calculus therefore gives a derivation between them.}
-    Finally, to put $A$ in PNF we must:
+    \revtext{To see constructively that this procedure always terminates, first apply steps (4)--(6) repeatedly at a lowest} \revword{$W^{\mathsf T}$} \revtext{node that still has a} \revword{$Z_r$, $W_r$,} \revtext{or} \revword{$\numberstate[c]$} \revtext{below it: each step replaces that} \revword{$W^{\mathsf T}$} \revtext{by} \revword{$W^{\mathsf T}$} \revtext{nodes strictly closer to the outputs, strictly decreasing the multiset of sub-DAG sizes below} \revword{$W^{\mathsf T}$} \revtext{nodes until all} \revword{$W^{\mathsf T}$} \revtext{nodes lie in the bottom layer directly above the outputs (so for} \revword{$n=0$} \revtext{no} \revword{$W^{\mathsf T}$} \revtext{remains). Next, apply step (3) repeatedly to push every non-root} \revword{$W_r$} \revtext{($r\geq 2$) into the top W node (any newly created} \revword{$W^{\mathsf T}$} \revtext{nodes appear directly above the bottom} \revword{$W^{\mathsf T}$} \revtext{layer and fuse into it via} \revword{\eqref{rule:Aso}} \revtext{without introducing nodes below} \revword{$W^{\mathsf T}$}\revtext{) and step (2) whenever the top W connects directly to a} \revword{$W^{\mathsf T}$.} \revtext{When} \revword{$n=0$,} \revtext{all resulting branches under the top W are scalar boxes} \revword{$\numberstate[c_i]$,} \revtext{which sum to a single} \revword{$\numberstate[a_0]$} \revtext{via} \revword{\eqref{rule:Add}.} \revtext{When} \revword{$n\geq 1$,}
+    to put $A$ in PNF we must:
     \begin{enumerate}[resume, label={(\arabic*)}]
         \item Collect terms: whenever there are two boxes connected to exactly the same set of $\raisebox{-5pt}{\coWs}$'s, use (\ref{eq:cpk_add}) to fuse them together.
         \item Pad: use (\ref{eq:zerobox}) to insert $\raisebox{-5pt}{\numbergate[0]}$ for any connectivities that do not exist in $A$.
