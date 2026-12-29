@@ -51,7 +51,7 @@
 		\node [style=none] (48) at (9.5, 2) {};
 		\node [style=none] (49) at (8.25, -3) {};
 		\node [style=none] (50) at (10.75, -3) {};
-		\node [style=none] (51) at (12.75, -0.25) {$\eqq{\ref{rule:Sym}}$};
+		\node [style=none] (51) at (12.75, -0.25) {$=$};
 		\node [style=gn] (52) at (16, 1) {};
 		\node [style=none] (53) at (17.25, 0.25) {};
 		\node [style=none] (54) at (16.25, -0.75) {};

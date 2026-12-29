@@ -63,17 +63,17 @@
         \tag{CM1}\label{rule:c_sq1} \\
         \scalebox{0.75}{\tikzfig{csq_copy}}
         \tag{CMcpy}\label{rule:CMcpy}\\
-        \scalebox{0.75}{\tikzfig{csq_add_comm_statement}}
+        \revfig{\scalebox{0.75}{\tikzfig{csq_add_comm_statement}}}
         \tag{CMcom}\label{rule:CMcom}
       \end{gather}
     \end{minipage} \\
     \hline
   \end{tabular}}
-  \caption[ZW and Controlled Ring Rules]{\revtext{The} ZW Rules \revtext{(together with} \revword{\eqref{rule:Sym}}\revtext{)} are altogether complete for qubit linear maps, where $k \in \{0, 1\}$ and \revword{$a,b\in\mathbb C$}\revtext{; see} \revword{Appendix~\ref{sec:deriveaxioms}} \revtext{for completeness via}~\revword{\cite{deVisme2025minzw}} \revtext{and recovery of the remaining qubit ZXW rules.}
-  Through Theorem~\ref{thm:uni_pnf} of this work, we show that these ZW Rules form a complete set of axioms for \emph{arithmetic diagrams} (Definition~\ref{def:arithmetic}). By adding \revword{\eqref{rule:c_sq0},} \eqref{rule:CMcpy} \revword{and} \eqref{rule:CMcom}, we then \revtext{prove completeness for formal noncommutative polynomials in the labels of controlled matrix boxes} \revword{(Theorem~\ref{thm:ctrl_pnf})}.}
+  \caption[ZW and Controlled Ring Rules]{\revtext{The} ZW Rules are altogether complete for qubit linear maps, where $k \in \{0, 1\}$ and \revword{$a,b\in\mathbb C$}\revtext{; see} \revword{Appendix~\ref{sec:deriveaxioms}} \revtext{for completeness via}~\revword{\cite{deVisme2025minzw}} \revtext{and recovery of the remaining qubit ZXW rules.}
+  Through Theorem~\ref{thm:uni_pnf} of this work, we show that these ZW Rules form a complete set of axioms for \emph{arithmetic diagrams} (Definition~\ref{def:arithmetic}). By adding \revword{\eqref{rule:c_sq0},} \eqref{rule:CMcpy} \revword{and} \eqref{rule:CMcom}, we then \revtext{prove completeness for arbitrary-degree non-commutative polynomials with controlled operators as variables} \revword{(Theorem~\ref{thm:ctrl_pnf})}.}
   \label{fig:zxw_rules}
 \end{figure}
 
 \begin{remark}
-  We \revtext{connect the pure qubit ZW-calculus of Figure}~\revword{\ref{fig:zxw_rules}} \revtext{to the} complete qubit ZXW-calculus \revtext{in Appendix}~\revword{\ref{sec:deriveaxioms}} in order to \revtext{interface} these results \revtext{with} the qubit ZX-calculus, such as the CX gate in Equation~\eqref{eq:CX} and Hamiltonian operators explored in~\cite{shaikh2022sum}.
+  \revtext{We frame this work in the} qubit ZXW-calculus to connect \revtext{with} qubit ZX-calculus \revtext{constructions} such as the CX gate in Equation~\eqref{eq:CX} and \revtext{the} Hamiltonian operators in~\cite{shaikh2022sum}. \revtext{Our proofs use only the ZW and controlled diagram rules of Figure}~\revword{\ref{fig:zxw_rules}}\revtext{. Derivation of all ZXW rules from these ZW rules follows automatically from ZW completeness and ZW-ZX translations in Appendix}~\revword{\ref{sec:deriveaxioms}}\revtext{. These ZW rules have since earlier versions of this work}~\revword{\cite{Agnew2023Masters}} \revtext{been the ZW subset of the qubit (two-dimensional quantum systems) case of the ZXW rules complete for arbitrary finite dimension by Po\'or et~al.}~\revword{\cite{poor2023completeness}}\revtext{, with the trialgebra rule replaced by and derivable from}~\revword{\eqref{eq:kill_quad}}\revtext{; up to combining}~\revword{\eqref{rule:Pcpy}} \revtext{and}~\revword{\eqref{rule:BZW}}\revtext{, this matches the qubit case of the ZW rules by de~Visme and Vilmart}~\revword{\cite{deVisme2025minzw}}\revtext{.}
 \end{remark}

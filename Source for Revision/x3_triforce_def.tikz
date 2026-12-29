@@ -1,29 +1,29 @@
 \begin{tikzpicture}
 	\begin{pgfonlayer}{nodelayer}
-		% LHS: 3-legged phase-free X spider
-		\node [style=none] (0) at (-1.85, 1.45) {};
-		\node [style=rn] (1) at (-1.85, 0.15) {};
-		\node [style=none] (2) at (-2.65, -1.25) {};
-		\node [style=none] (3) at (-1.05, -1.25) {};
+		% LHS: 3-legged phase-free X spider matching exact height [-0.815, 1.18] of RHS
+		\node [style=none] (0) at (-1.65, 1.18) {};
+		\node [style=rn] (1) at (-1.65, -0.15) {};
+		\node [style=none] (2) at (-2.802, -0.815) {};
+		\node [style=none] (3) at (-0.498, -0.815) {};
 
-		\node [style=none] (4) at (0, 0) {$:=$};
+		\node [style=none] (4) at (0.18, 0.05) {$=$};
 
-		% RHS: Zelda Triforce of 3 W nodes with pairwise-connected outputs
-		\node [style=none] (10) at (2.15, 1.75) {};
-		\node [style=uw] (11) at (2.15, 0.75) {};
-		\node [style=blw] (12) at (1.35, -0.55) {};
-		\node [style=brw] (13) at (2.95, -0.55) {};
-		\node [style=none] (14) at (0.8, -1.65) {};
-		\node [style=none] (15) at (3.5, -1.65) {};
+		% RHS: Compact equilateral W Triforce centered at (2.10, -0.15) with R = 0.58
+		\node [style=none] (10) at (2.10, 1.18) {};
+		\node [style=tw] (11) at (2.10, 0.43) {};
+		\node [style=blw] (12) at (1.598, -0.44) {};
+		\node [style=brw] (13) at (2.602, -0.44) {};
+		\node [style=none] (14) at (0.948, -0.815) {};
+		\node [style=none] (15) at (3.252, -0.815) {};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
 		\draw (0.center) to (1);
-		\draw [in=90, out=-135] (1) to (2.center);
-		\draw [in=90, out=-45] (1) to (3.center);
+		\draw (1) to (2.center);
+		\draw (1) to (3.center);
 
-		\draw (10.center) to (11);
-		\draw [in=90, out=210] (12) to (14.center);
-		\draw [in=90, out=-30] (13) to (15.center);
+		\draw (10.center) to (11.apex);
+		\draw (14.center) to (12.apex);
+		\draw (15.center) to (13.apex);
 		\draw (11.left corner) to (12.right corner);
 		\draw (11.right corner) to (13.left corner);
 		\draw (12.left corner) to (13.right corner);

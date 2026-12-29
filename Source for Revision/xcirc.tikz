@@ -1,31 +1,32 @@
 \begin{tikzpicture}
 	\begin{pgfonlayer}{nodelayer}
-		\node [style={gn_phase}] (0) at (2.5, 0) {$\alpha$};
-		\node [style=hbox] (1) at (1.5, 0.75) {};
-		\node [style=hbox] (2) at (3.5, 0.75) {};
-		\node [style=none] (3) at (1.5, -0.75) {};
-		\node [style=hbox] (4) at (3.5, -0.75) {};
-		\node [style=none] (5) at (1.5, -0.75) {};
-		\node [style=hbox] (6) at (1.5, -0.75) {};
-		\node [style=label] (7) at (2.5, -0.75) {$\ldots$};
-		\node [style=label] (8) at (2.5, 0.75) {$\ldots$};
-		\node [style={rn_phase}] (9) at (-2, 0) {$\alpha$};
-		\node [style=none] (10) at (-3, 1) {};
-		\node [style=none] (11) at (-1, 1) {};
-		\node [style=none] (12) at (-3, -1) {};
-		\node [style=none] (13) at (-1, -1) {};
-		\node [style=none] (14) at (-3, -1) {};
-		\node [style=none] (15) at (-3, -1) {};
-		\node [style=label] (16) at (-2, -0.75) {$\ldots$};
-		\node [style=label] (17) at (-2, 0.75) {$\ldots$};
-		\node [style=none] (18) at (-0.25, 0) {$:=$};
-		\node [style=none] (19) at (1.5, 1.5) {};
-		\node [style=none] (20) at (3.5, 1.5) {};
-		\node [style=none] (21) at (1.5, -1.5) {};
-		\node [style=none] (22) at (3.5, -1.5) {};
-		\node [style=gbox] (23) at (0.75, 0) {$u_{m,n}$};
+		\node [style={gn_phase}] (0) at (2.8, 0) {$\alpha$};
+		\node [style=hbox] (1) at (1.8, 0.75) {};
+		\node [style=hbox] (2) at (3.8, 0.75) {};
+		\node [style=none] (3) at (1.8, -0.75) {};
+		\node [style=hbox] (4) at (3.8, -0.75) {};
+		\node [style=none] (5) at (1.8, -0.75) {};
+		\node [style=hbox] (6) at (1.8, -0.75) {};
+		\node [style=label] (7) at (2.8, -0.75) {$\ldots$};
+		\node [style=label] (8) at (2.8, 0.75) {$\ldots$};
+		\node [style={rn_phase}] (9) at (-3.1, 0) {$\alpha$};
+		\node [style=none] (10) at (-4.1, 1) {};
+		\node [style=none] (11) at (-2.1, 1) {};
+		\node [style=none] (12) at (-4.1, -1) {};
+		\node [style=none] (13) at (-2.1, -1) {};
+		\node [style=none] (14) at (-4.1, -1) {};
+		\node [style=none] (15) at (-4.1, -1) {};
+		\node [style=label] (16) at (-3.1, -0.75) {$\ldots$};
+		\node [style=label] (17) at (-3.1, 0.75) {$\ldots$};
+		\node [style=none] (18) at (-1.48, 0) {$:=$};
+		\node [style=none] (19) at (1.8, 1.5) {};
+		\node [style=none] (20) at (3.8, 1.5) {};
+		\node [style=none] (21) at (1.8, -1.5) {};
+		\node [style=none] (22) at (3.8, -1.5) {};
+		\node [style=gbox] (23) at (0.10, 0) {$2^{\frac{m+n-2}{2}}-1$};
 	\end{pgfonlayer}
 	\begin{pgfonlayer}{edgelayer}
+		\ifshowchanges\fill[revisionyellow] (-0.98,-0.55) rectangle (1.18,0.55);\fi
 		\draw [bend left=15] (0) to (1);
 		\draw [bend right=15] (0) to (2);
 		\draw [bend left=15] (6) to (0);

@@ -121,6 +121,22 @@
 	\end{pgfonlayer}
 \end{tikzpicture}}
 
+\newcommand{\wstatepi}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style={rn_phase}] (4) at (0, 0.80) {$\pi$};
+		\node [style=uw] (0) at (0, 0) {};
+		\node [style=none] (1) at (-1, -1.05) {};
+		\node [style=none] (2) at (1, -1.05) {};
+		\node [style=none] (3) at (0, -1.05) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (4) to (0);
+		\draw [bend right=20] (0) to (1.center);
+		\draw [bend left=20] (0) to (2.center);
+		\draw (0) to (3.center);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
 \newcommand{\zspid}[1][0.4]{\begin{tikzpicture}[scale=#1]
 	\begin{pgfonlayer}{nodelayer}
 		\node [style=gn] (0) at (0, 0) {};

@@ -1,61 +1,58 @@
 \section{The ZXW-Calculus}
 
-This section introduces the qubit case of the ZXW-calculus, a graphical formalism for qudit computation which unified the ZX and ZW calculi and synthesised their relative strengths~\cite{poor2023completeness}. The ZXW-calculus consists of diagrams built from a small number of generators and equipped with a complete set of rewrite rules, which enables all equalities between linear maps to be proven diagrammatically.  In this work, diagrams are read top to bottom and left to right.
+\begin{revision}
+The ZW-calculus originated as a graphical formalism by Coecke and Kissinger for qubit multipartite entanglement~\cite{coecke2010zw}. Connecting it to rational arithmetic~\cite{coecke2011ghz,kissinger2012pictures} led to the first complete axiomatisations for equational reasoning of qubit linear maps through the ZW-calculus, then translated to the ZX-calculus~\cite{hadzihasanovic2017thesis,Hadzihasanovic2018zwzxcomplete,jeandel2018beyond}. The algebraic ZX-calculus~\cite{wang2020algzx,wang2022algebraiczx} subsequently incorporated the ZW-calculus without fermionic swaps. These developments led to completeness for arbitrary finite dimensions by Po\'or et~al.\ with the ZXW-calculus~\cite{poor2023completeness}, then by de~Visme and Vilmart with a provably minimal ZW-calculus presentation~\cite{deVisme2025minzw}.
+\end{revision}
 
-The qubit ZXW-calculus is built from the following generators:
+Diagrams are built from a small number of generators equipped with rewrite rules, enabling equalities between linear maps to be proven diagrammatically. In this work, diagrams are read top to bottom and left to right.
+
+The qubit \revword{ZW}-calculus is built from the following generators\revtext{: Z (left), W (right), and various wires.}
 
 \begin{gather}
+  \label{eq:zw_gen}\left\llbracket \;\; \tikzfig{zspid} \;\; \right\rrbracket ~=~ |0^m\rangle\langle0^n| + c|1^m\rangle\langle1^n|, c \in \mathbb{C} \qquad
+  \left\llbracket \;\; \raisebox{-10pt}{\wspid[0.7]} \;\; \right\rrbracket ~=~ |00\rangle \braz + |01\rangle \brao + |10\rangle \brao \\
   \label{eq:wire_gen}\left\llbracket \quad \lowerbox{\idwire[0.5]} \;\;\; \right\rrbracket ~=~ \begin{bmatrix}1 & 0 \\ 0 & 1\end{bmatrix} \quad
   \left\llbracket \; \lowerbox[10]{\swap[0.4]} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix} \quad
   \Big\llbracket \; \lowerbox[3]{\ccap} \; \Big\rrbracket ~=~ \begin{bmatrix} 1 \\ 0 \\ 0 \\ 1\end{bmatrix} \quad
-  \left\llbracket \; \lowerbox[5]{\ccup} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 1 \end{bmatrix} \\
-  \label{eq:zw_gen}\left\llbracket \;\; \tikzfig{zspid} \;\; \right\rrbracket ~=~ |0^m\rangle\langle0^n| + c|1^m\rangle\langle1^n|, c \in \mathbb{C} \qquad
-  \left\llbracket \;\; \raisebox{-10pt}{\wspid[0.7]} \;\; \right\rrbracket ~=~ |00\rangle \braz + |01\rangle \brao + |10\rangle \brao
+  \left\llbracket \; \lowerbox[5]{\ccup} \; \right\rrbracket ~=~ \begin{bmatrix} 1 & 0 & 0 & 1 \end{bmatrix}
 \end{gather}
 
-Diagrams can be composed vertically (sequentially) and horizontally (in parallel), which are interpreted as matrix multiplication $\circ$ and tensor product $\otimes$, respectively.  For simplicity, we introduce the following notations:
-
+Diagrams can be composed vertically (sequentially) and horizontally (in parallel), which are interpreted as matrix multiplication $\circ$ and tensor product $\otimes$, respectively.  \revtext{We introduce the following notations for} \revword{$\ketz$} \revtext{and} \revword{$\keto$}\revtext{,}
+\begin{equation}\label{eq:basis_zw}
+  \revfig{\tikzfig{x1_zw_def}}
+\end{equation}
+\noindent\revtext{and generalisations of unnormalised GHZ} \revword{$\Big\llbracket\raisebox{-2.8pt}{\scalebox{0.68}{\ghzstate[0.44]}}\Big\rrbracket = \ket{000}+\ket{111}$} \revtext{and W} \revword{$\Big\llbracket\raisebox{-3.5pt}{\scalebox{0.56}{\wstatepi[0.48]}}\Big\rrbracket = \ket{100}+\ket{010}+\ket{001}$} \revtext{states:}
 \begin{gather}
-  \label{eq:notation}\tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2} \qquad \qquad \revfig{\tikzfig{xcirc_zero}}\\
-  \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}\\
-  \label{eq:triforce_def}\revfig{\tikzfig{x3_triforce_def} \qquad \qquad \tikzfig{x1_zw_def}}
+  \label{eq:notation}\tikzfig{zcirc1} \qquad \qquad \tikzfig{zcirc2}\\
+  \label{eq:wdef}\tikzfig{ws_def} \qquad \qquad \raisebox{-10pt}{\coWs[0.7]} ~:=~ \tikzfig{w_trans}
 \end{gather}
 
 \begin{revision}
-Notice that the primitive generators in~\eqref{eq:wire_gen}--\eqref{eq:zw_gen} consist solely of Z spiders and the binary W node (together with the structural wire generators), so the base calculus is purely a qubit ZW-calculus. Equation~\eqref{eq:triforce_def} defines the three-legged phase-free X spider as a pure-ZW shorthand via the \emph{Triforce} of three W nodes whose outputs are pairwise connected~\cite{kissinger2012pictures} (used for the CX gate in~\eqref{eq:CX}), alongside pure-ZW shorthands for the computational-basis states $\ketz$ and $\keto$ (and, upside-down, their effects $\braz$ and $\brao$). All remaining X-spider shorthands, the derived Hadamard generator, and the remaining rules of the qubit ZXW-calculus are recovered from the ZW Rules of Figure~\ref{fig:zxw_rules} in Appendix~\ref{sec:deriveaxioms}.
-
-We write $W_r$ for the one-input, $r$-output W node in~\eqref{eq:wdef}, and $W_r^{\mathsf T}$ for its transpose. For $r=0,1$ we use the conventions
-\begin{equation}\label{eq:wboundary}
- W_0=\bra0,\qquad W_1=I,\qquad W_0^{\mathsf T}=\ket0,\qquad W_1^{\mathsf T}=I.
-\end{equation}
-Indeed, $W_r\ket0=\ket{0^r}$ and $W_r\ket1$ is the sum of the $r$ basis states with a single $1$. For $r=0$ these give the scalar $1$ and the empty sum $0$, respectively. Similarly, for the phase-free Z spider $Z_r$ with one input and $r$ outputs, $Z_0=\bra0+\bra1$ and $Z_1=I$.
+In addition to Z and W, the ZXW-calculus defines the X generator as in the ZX-calculus~\cite{coecke2011zx} by conjugating the Z generator by Hadamard gates $\left\llbracket \raisebox{-4.5pt}{\hgate[0.38]} \right\rrbracket = \frac{1}{\sqrt{2}}\begin{bsmallmatrix}1 & 1 \\ 1 & -1\end{bsmallmatrix}$ on all wires (left below); for a three-legged phase-free X spider, this equals three W generators whose outputs are pairwise connected in a triforce~\cite{kissinger2012pictures,shaikh2024fockzx} (right below):
 \end{revision}
+\begin{equation}\label{eq:triforce_def}
+  \scalebox{0.88}{\tikzfig{xcirc}} \qquad \qquad \revfig{\scalebox{0.95}{\tikzfig{x3_triforce_def}}}
+\end{equation}
 
 Equations in ZXW apply diagrammatic rewrite rules which prove equalities of the underlying matrices. Omitted from Figure~\ref{fig:zxw_rules} are the \emph{structural rules} ubiquitous to quantum graphical calculi, such as that swapping twice yields the two-qubit identity and that an S-shaped cup and cap pair yields the one-qubit identity. These collectively are referred to as the \emph{Only Connectivity Matters} rule, which governs that in this calculus the following operations preserve semantic equality: So long as all connections are preserved between all inputs, outputs, and generators of the diagram, the spatial position and orientation of each generator can be varied, and wires are free to cross or bend.
-The Z \revtext{generators} are symmetric with respect to swapping two inputs, while the Z\revtext{ and W generators} are symmetric with respect to swapping two outputs:
+The Z and X generators are symmetric with respect to swapping two inputs, while the Z, X, and W generators are symmetric with respect to swapping two outputs\revtext{ (left below); however,} unlike the Z and X generators, the W generator is not symmetric with respect to swapping an input and an output\revtext{ (right below):}
 \begin{equation}
-  \scalebox{0.9}{\tikzfig{wsymetrydit}}
-  \tag{Sym}\label{rule:Sym}
+  \scalebox{0.9}{\tikzfig{wsymetrydit}} \qquad \qquad \scalebox{0.9}{\tikzfig{w-asym}}
 \end{equation}
-However, unlike the Z \revtext{generators (and the three-fold symmetric Triforce shorthand}~\revword{\eqref{eq:triforce_def}}\revtext{)}, the W generator is not symmetric with respect to swapping an input and an output due to the following:
-\begin{equation}
-  \scalebox{0.9}{\tikzfig{w-asym}}
-  \tag{Asym}\label{rule:Asym}
-\end{equation}
-For this reason, care must be taken that \revtext{the distinguished wire of each W generator is aligned with the tip of the triangle. This is the input of} \revword{$W_r$} \revtext{and the output of} \revword{$W_r^{\mathsf T}$}.
+For this reason, care must be taken that exactly one wire of each W generator is unambiguously its exactly one input, drawn aligned with one point of the triangle.
 
-The complete rule set of the qubit \revword{ZW}-calculus \revtext{(see Appendix}~\revword{\ref{sec:deriveaxioms}} \revtext{and Refs.}~\revword{\cite{poor2023completeness,deVisme2025minzw}}\revtext{)}, and our new rules for controlled states and controlled square matrices, are presented in Figure~\ref{fig:zxw_rules}. Several important lemmas are found in Appendix~\ref{sec:applem}.
+The complete rule set of \revtext{this} qubit \revword{ZW}-calculus, and our new rules for controlled states and \revtext{controlled operators}, are presented in Figure~\ref{fig:zxw_rules}. Several important lemmas are found in Appendix~\ref{sec:applem}.
 
 \input{zxw_rules}
 
 \section{Controlled Diagrams}\label{sec:ctrldiagrams}
-Following \cite{shaikh2022sum}, we cover the definitions of controlled states and controlled square matrices, and arithmetic on them.
+Following \cite{shaikh2022sum}, we cover the definitions of controlled states and \revtext{controlled operators}, and arithmetic on them.
 Note that this is a different definition of controlled states to Ref.~\cite{jeandel2024adddiffzx} in which controlling on $\ket{0}$ gives $\ket{+}^{\otimes n}$ instead of $\ket{0}^{\otimes n}$; this choice appears to make a substantial difference in the algebraic properties, which we discuss in Remark~\ref{remark:entrywise}.
 
-We define as a higher-order generator the controlled square matrix $\tilde{M}$, whose interpretation is entirely determined by the square matrix $M$ by which \revword{it is} labelled. In the next section, we show how this definition relates to standard notions of quantum controlled gates, by means of a higher-order map $\textsf{Ctrl}$ that sends any square matrix $M$ to \revtext{the corresponding controlled gate, retaining the control wire}.
+We define as a higher-order generator the \revtext{controlled operator} $\tilde{M}$, whose interpretation is entirely determined by the \revtext{linear operator} $M$ by which \revword{it is} labelled. In the next section, we show how this definition relates to standard notions of quantum controlled gates, by means of a higher-order map $\textsf{Ctrl}$ that sends any \revtext{linear operator} $M$ to \revtext{the corresponding controlled operation, retaining the control wire}.
 
 \begin{definition}\label{def:ctrlsqmat}
-  Any diagram satisfying both axioms below is called a \emph{controlled square matrix} of the labelled square matrix $M$. We denote any such controlled diagram by $\tilde{M}$. \revword{For $M\colon V\to V$,} \revword{$\tilde M\colon\mathbb C^2\otimes V\to V$.}
+  Any diagram satisfying both axioms below is called a \emph{\revtext{controlled operator}} of the labelled \revtext{linear operator} $M$. We denote any such controlled diagram by $\tilde{M}$. \revword{For $M\colon V\to V$,} \revword{$\tilde M\colon\mathbb C^2\otimes V\to V$.}
   \begin{equation*}
     \tikzfig{c_sq0}
     \tag{\ref{rule:c_sq0}}
@@ -66,11 +63,11 @@ We define as a higher-order generator the controlled square matrix $\tilde{M}$, 
   \end{equation*}
 \end{definition}
 \begin{remark}
-  This definition can be applied irrespective of the dimensions of $M$ so long as it is a square matrix. If working with only qubits then it is convenient to restrict to $M$ being a $2^n \times 2^n$ matrix for some $n \in \mathbb{N}$, but this is not necessary for the definition of controlled square matrices.
+  \revtext{When} \revword{$V$} \revtext{is finite-dimensional (with a chosen basis), linear operators} \revword{$M\colon V\to V$} \revtext{correspond to square matrices of arbitrary size, so controlled operators contain all controlled square matrices --- including the} $2^n \times 2^n$ \revtext{matrices convenient when working exclusively with} $n$ \revtext{qubits. However, controlled operators are not limited to finite-dimensional vector spaces: Definition}~\revword{\ref{def:ctrlsqmat}} \revtext{and all rewrite rules for controlled operators hold equally when} \revword{$V$} \revtext{is infinite-dimensional.}
 \end{remark}
 
 We represent the additional dimension of $\tilde{M}$ as a vertical wire to distinguish it as the control wire.
-Interpreting this control wire as an input, because the interpretations of the generators of the ZXW-calculus from the previous section fix that $\left\llbracket \raisebox{-4pt}{\tikzfig{x0}} \right\rrbracket = \ket{0}$ and $\left\llbracket \raisebox{-4pt}{\tikzfig{x1}} \right\rrbracket = \ket{1}$, the interpretation of any controlled square matrix $\tilde{M}$ is necessarily the linear map:
+Interpreting this control wire as an input, because the interpretations of the generators of the \revword{ZW}-calculus from the previous section fix that $\left\llbracket \raisebox{-4pt}{\tikzfig{x0}} \right\rrbracket = \ket{0}$ and $\left\llbracket \raisebox{-4pt}{\tikzfig{x1}} \right\rrbracket = \ket{1}$, the interpretation of any \revtext{controlled operator} $\tilde{M}$ is necessarily the linear map:
 \begin{equation}\label{eq:ctrlsqinterp}
   \left\llbracket \quad \tikzfig{c_sq_def} \;\;\; \right\rrbracket ~=~ \bra{0} \otimes I + \bra{1} \otimes M ~=~ \begin{bmatrix} I & M \end{bmatrix} 
 \end{equation}
@@ -122,7 +119,7 @@ Again, the interpretation of any controlled state as a linear map is entirely de
 % \end{prop}
 
 \begin{definition}
-Given controlled matrices $\tilde{M_1}, ..., \tilde{M_k}$ and $c_1, ..., c_k \in \mathbb{C}$, the controlled square matrices \revword{$\widetilde{M_k\cdots M_1}$} and \revword{$\widetilde{\sum_{i=1}^k c_iM_i}$} are defined as follows:
+Given \revtext{controlled operators} $\tilde{M}_1, \ldots, \tilde{M}_k$ and $c_1, \ldots, c_k \in \mathbb{C}$, the \revtext{controlled operators} \revword{$\widetilde{M_k\cdots M_1}$} and \revword{$\widetilde{\sum_{i=1}^k c_iM_i}$} are defined as follows:
 \begin{equation*}
       \tikzfig{csq_prod}\qquad\qquad\qquad\qquad\tikzfig{csq_sum}
     \end{equation*}
@@ -133,9 +130,9 @@ Given controlled matrices $\tilde{M_1}, ..., \tilde{M_k}$ and $c_1, ..., c_k \in
     The above diagrams are indeed the controlled diagrams for \revword{$M_k\cdots M_1$} and \revword{$\sum_{i=1}^k c_i M_i$}, respectively.
 \end{prop}
 
-\revtext{Here the target meets} \revword{$M_1$} \revtext{first. For} \revword{$k=0$} \revtext{the target is unchanged and the control ends in} \revword{$Z_0$} \revtext{for the empty product and} \revword{$W_0$} \revtext{for the empty sum.}
+\revtext{Here the target meets} \revword{$M_1$} \revtext{first. For} \revword{$k=0$} \revtext{the target is unchanged and the control ends in} \revword{$\lowerbox{\greenzeroup}$} \revtext{for the empty product and} \revword{$\redzeroup$} \revtext{for the empty sum.}
 
-The addition and multiplication of controlled states are defined similarly to controlled matrix arithmetic, except that a layer of $\lowerbox{\coW}$s are appended at the bottom to preserve the number of outputs.
+The addition and multiplication of controlled states are defined similarly to \revtext{controlled operator} arithmetic, except that a layer of $\lowerbox{\coW}$s are appended at the bottom to preserve the number of outputs.
 The role of $\lowerbox{\coW}$ is to \textit{copy} controlled diagrams, as we will show in Section~\ref{sec:ring}.
 
 \Needspace{9\baselineskip}

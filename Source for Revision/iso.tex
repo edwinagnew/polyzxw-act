@@ -1,6 +1,6 @@
 \section{Isomorphism between the Ring of Controlled States and Multilinear Polynomials}\label{sec:iso}
 
-Its been known since 2011 that $\lowerbox{\wspid}, \lowerbox{\zspid}$ can be used to add and multiply number states $\lowerbox{\numberstate}$, respectively \cite{coecke2011ghz}. In the previous section we saw that $\lowerbox{\wspid}, \lowerbox{\zspid}$ can moreover be used to copy controlled diagrams. In this section, we explain this connection by demonstrating that controlled states are in fact isomorphic to multilinear polynomials. This being a bijection is a well-known folklore result in the study of entangled states, but to the best of our inquiries we are not aware of a proof. More generally, Ref.~\cite{wilson2023diffpolycirc} presented Cartesian Distributive Categories exemplified by polynomial circuits, which are isomorphic to polynomials over arbitrary commutative semirings or rings; their proof is non-constructive, giving explicit proof only for the case of Boolean circuits~\cite{wilson2021revderbool}. Our proof hinges on a normal form inspired by the proof of completeness for the ZXW calculus \cite{poor2023completeness}, as much of the expressive power of the ZXW calculus comes from this algebraic structure.
+It has been known since 2011 that $\lowerbox{\wspid}, \lowerbox{\zspid}$ can be used to add and multiply number states $\lowerbox{\numberstate}$, respectively \cite{coecke2011ghz}. In the previous section we saw that $\lowerbox{\wspid}, \lowerbox{\zspid}$ can moreover be used to copy controlled diagrams. In this section, we explain this connection by demonstrating that controlled states are in fact isomorphic to multilinear polynomials. This being a bijection is a well-known folklore result in the study of entangled states, but to the best of our inquiries we are not aware of a proof. More generally, Ref.~\cite{wilson2023diffpolycirc} presented Cartesian Distributive Categories exemplified by polynomial circuits, which are isomorphic to polynomials over arbitrary commutative semirings or rings; their proof is non-constructive, giving explicit proof only for the case of Boolean circuits~\cite{wilson2021revderbool}. Our proof hinges on a normal form inspired by the proof of completeness for the ZXW calculus \cite{poor2023completeness}, as much of the expressive power of the ZXW calculus comes from this algebraic structure.
 
 Firstly, we describe how to interpret certain ZXW diagrams as polynomials. Consider the diagrams:
 \begin{equation}
@@ -26,7 +26,10 @@ The reason for the missing $2x^2$ term is due to \revtext{axiom}~\revword{\eqref
 \revtext{This axiom} implies that $x^2 = 0$ for all variables $x$. Other than this, controlled state arithmetic appears to faithfully reflect polynomial arithmetic. To formalise this correspondence, we introduce the following definition.
 
 \begin{definition}\label{def:arithmetic}
-    A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes. \revtext{We include the boundary cases of} \revword{\eqref{eq:wboundary}.}
+    A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes\revtext{, including the} \revword{$r=0,1$} \revtext{boundary cases (writing} \revword{$W_r$} \revtext{and} \revword{$Z_r$} \revtext{for the one-input,} \revword{$r$}\revtext{-output W node and phase-free Z spider, and} \revword{$W_r^{\mathsf T}$} \revtext{for the transpose of} \revword{$W_r$}\revtext{):}
+    \begin{equation}\label{eq:wboundary}
+        \mbox{\revfig{$W_0=\bra0,\qquad W_1=I,\qquad W_0^{\mathsf T}=\ket0,\qquad W_1^{\mathsf T}=I,\qquad Z_0=\bra0+\bra1,\qquad Z_1=I.$}}
+    \end{equation}
 \end{definition}
 
 To interpret an arithmetic ZXW diagram as an arithmetic expression, read $\lowerbox{\wspid}$ as $+$, $\lowerbox{\zspid}$ as $\times$, $\lowerbox{\numberstate}$ as the number $a$, $\lowerbox{\coW}$ as fanout and output/bottom wires as variables $x_1, ..., x_n$ numbered from left to right. The following lemma establishes that all arithmetic diagrams are controlled states:
@@ -87,7 +90,7 @@ At last we can prove the isomorphism. Recall that \revword{$\csring$} is the rin
     There is an isomorphism \revtext{of unital rings} $\polyring \simeq \mbox{\revword{$\csring$}}$.
 \end{thm}
 
-First, we define the map $\phi_n: \polyring \to \csring$ before proving it induces an isomorphism. $\phi_n$ is defined to map an arbitrary polynomial $p(x_1, ..., x_n) = a_0 + a_1x_n + ... + a_{2^n-1}x_1x_2...x_n$ to the PNF in equation (\ref{eq:pnf}). \revtext{In particular,} \revword{$\phi_n(1)=\widetilde{\ket{0^n}}$.}
+First, we define the map $\phi_n: \polyring \to \csring$ before proving it induces an isomorphism. $\phi_n$ is defined to map an arbitrary polynomial $p(x_1, ..., x_n) = a_0 + a_1x_n + ... + a_{2^n-1}x_1x_2...x_n$ to the PNF in equation (\ref{eq:pnf}). \revtext{In particular,} \revword{$\phi_n(1)=\mathbf{\tilde{1}}$.}
 
 
 Some important special cases are mapping scalars $a \in \mathbb{C}$ and indeterminates $x_i$:

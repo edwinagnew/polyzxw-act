@@ -6,7 +6,7 @@
 		\node [style=gn] (2) at (-5.8, -0.55) {};
 		\node [style=none] (3) at (-6.85, -1.35) {};
 
-		\node [style=none] (4) at (-4.3, 0) {$\eqq{\ref{eq:triforce_def}}$};
+		\node [style=none] (4) at (-4.3, 0) {$\eqq{\ref{eq:basis_zw}}$};
 
 		% Diagram 2: U(1) o U(-1) o Z_{0->1}(1)
 		\node [style=gn] (10) at (-2.25, 1.55) {};

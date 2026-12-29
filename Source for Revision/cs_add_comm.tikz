@@ -25,7 +25,7 @@
 		\node [style=none] (22) at (0, 2) {};
 		\node [style=none] (23) at (-1.25, -3) {};
 		\node [style=none] (24) at (1.25, -3) {};
-		\node [style=none] (25) at (3.5, -0.25) {$\eqq{\ref{rule:Sym}}$};
+		\node [style=none] (25) at (3.5, -0.25) {$=$};
 		\node [style=uw] (26) at (6.75, 1) {};
 		\node [style=none] (27) at (8, 0.25) {};
 		\node [style=none] (28) at (7, -0.75) {};
@@ -51,7 +51,7 @@
 		\node [style=none] (48) at (6.75, 2) {};
 		\node [style=none] (49) at (5.5, -3) {};
 		\node [style=none] (50) at (8, -3) {};
-		\node [style=none] (51) at (10, -0.25) {$\eqq{\ref{rule:Sym}}$};
+		\node [style=none] (51) at (10, -0.25) {$=$};
 		\node [style=uw] (52) at (13.25, 1) {};
 		\node [style=none] (53) at (14.5, 0.25) {};
 		\node [style=none] (54) at (13.5, -0.75) {};
