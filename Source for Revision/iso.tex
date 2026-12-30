@@ -26,10 +26,7 @@ The reason for the missing $2x^2$ term is due to \revtext{axiom}~\revword{\eqref
 \revtext{This axiom} implies that $x^2 = 0$ for all variables $x$. Other than this, controlled state arithmetic appears to faithfully reflect polynomial arithmetic. To formalise this correspondence, we introduce the following definition.
 
 \begin{definition}\label{def:arithmetic}
-    A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes\revtext{, including the} \revword{$r=0,1$} \revtext{boundary cases (writing} \revword{$W_r$} \revtext{and} \revword{$Z_r$} \revtext{for the one-input,} \revword{$r$}\revtext{-output W node and phase-free Z spider, and} \revword{$W_r^{\mathsf T}$} \revtext{for the transpose of} \revword{$W_r$}\revtext{):}
-    \begin{equation}\label{eq:wboundary}
-        \mbox{\revfig{$W_0=\bra0,\qquad W_1=I,\qquad W_0^{\mathsf T}=\ket0,\qquad W_1^{\mathsf T}=I,\qquad Z_0=\bra0+\bra1,\qquad Z_1=I.$}}
-    \end{equation}
+    A \revtext{directed acyclic} ZXW diagram with a single input on top is \textbf{arithmetic} if it contains only $\lowerbox{\idwire}$, $\lowerbox{\swap}$ wires, $\lowerbox[10]{\wspids}$, $\lowerbox[10]{\zspids}$, $\lowerbox{\coWs}$ nodes and $\lowerbox{\numberstate}$ boxes\revtext{, including}~\revword{\eqref{eq:wboundary}}\revtext{.}
 \end{definition}
 
 To interpret an arithmetic ZXW diagram as an arithmetic expression, read $\lowerbox{\wspid}$ as $+$, $\lowerbox{\zspid}$ as $\times$, $\lowerbox{\numberstate}$ as the number $a$, $\lowerbox{\coW}$ as fanout and output/bottom wires as variables $x_1, ..., x_n$ numbered from left to right. The following lemma establishes that all arithmetic diagrams are controlled states:
@@ -41,7 +38,7 @@ To interpret an arithmetic ZXW diagram as an arithmetic expression, read $\lower
 \begin{proof}
     By definition, other than wires $A$ contains only $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, $\raisebox{-5pt}{\coWs}$, and $\raisebox{-3pt}{\numberstate}$.
     This lemma holds when the arithmetic diagram consists of 
-    $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, and $\raisebox{-5pt}{\coWs}$, as a result of these generators recursively copying $\raisebox{-5pt}{\redzero}$ due to (\ref{rule:Bs0}, \ref{rule:K0}, \ref{eq:wid}) respectively. \revword{A $W_0^{\mathsf T}$ supplies $\ket0$ directly.}
+    $\raisebox{-10pt}{\wspids}$, $\raisebox{-10pt}{\zspids}$, and $\raisebox{-5pt}{\coWs}$, as a result of these generators recursively copying $\raisebox{-5pt}{\redzero}$ due to (\ref{rule:Bs0}, \ref{rule:K0}, \ref{eq:wid}) respectively.
     Then considering arithmetic diagrams which also contain $\raisebox{-3pt}{\numberstate}$, as the other three generators copy $\raisebox{-5pt}{\redzero}$, the lemma continues to hold through application of the axiom (\ref{rule:Ept}).
 \end{proof}
 

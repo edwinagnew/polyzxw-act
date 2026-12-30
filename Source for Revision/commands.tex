@@ -230,6 +230,62 @@
 \end{tikzpicture}
 }
 
+\newcommand{\wzero}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=uw] (0) at (0, 0) {};
+		\node [style=none] (1) at (0, 0.75) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (1.center) to (0);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
+\newcommand{\wone}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=uw] (0) at (0, 0) {};
+		\node [style=none] (1) at (0, 0.75) {};
+		\node [style=none] (2) at (0, -0.75) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (1.center) to (0);
+		\draw (0) to (2.center);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
+\newcommand{\cowzero}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=dw] (0) at (0, 0) {};
+		\node [style=none] (1) at (0, -0.75) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0) to (1.center);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
+\newcommand{\cowone}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=dw] (0) at (0, 0) {};
+		\node [style=none] (1) at (0, 0.75) {};
+		\node [style=none] (2) at (0, -0.75) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (1.center) to (0);
+		\draw (0) to (2.center);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
+\newcommand{\zspidone}[1][0.4]{\begin{tikzpicture}[scale=#1]
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=gn] (0) at (0, 0) {};
+		\node [style=none] (1) at (0, 0.75) {};
+		\node [style=none] (2) at (0, -0.75) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (1.center) to (0);
+		\draw (0) to (2.center);
+	\end{pgfonlayer}
+\end{tikzpicture}}
+
 
 %
 % same but with dots

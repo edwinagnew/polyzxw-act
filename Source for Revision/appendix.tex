@@ -301,7 +301,7 @@ The remainder of this section proves a number of lemmas used throughout the pape
 
 \section{Derivation of the qubit ZXW-calculus axioms}\label{sec:deriveaxioms}
 \begin{revision}
-Starting from the twelve ZW Rules of Figure~\ref{fig:zxw_rules} (together with the pure-ZW shorthands~\eqref{eq:basis_zw}--\eqref{eq:wdef} and~\eqref{eq:wboundary}), we first establish full qubit completeness via a short diagrammatic translation with the minimal qubit ZW-calculus $\mathbf{ZW}_2$ of de~Visme and Vilmart~\cite[Section~2 and Figure~1]{deVisme2025minzw} (Theorem~\ref{thm:zw2_complete}). From this we introduce the derived Hadamard generator~\eqref{rule:HD}, verify the pure-ZW triforce relation in~\eqref{eq:triforce_def} together with an explicit three-step proof of the trialgebra rule~\eqref{rule:TA} from~\eqref{eq:kill_quad} (Proposition~\ref{prop:ta_rule}), recover the remaining rules of the qubit ZXW-calculus (Corollary~\ref{cor:zxw_rules}), and supply the diagrammatic derivation of Lemma~\ref{lem:wone} used in Appendices~\ref{sec:ctrlmapproofs} and~\ref{sec:isoproofs}.
+Starting from the twelve ZW Rules of Figure~\ref{fig:zxw_rules} (together with the pure-ZW shorthands~\eqref{eq:basis_zw}--\eqref{eq:wboundary}), we first establish full qubit completeness via a short diagrammatic translation with the minimal qubit ZW-calculus $\mathbf{ZW}_2$ of de~Visme and Vilmart~\cite[Section~2 and Figure~1]{deVisme2025minzw} (Theorem~\ref{thm:zw2_complete}). From this we introduce the derived Hadamard generator~\eqref{rule:HD}, verify the pure-ZW triforce relation in~\eqref{eq:triforce_def} together with an explicit three-step proof of the trialgebra rule~\eqref{rule:TA} from~\eqref{eq:kill_quad} (Proposition~\ref{prop:ta_rule}), recover the remaining rules of the qubit ZXW-calculus (Corollary~\ref{cor:zxw_rules}), and supply the diagrammatic derivation of Lemma~\ref{lem:wone} used in Appendices~\ref{sec:ctrlmapproofs} and~\ref{sec:isoproofs}.
 
 We begin with two three-step pure-ZW identities for green scalar boxes and the upper-triangular shear gadget:
 \begin{lemma}\label{lem:shears}
@@ -340,7 +340,7 @@ We begin with two three-step pure-ZW identities for green scalar boxes and the u
         \item $(h)$ at $d=2$ is the upside-down transpose of~\eqref{eq:kill_quad} combined with~\eqref{rule:Zer};
         \item $(+)$ is the upside-down transpose of~\eqref{rule:Add};
         \item $(u)$ at $d=2$ (once the self-loop on its Z effect is fused away by~\eqref{rule:S2} and~\eqref{rule:S1}, since $\frac{1}{(2-1)!}=1$) is~\eqref{eq:ux1} of Lemma~\ref{lem:shears};
-        \item $(b_1)$ simply combines~\eqref{rule:Pcpy} and~\eqref{rule:BZW} into one rule (extended to multiple legs by induction via~\eqref{rule:S1} and~\eqref{rule:Aso}); for the zero-output boundary case $W_0$, pushing a phase-free Z spider past $W_0$ is the transpose of~\eqref{rule:K0} ($k=0$), while pushing a $1\to 1$ green $r$-box past $W_0$ is the transpose of:
+        \item $(b_1)$ simply combines~\eqref{rule:Pcpy} and~\eqref{rule:BZW} into one rule (extended to multiple legs by induction via~\eqref{rule:S1} and~\eqref{rule:Aso}); for the zero-output boundary case $\lowerbox[2]{\wzero}=\lowerbox[2]{\redzeroup}$, pushing a phase-free Z spider past $\lowerbox[2]{\redzeroup}$ is the transpose of~\eqref{rule:K0} ($k=0$), while pushing $\lowerbox{\numbergate[r]}$ past $\lowerbox[2]{\redzeroup}$ is the transpose of:
         \begin{equation*}
             \tikzfig{zw2_b1_zero}
         \end{equation*}
@@ -353,7 +353,7 @@ We begin with two three-step pure-ZW identities for green scalar boxes and the u
     \begin{equation*}
         \scalebox{0.92}{\tikzfig{zw2_b2}}
     \end{equation*}
-    (When either W node has one wire, $W_1$ is the identity wire by~\eqref{eq:wboundary} and $(b_2)$ reduces directly via~\eqref{rule:BZW}, \eqref{rule:S1}, and~\eqref{rule:S2}; when either has zero wires, $W_0$ is a one-legged red $0$-node and both sides reduce to disconnected one-legged red $0$-nodes via~\eqref{rule:Bs0}, \eqref{rule:K0}, \eqref{rule:Zer}, and~\eqref{rule:Ept}.)
+    (When either W node has one wire, $\lowerbox{\wone}=\lowerbox{\idwire[0.4]}$ by~\eqref{eq:wboundary} and $(b_2)$ reduces directly via~\eqref{rule:BZW}, \eqref{rule:S1}, and~\eqref{rule:S2}; when either has zero wires, $\lowerbox[2]{\wzero}=\lowerbox[2]{\redzeroup}$ and both sides reduce to disconnected $\lowerbox[2]{\redzeroup}$ or $\lowerbox[2]{\redzero}$ nodes via~\eqref{rule:Bs0}, \eqref{rule:K0}, \eqref{rule:Zer}, and~\eqref{rule:Ept}.)
 \end{proof}
 
 We now introduce pure-ZW shorthands for the $1\to 1$ $\pi$-phase X spider and the derived Hadamard generator:
@@ -606,7 +606,7 @@ Now we prove the remaining ring properties using purely diagrammatic rewrites.
 \begin{proof}
     We prove by induction on $n$.
 
-    For the base case, $n=0$. \revword{Since $W_1=I$,} the only PNF with no outputs is a number so we have: $$\numberstate[a_0] = \begin{bmatrix}
+    For the base case, $n=0$. \revtext{By}~\revword{\eqref{eq:wboundary},} the only PNF with no outputs is a number so we have: $$\numberstate[a_0] = \begin{bmatrix}
         1 & a_0
     \end{bmatrix}$$ as desired.
 
@@ -661,39 +661,61 @@ Now we prove the remaining ring properties using purely diagrammatic rewrites.
 \textbf{Proof of Theorem \ref{thm:uni_pnf}}
 
 \begin{proof}
-    Let $A$ be an arithmetic diagram. If $A = \numberstate$, we are done.
+    Let $A$\revword{${}\colon 1\to n$} be an arithmetic diagram. \revtext{Read bottom-up as an algebraic polynomial circuit in} \revword{$x_1,\ldots,x_n$,} $\lowerbox{\coWs}$ \revtext{fans out subexpressions,} $\lowerbox{\zspids}$ \revtext{multiplies,} $\numberstate[c]$ \revtext{supplies constants, and} $\lowerbox[10]{\wspids}$ \revtext{adds (modulo} \revword{$x_i^2=0$} \revtext{via} \revword{\eqref{eq:kill_quad}}\revtext{).} If $A = \numberstate$, we are done.
 
-    \revtext{First eliminate boundary generators: remove one-output or one-input W nodes by} \revword{\eqref{eq:wboundary}} \revtext{and one-input, one-output Z spiders by} \revword{\eqref{rule:S2};} \revtext{replace} \revword{$W_0=\bra0$} \revtext{by} \revword{$\numberstate[0]$} \revtext{via} \revword{\eqref{rule:Zer}} \revtext{and} \revword{$Z_0$} \revtext{by} \revword{$\numberstate[1]$} \revtext{via} \revword{\eqref{eq:notation}.} \revtext{Each} \revword{$W_0^{\mathsf T}=\ket0$} \revtext{propagates downward through} \revword{$W_r$, $Z_r$, $W_r^{\mathsf T}$,} \revtext{and} \revword{$\numberstate[a]$} \revtext{via} \revword{\eqref{rule:Bs0}, \eqref{rule:K0},} \revtext{the transpose of} \revword{\eqref{eq:wid},} \revtext{and} \revword{\eqref{rule:Ept}} \revtext{until any remaining} \revword{$\ket0$} \revtext{states sit directly on output wires. A bare wire from the input to an output represents} \revword{$x_1 = W_1^{\mathsf T}\circ Z_1\circ W_1$.}
+\begin{revision}
+    \noindent\textbf{Phase 1: Simplify zero- and one-leg nodes.} Remove $\lowerbox{\wone}$ and $\lowerbox{\cowone}$ by \eqref{eq:wboundary} and $\lowerbox{\zspidone}$ by \eqref{rule:S2}; replace $\lowerbox[2]{\wzero}$ by $\numberstate[0]$ via \eqref{eq:wboundary} and \eqref{rule:Zer}, and $\lowerbox[2]{\greenzeroup}$ by $\numberstate[1]$ via \eqref{eq:notation}. Any $\lowerbox[2]{\cowzero}=\lowerbox[2]{\redzero}$ propagates downward past $\lowerbox[10]{\wspids}$, $\lowerbox{\zspids}$, $\lowerbox{\coWs}$, and $\numberstate[a]$ via \eqref{rule:Bs0}, \eqref{rule:K0}, the transpose of \eqref{eq:wid}, and \eqref{rule:Ept} until any remaining $\lowerbox[2]{\redzero}$ nodes sit directly on output wires.
+\end{revision}
 
-    \revtext{Next,} we shall rewrite $A$ into three layers, consisting of: (1) a single W at the top, (2) a layer of $\raisebox{-5pt}{\zspids}$ and (3) a layer of $\numberstate$'s and $\raisebox{-5pt}{\coWs}$'s. Then we shall collect terms and order the boxes to produce a PNF.
-
-    If the top of \revtext{the remaining diagram is not a W node, we use} \revword{\eqref{eq:wid}} \revtext{backwards to introduce one} \revtext{(and for any output wire carrying a disconnected} \revword{$\ket0$,} \revtext{we attach an auxiliary} \revword{$\numberstate[0]$} \revtext{branch to the top W node via} \revword{\eqref{eq:wid}} \revtext{and connect that output via} \revword{$\numberstate[0]\otimes\ket0 = (\numberstate[0]\otimes I)\circ Z_{1\to 2}$} \revtext{using} \revword{\eqref{rule:Zer}, \eqref{eq:zerobox},} \revtext{and} \revword{\eqref{rule:S1}}\revtext{):}
+    \revtext{\textbf{Phase 2: Flatten into three layers}} --- (1) a single top $\lowerbox[10]{\wspids}$, (2) a middle layer of $\raisebox{-5pt}{\zspids}$, and (3) a bottom layer of $\numberstate$'s and $\raisebox{-5pt}{\coWs}$'s:
     \begin{enumerate}[label={(\arabic*)}]
-    \item $\tikzfig{algtop1}$
+    \item \revtext{\textbf{Introduce a root sum W node} (if the top is not already a W node, and reconnecting any output carrying} $\lowerbox[2]{\redzero}$ \revtext{via an auxiliary} \revword{$\numberstate[0]$} \revtext{branch using} \revword{\eqref{rule:Zer}, \eqref{eq:zerobox}} \revtext{backwards, and} \revword{\eqref{rule:S1}}\revtext{):}
+    \[
+      \tikzfig{algtop1}
+    \]
     \end{enumerate}
 
-    (1) guarantees there is a W at the top\revword{, possibly $W_1$}. We shall now repeatedly apply rewrites underneath the W until there are exactly three layers. Assume that fusion is applied as much as possible between each stage \revtext{(via} \revword{\eqref{rule:Aso}} \revtext{and} \revword{\eqref{rule:S1},} \revtext{inserting} \revword{$Z_1=I$} \revtext{via} \revword{\eqref{rule:S2}} \revtext{on any wire feeding} \revword{$W_r^{\mathsf T}$} \revtext{without a Z spider and pushing any phased} \revword{$Z_{1\to 1}(c)$} \revtext{downward via} \revword{\eqref{rule:Pcpy}} \revtext{or its transpose)} and (\ref{eq:kill_quad}) is applied and simplified with (\ref{rule:K0}) to remove $\raisebox{-8pt}{\xsq}$ whenever possible. Then for as long as there are at least 4 layers, we can apply one of the following rewrites:
+    (1) guarantees there is a W at the top. We shall now repeatedly apply rewrites underneath the W until there are exactly three layers. Assume that fusion is applied as much as possible between each stage \revtext{(via} \revword{\eqref{rule:Aso}} \revtext{and} \revword{\eqref{rule:S1},} \revtext{pushing} $\lowerbox{\numbergate[c]}$ \revtext{downward via} \revword{\eqref{rule:Pcpy}} \revtext{or its transpose, and inserting} $\lowerbox{\zspidone}$ \revtext{via} \revword{\eqref{rule:S2}} \revtext{on bare branches)} and (\ref{eq:kill_quad}) is applied and simplified with (\ref{rule:K0}) to remove $\raisebox{-8pt}{\xsq}$ whenever possible. Then for as long as there are at least 4 layers, we can apply one of the following rewrites:
         \begin{enumerate}[resume, label={(\arabic*)}]
-            \item $\tikzfig{algcases1}$
-            \item $\tikzfig{algcases2}$
-            \item $\tikzfig{algcases3}$
-            \item $\tikzfig{algcases4}$
-            \item $\tikzfig{algcases5}$
+            \item \revtext{\textbf{Collapse parallel branches meeting at a fanout} ($u+u=2u$):}
+            \[
+              \tikzfig{algcases1}
+            \]
+            \item \revtext{\textbf{Distribute product over sum} (fusing the upper W into the top W via} \revword{\eqref{rule:Aso}}\revtext{):}
+            \[
+              \tikzfig{algcases2}
+            \]
+            \item \revtext{\textbf{Push fanout below product} (inserting} \revword{$\numberstate[1]$} \revtext{via} \revword{\eqref{eq:notation}} \revtext{on unweighted upper Z spiders):}
+            \[
+              \tikzfig{algcases3}
+            \]
+            \item \revtext{\textbf{Push fanout below sum}:}
+            \[
+              \tikzfig{algcases4}
+            \]
+            \item \revtext{\textbf{Push fanout below scalar constant}:}
+            \[
+              \tikzfig{algcases5}
+            \]
         \end{enumerate}
 
     \medskip
 
-    Steps (2) and (3) ensure the top of $A$ has \revtext{the form of a sum of products} and steps (4) - (6) ensure that there is nothing beneath the $\lowerbox{\coWs}$'s. \revtext{In} the following sub-case \revtext{of (3), which first increases the depth,} the application of (5) reduces the depth to preserve the starting depth again\footnote{We thank an anonymous reviewer for pointing this case out.}.
+    Steps (2) and (3) ensure the top of $A$ has \revtext{the form of a sum of products} and steps (4) - (6) ensure that there is nothing beneath the $\lowerbox{\coWs}$'s. \revtext{In} the following sub-case \revtext{of (3), multiplying two sums temporarily places a} $\lowerbox{\coWs}$ \revtext{above a sum and increases depth by one, before} the application of (5) reduces the depth to preserve the starting depth again\footnote{We thank an anonymous reviewer for pointing this case out.}:
     \begin{equation*}
     \tikzfig{algcases35}
     \end{equation*}
 
-    \revtext{To see constructively that this procedure always terminates, first apply steps (4)--(6) repeatedly at a lowest} \revword{$W^{\mathsf T}$} \revtext{node that still has a} \revword{$Z_r$, $W_r$,} \revtext{or} \revword{$\numberstate[c]$} \revtext{below it: each step replaces that} \revword{$W^{\mathsf T}$} \revtext{by} \revword{$W^{\mathsf T}$} \revtext{nodes strictly closer to the outputs, strictly decreasing the multiset of sub-DAG sizes below} \revword{$W^{\mathsf T}$} \revtext{nodes until all} \revword{$W^{\mathsf T}$} \revtext{nodes lie in the bottom layer directly above the outputs (so for} \revword{$n=0$} \revtext{no} \revword{$W^{\mathsf T}$} \revtext{remains). Next, apply step (3) repeatedly to push every non-root} \revword{$W_r$} \revtext{($r\geq 2$) into the top W node (any newly created} \revword{$W^{\mathsf T}$} \revtext{nodes appear directly above the bottom} \revword{$W^{\mathsf T}$} \revtext{layer and fuse into it via} \revword{\eqref{rule:Aso}} \revtext{without introducing nodes below} \revword{$W^{\mathsf T}$}\revtext{) and step (2) whenever the top W connects directly to a} \revword{$W^{\mathsf T}$.} \revtext{When} \revword{$n=0$,} \revtext{all resulting branches under the top W are scalar boxes} \revword{$\numberstate[c_i]$,} \revtext{which sum to a single} \revword{$\numberstate[a_0]$} \revtext{via} \revword{\eqref{rule:Add}.} \revtext{When} \revword{$n\geq 1$,}
+\begin{revision}
+    \noindent\textbf{Progress and termination.} Whenever more than three layers remain, either a Z spider below the top W feeds an internal $\lowerbox[10]{\wspids}$ --- so (3) applies --- or else a highest $\lowerbox{\coWs}$ with a $\lowerbox{\zspids}$, $\lowerbox[10]{\wspids}$, or $\numberstate[c]$ below it has only such Z spiders above it, so (4), (5), or (6) applies (after (2) if needed). Assigning bottom-up weights $w=1$ on outputs and $\numberstate[c]$, $w=w(v)$ on $\lowerbox{\coWs}$ with child $v$, $w=\prod_i w(v_i)$ on $\lowerbox{\zspids}$, and $w=1+\sum_j w(v_j)$ on non-root $\lowerbox[10]{\wspids}$, steps (2), (3), and (5) strictly decrease the top-branch weight sum $\Phi=\sum_b w(b)\in\mathbb{Z}_{\geq 1}$, while (4) and (6) preserve $\Phi$ and replace an excess $\lowerbox{\coWs}$ input at DAG height $h$ by inputs at heights $<h$. Thus Phase~2 terminates (for $n=0$, all branches are $\numberstate[c_i]$, summing to $\numberstate[a_0]$ via \eqref{rule:Add}).
+\end{revision}
+
+    \revtext{\textbf{Phase 3: Canonicalise into PNF.}} \revtext{When} \revword{$n\geq 1$,}
     to put $A$ in PNF we must:
     \begin{enumerate}[resume, label={(\arabic*)}]
-        \item Collect terms: whenever there are two boxes connected to exactly the same set of $\raisebox{-5pt}{\coWs}$'s, use (\ref{eq:cpk_add}) to fuse them together.
-        \item Pad: use (\ref{eq:zerobox}) to insert $\raisebox{-5pt}{\numbergate[0]}$ for any connectivities that do not exist in $A$.
-        \item Reorder: \revtext{use output symmetry of W} to reorder coefficients into the canonical order.
+        \item \textbf{Collect terms:} whenever there are two \revtext{branches} connected to exactly the same set of $\raisebox{-5pt}{\coWs}$'s, \revtext{insert} \revword{$\numberstate[1]$} \revtext{on unweighted branches and} use (\ref{eq:cpk_add}) \revtext{(or} \revword{\eqref{eq:cp_add}} \revtext{for one} $\raisebox{-5pt}{\coWs}$, \revword{\eqref{rule:Add}} \revtext{for constants)} to fuse them together.
+        \item \textbf{Pad:} use (\ref{eq:zerobox}) \revtext{and} \revword{\eqref{eq:wid}} \revtext{backwards} to insert $\raisebox{-5pt}{\numbergate[0]}$ for any \revtext{subset of outputs} that \revtext{does} not exist in $A$.
+        \item \textbf{Reorder:} \revtext{use output symmetry of W} to reorder coefficients into the canonical order.
     \end{enumerate}
 
     Step (7) ensures that every $\raisebox{-5pt}{\zspids}$ has unique connectivity. Step (8) ensures there are exactly $2^n$ coefficients so that step (9) can order them in the appropriate way.

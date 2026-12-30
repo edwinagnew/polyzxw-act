@@ -1,0 +1,171 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% Panel 1: Control in PNF for 2 x_1 + 0 x_1 x_2
+		\node [style=none] (0) at (-7.1, 2.5) {};
+		\node [style=uw] (1) at (-7.1, 1.8) {};
+		\node [style=gn] (2) at (-7.9, 1.0) {};
+		\node [style=gbox] (3) at (-8.5, 0.35) {$2$};
+		\node [style=gn] (4) at (-6.3, 1.0) {};
+		\node [style=gbox] (5) at (-5.65, 0.35) {$0$};
+		\node [style=dw] (6) at (-7.65, -0.05) {};
+		\node [style=none] (7) at (-8.15, -0.6) {};
+		\node [style=none] (8) at (-7.15, -0.6) {};
+		\node [style=none] (9) at (-7.15, -1.6) {};
+		\node [style=none] (10) at (-8.15, -1.6) {};
+		\node [style=none] (11) at (-7.65, -0.6) {};
+		\node [style=none] (12) at (-7.65, -1.1) {$\tilde{A}$};
+		\node [style=none] (13) at (-8.15, -1.1) {};
+		\node [style=none] (14) at (-7.15, -1.1) {};
+		\node [style=none] (15) at (-6.8, -0.6) {};
+		\node [style=none] (16) at (-5.8, -0.6) {};
+		\node [style=none] (17) at (-5.8, -1.6) {};
+		\node [style=none] (18) at (-6.8, -1.6) {};
+		\node [style=none] (19) at (-6.3, -0.6) {};
+		\node [style=none] (20) at (-6.3, -1.1) {$\tilde{B}$};
+		\node [style=none] (21) at (-6.8, -1.1) {};
+		\node [style=none] (22) at (-5.8, -1.1) {};
+		\node [style=none] (23) at (-8.65, -1.1) {};
+		\node [style=none] (24) at (-5.3, -1.1) {};
+
+		\node [style=none] (25) at (-4.4, 0.2) {$\stackrel{\eqref{eq:zerobox}}{=}$};
+
+		% Panel 2: Zero branch disconnected into red 0 nodes
+		\node [style=none] (26) at (-1.8, 2.5) {};
+		\node [style=uw] (27) at (-1.8, 1.8) {};
+		\node [style=gn] (28) at (-2.55, 1.0) {};
+		\node [style=gbox] (29) at (-3.15, 0.35) {$2$};
+		\node [style=rn] (30) at (-1.15, 1.05) {};
+		\node [style=rn] (31) at (-1.9, 0.5) {};
+		\node [style=rn] (32) at (-1.0, 0.35) {};
+		\node [style=dw] (33) at (-2.3, -0.05) {};
+		\node [style=none] (34) at (-2.8, -0.6) {};
+		\node [style=none] (35) at (-1.8, -0.6) {};
+		\node [style=none] (36) at (-1.8, -1.6) {};
+		\node [style=none] (37) at (-2.8, -1.6) {};
+		\node [style=none] (38) at (-2.3, -0.6) {};
+		\node [style=none] (39) at (-2.3, -1.1) {$\tilde{A}$};
+		\node [style=none] (40) at (-2.8, -1.1) {};
+		\node [style=none] (41) at (-1.8, -1.1) {};
+		\node [style=none] (42) at (-1.5, -0.6) {};
+		\node [style=none] (43) at (-0.5, -0.6) {};
+		\node [style=none] (44) at (-0.5, -1.6) {};
+		\node [style=none] (45) at (-1.5, -1.6) {};
+		\node [style=none] (46) at (-1.0, -0.6) {};
+		\node [style=none] (47) at (-1.0, -1.1) {$\tilde{B}$};
+		\node [style=none] (48) at (-1.5, -1.1) {};
+		\node [style=none] (49) at (-0.5, -1.1) {};
+		\node [style=none] (50) at (-3.3, -1.1) {};
+		\node [style=none] (51) at (0.0, -1.1) {};
+
+		\node [style=none] (52) at (0.85, 0.2) {$\stackrel{\eqref{eq:wid}}{=}$};
+
+		% Panel 3: <0| absorbed at W and |0> absorbed at coW; unused B fed by |0>
+		\node [style=none] (53) at (2.3, 1.9) {};
+		\node [style=gbox] (54) at (2.3, 0.75) {$2$};
+		\node [style=rn] (55) at (3.65, 0.35) {};
+		\node [style=none] (56) at (1.8, -0.6) {};
+		\node [style=none] (57) at (2.8, -0.6) {};
+		\node [style=none] (58) at (2.8, -1.6) {};
+		\node [style=none] (59) at (1.8, -1.6) {};
+		\node [style=none] (60) at (2.3, -0.6) {};
+		\node [style=none] (61) at (2.3, -1.1) {$\tilde{A}$};
+		\node [style=none] (62) at (1.8, -1.1) {};
+		\node [style=none] (63) at (2.8, -1.1) {};
+		\node [style=none] (64) at (3.15, -0.6) {};
+		\node [style=none] (65) at (4.15, -0.6) {};
+		\node [style=none] (66) at (4.15, -1.6) {};
+		\node [style=none] (67) at (3.15, -1.6) {};
+		\node [style=none] (68) at (3.65, -0.6) {};
+		\node [style=none] (69) at (3.65, -1.1) {$\tilde{B}$};
+		\node [style=none] (70) at (3.15, -1.1) {};
+		\node [style=none] (71) at (4.15, -1.1) {};
+		\node [style=none] (72) at (1.35, -1.1) {};
+		\node [style=none] (73) at (4.6, -1.1) {};
+
+		\node [style=none] (74) at (5.45, 0.2) {$\stackrel{\eqref{rule:c_sq0}}{=}$};
+
+		% Panel 4: Unused B deleted by (CM0)
+		\node [style=none] (75) at (7.0, 1.9) {};
+		\node [style=gbox] (76) at (7.0, 0.75) {$2$};
+		\node [style=none] (77) at (6.5, -0.6) {};
+		\node [style=none] (78) at (7.5, -0.6) {};
+		\node [style=none] (79) at (7.5, -1.6) {};
+		\node [style=none] (80) at (6.5, -1.6) {};
+		\node [style=none] (81) at (7.0, -0.6) {};
+		\node [style=none] (82) at (7.0, -1.1) {$\tilde{A}$};
+		\node [style=none] (83) at (6.5, -1.1) {};
+		\node [style=none] (84) at (7.5, -1.1) {};
+		\node [style=none] (85) at (6.0, -1.1) {};
+		\node [style=none] (86) at (8.0, -1.1) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% Panel 1
+		\draw (0.center) to (1);
+		\draw (1) to (2);
+		\draw (1) to (4);
+		\draw (2) to (3);
+		\draw (2) to (6);
+		\draw (4) to (5);
+		\draw (4) to (6);
+		\draw (4) to (19.center);
+		\draw (6) to (11.center);
+		\draw (7.center) to (8.center);
+		\draw (8.center) to (9.center);
+		\draw (9.center) to (10.center);
+		\draw (10.center) to (7.center);
+		\draw (15.center) to (16.center);
+		\draw (16.center) to (17.center);
+		\draw (17.center) to (18.center);
+		\draw (18.center) to (15.center);
+		\draw (23.center) to (13.center);
+		\draw (14.center) to (21.center);
+		\draw (22.center) to (24.center);
+
+		% Panel 2
+		\draw (26.center) to (27);
+		\draw (27) to (28);
+		\draw (27) to (30);
+		\draw (28) to (29);
+		\draw (28) to (33);
+		\draw (31) to (33);
+		\draw (33) to (38.center);
+		\draw (32) to (46.center);
+		\draw (34.center) to (35.center);
+		\draw (35.center) to (36.center);
+		\draw (36.center) to (37.center);
+		\draw (37.center) to (34.center);
+		\draw (42.center) to (43.center);
+		\draw (43.center) to (44.center);
+		\draw (44.center) to (45.center);
+		\draw (45.center) to (42.center);
+		\draw (50.center) to (40.center);
+		\draw (41.center) to (48.center);
+		\draw (49.center) to (51.center);
+
+		% Panel 3
+		\draw (53.center) to (54);
+		\draw (54) to (60.center);
+		\draw (55) to (68.center);
+		\draw (56.center) to (57.center);
+		\draw (57.center) to (58.center);
+		\draw (58.center) to (59.center);
+		\draw (59.center) to (56.center);
+		\draw (64.center) to (65.center);
+		\draw (65.center) to (66.center);
+		\draw (66.center) to (67.center);
+		\draw (67.center) to (64.center);
+		\draw (72.center) to (62.center);
+		\draw (63.center) to (70.center);
+		\draw (71.center) to (73.center);
+
+		% Panel 4
+		\draw (75.center) to (76);
+		\draw (76) to (81.center);
+		\draw (77.center) to (78.center);
+		\draw (78.center) to (79.center);
+		\draw (79.center) to (80.center);
+		\draw (80.center) to (77.center);
+		\draw (85.center) to (83.center);
+		\draw (84.center) to (86.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

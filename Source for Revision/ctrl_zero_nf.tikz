@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		\node [style=none] (0) at (0, 0.75) {};
+		\node [style=rn] (1) at (0, 0.15) {};
+		\node [style=none] (2) at (-0.65, -0.45) {};
+		\node [style=none] (3) at (0.65, -0.45) {};
+		\node [style=wire label] (4) at (0.6, -0.2) {$T$};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		\draw (0.center) to (1);
+		\draw (2.center) to (3.center);
+	\end{pgfonlayer}
+\end{tikzpicture}

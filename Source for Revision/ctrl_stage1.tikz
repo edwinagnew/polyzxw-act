@@ -1,0 +1,139 @@
+\begin{tikzpicture}
+	\begin{pgfonlayer}{nodelayer}
+		% LHS: Arithmetic diagram A controlling boxes A and B
+		\node [style=none] (0) at (-4.5, 2.45) {};
+		\node [style=none] (1) at (-4.5, 1.75) {};
+		\node [style=none] (2) at (-5.85, 1.75) {};
+		\node [style=none] (3) at (-3.15, 1.75) {};
+		\node [style=none] (4) at (-3.15, 0.8) {};
+		\node [style=none] (5) at (-5.85, 0.8) {};
+		\node [style=none] (6) at (-4.5, 1.275) {$A$};
+		\node [style=none] (7) at (-5.15, 0.8) {};
+		\node [style=none] (8) at (-3.85, 0.8) {};
+
+		\node [style=none] (9) at (-5.65, -0.5) {};
+		\node [style=none] (10) at (-4.65, -0.5) {};
+		\node [style=none] (11) at (-4.65, -1.5) {};
+		\node [style=none] (12) at (-5.65, -1.5) {};
+		\node [style=none] (13) at (-5.15, -0.5) {};
+		\node [style=none] (14) at (-5.15, -1.0) {$\tilde{A}$};
+		\node [style=none] (15) at (-5.65, -1.0) {};
+		\node [style=none] (16) at (-4.65, -1.0) {};
+
+		\node [style=none] (17) at (-4.35, -0.5) {};
+		\node [style=none] (18) at (-3.35, -0.5) {};
+		\node [style=none] (19) at (-3.35, -1.5) {};
+		\node [style=none] (20) at (-4.35, -1.5) {};
+		\node [style=none] (21) at (-3.85, -0.5) {};
+		\node [style=none] (22) at (-3.85, -1.0) {$\tilde{B}$};
+		\node [style=none] (23) at (-4.35, -1.0) {};
+		\node [style=none] (24) at (-3.35, -1.0) {};
+
+		\node [style=none] (25) at (-6.15, -1.0) {};
+		\node [style=none] (26) at (-2.85, -1.0) {};
+
+		\node [style=none] (27) at (-1.55, 0.35) {$\stackrel{\text{Thm.~}\ref{thm:uni_pnf}}{=}$};
+
+		% RHS: 3-layer PNF above boxes A and B (4 branches: empty, {1}, {2}, {1,2})
+		\node [style=none] (28) at (3.1, 2.7) {};
+		\node [style=uw] (29) at (3.1, 2.0) {};
+
+		% Branch 0: a_\varnothing
+		\node [style=gbox] (30) at (0.15, 0.85) {$a_{\varnothing}$};
+
+		% Branch 1: a_{1} x_1
+		\node [style=gn] (31) at (2.0, 1.15) {};
+		\node [style=gbox] (32) at (1.2, 0.45) {$a_{\{1\}}$};
+
+		% Branch 2: a_{2} x_2
+		\node [style=gn] (33) at (3.95, 1.15) {};
+		\node [style=gbox] (34) at (3.4, 0.45) {$a_{\{2\}}$};
+
+		% Branch 3: a_{1,2} x_1 x_2
+		\node [style=gn] (35) at (5.45, 1.15) {};
+		\node [style=gbox] (36) at (6.25, 0.45) {$a_{\{1,2\}}$};
+
+		% Bottom coW layer
+		\node [style=dw] (37) at (2.45, -0.15) {};
+		\node [style=dw] (38) at (4.45, -0.15) {};
+
+		% Boxes A and B
+		\node [style=none] (39) at (1.95, -0.7) {};
+		\node [style=none] (40) at (2.95, -0.7) {};
+		\node [style=none] (41) at (2.95, -1.7) {};
+		\node [style=none] (42) at (1.95, -1.7) {};
+		\node [style=none] (43) at (2.45, -0.7) {};
+		\node [style=none] (44) at (2.45, -1.2) {$\tilde{A}$};
+		\node [style=none] (45) at (1.95, -1.2) {};
+		\node [style=none] (46) at (2.95, -1.2) {};
+
+		\node [style=none] (47) at (3.95, -0.7) {};
+		\node [style=none] (48) at (4.95, -0.7) {};
+		\node [style=none] (49) at (4.95, -1.7) {};
+		\node [style=none] (50) at (3.95, -1.7) {};
+		\node [style=none] (51) at (4.45, -0.7) {};
+		\node [style=none] (52) at (4.45, -1.2) {$\tilde{B}$};
+		\node [style=none] (53) at (3.95, -1.2) {};
+		\node [style=none] (54) at (4.95, -1.2) {};
+
+		\node [style=none] (55) at (1.35, -1.2) {};
+		\node [style=none] (56) at (5.55, -1.2) {};
+	\end{pgfonlayer}
+	\begin{pgfonlayer}{edgelayer}
+		% LHS
+		\draw (0.center) to (1.center);
+		\draw (2.center) to (3.center);
+		\draw (3.center) to (4.center);
+		\draw (4.center) to (5.center);
+		\draw (5.center) to (2.center);
+		\draw (7.center) to (13.center);
+		\draw (8.center) to (21.center);
+
+		\draw (9.center) to (10.center);
+		\draw (10.center) to (11.center);
+		\draw (11.center) to (12.center);
+		\draw (12.center) to (9.center);
+
+		\draw (17.center) to (18.center);
+		\draw (18.center) to (19.center);
+		\draw (19.center) to (20.center);
+		\draw (20.center) to (17.center);
+
+		\draw (25.center) to (15.center);
+		\draw (16.center) to (23.center);
+		\draw (24.center) to (26.center);
+
+		% RHS
+		\draw (28.center) to (29);
+		\draw [in=90, out=-155, looseness=0.75] (29) to (30);
+		\draw (29) to (31);
+		\draw (29) to (33);
+		\draw [in=90, out=-25, looseness=0.75] (29) to (35);
+
+		\draw (31) to (32);
+		\draw (33) to (34);
+		\draw (35) to (36);
+
+		\draw (31) to (37);
+		\draw (35) to (37);
+		\draw (33) to (38);
+		\draw (35) to (38);
+
+		\draw (37) to (43.center);
+		\draw (38) to (51.center);
+
+		\draw (39.center) to (40.center);
+		\draw (40.center) to (41.center);
+		\draw (41.center) to (42.center);
+		\draw (42.center) to (39.center);
+
+		\draw (47.center) to (48.center);
+		\draw (48.center) to (49.center);
+		\draw (49.center) to (50.center);
+		\draw (50.center) to (47.center);
+
+		\draw (55.center) to (45.center);
+		\draw (46.center) to (53.center);
+		\draw (54.center) to (56.center);
+	\end{pgfonlayer}
+\end{tikzpicture}
